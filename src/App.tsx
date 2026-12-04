@@ -1,0 +1,681 @@
+import { useMemo, useState } from 'react'
+import {
+  Activity,
+  ArrowRight,
+  BarChart3,
+  Bell,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Code2,
+  FileText,
+  FlaskConical,
+  FolderKanban,
+  Heart,
+  Home,
+  Library,
+  Leaf,
+  Menu,
+  Microscope,
+  Search,
+  Sparkles,
+  Target,
+  X,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import IntroductionToHumanNutrition from './IntroductionToHumanNutrition'
+
+const formattedDate = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  weekday: 'long',
+  year: 'numeric',
+}).format(new Date()).toLocaleUpperCase('id-ID')
+
+type LearningModule = {
+  id: string
+  title: string
+  subtitle: string
+  description: string
+  icon: LucideIcon
+  tone: string
+  topics: string[]
+  completed: number
+}
+
+const modules: LearningModule[] = [
+  {
+    id: 'nutrition',
+    title: 'Nutrition Science',
+    subtitle: 'Core Learning Module 01',
+    description: 'Explore human nutrition, dietary habits, and nutritional status across the lifespan.',
+    icon: Leaf,
+    tone: 'sage',
+    completed: 4,
+    topics: [
+      'Introduction to Human Nutrition',
+      'Macronutrients',
+      'Micronutrients',
+      'Energy Balance',
+      'Dietary Assessment',
+      'Dietary Habits',
+      'Nutritional Status',
+      'Malnutrition',
+      'Nutrition and Aging',
+    ],
+  },
+  {
+    id: 'epidemiology',
+    title: 'Epidemiology',
+    subtitle: 'Core Learning Module 02',
+    description: 'Understand how health patterns are described, compared, and studied in populations.',
+    icon: Activity,
+    tone: 'peach',
+    completed: 3,
+    topics: [
+      'Introduction to Epidemiology',
+      'Descriptive Epidemiology',
+      'Analytical Epidemiology',
+      'Prevalence and Incidence',
+      'Cross-sectional Study',
+      'Cohort Study',
+      'Case-control Study',
+      'Selection Bias',
+      'Information Bias',
+      'Confounding',
+      'Effect Modification',
+      'Causal Inference',
+    ],
+  },
+  {
+    id: 'research-methodology',
+    title: 'Research Methodology',
+    subtitle: 'Core Learning Module 03',
+    description: 'Plan a rigorous study, from a clear research question through ethical data collection.',
+    icon: FlaskConical,
+    tone: 'lavender',
+    completed: 3,
+    topics: [
+      'Scientific Research Process',
+      'Research Questions',
+      'PICO / PECO',
+      'Hypothesis Development',
+      'Study Population',
+      'Sampling Methods',
+      'Sample Size Calculation',
+      'Independent Variables',
+      'Dependent Variables',
+      'Covariates',
+      'Questionnaire Design',
+      'Research Ethics',
+    ],
+  },
+  {
+    id: 'biostatistics',
+    title: 'Biostatistics',
+    subtitle: 'Core Learning Module 04',
+    description: 'Build confidence with statistical concepts, tests, and models used in health research.',
+    icon: BarChart3,
+    tone: 'blue',
+    completed: 4,
+    topics: [
+      'Descriptive Statistics',
+      'Mean, Median, Mode',
+      'Standard Deviation',
+      'Probability',
+      'Normal Distribution',
+      'Sampling Distribution',
+      'Standard Error',
+      'Confidence Intervals',
+      'Hypothesis Testing',
+      'p-values',
+      't-test',
+      'ANOVA',
+      'Chi-square',
+      'Correlation',
+      'Linear Regression',
+      'Logistic Regression',
+      'Multivariable Analysis',
+    ],
+  },
+  {
+    id: 'sas',
+    title: 'SAS Programming',
+    subtitle: 'Core Learning Module 05',
+    description: 'Learn the SAS workflow for importing, preparing, transforming, and analyzing data.',
+    icon: Code2,
+    tone: 'yellow',
+    completed: 5,
+    topics: [
+      'Introduction to SAS',
+      'SAS Studio Environment',
+      'SAS Dataset Structure',
+      'DATA Step',
+      'PROC IMPORT',
+      'PROC CONTENTS',
+      'PROC PRINT',
+      'PROC SORT',
+      'PROC FREQ',
+      'PROC MEANS',
+      'PROC SUMMARY',
+      'PROC TTEST',
+      'PROC GLM',
+      'PROC REG',
+      'PROC LOGISTIC',
+      'Data Cleaning',
+      'Missing Data',
+      'Variable Transformation',
+    ],
+  },
+  {
+    id: 'analysis-lab',
+    title: 'Statistical Analysis Laboratory',
+    subtitle: 'Core Learning Module 06',
+    description: 'Practice a complete analysis workflow, from exploring a dataset to communicating results.',
+    icon: Microscope,
+    tone: 'mint',
+    completed: 2,
+    topics: [
+      'Dataset Exploration',
+      'Data Cleaning',
+      'Missing Data Analysis',
+      'Descriptive Analysis',
+      'Bivariate Analysis',
+      'Multivariable Analysis',
+      'Regression Diagnostics',
+      'Statistical Interpretation',
+      'Tables and Figures',
+    ],
+  },
+  {
+    id: 'scientific-research',
+    title: 'Scientific Research',
+    subtitle: 'Core Learning Module 07',
+    description: 'Develop literature search, critical appraisal, and scientific writing skills.',
+    icon: FileText,
+    tone: 'rose',
+    completed: 2,
+    topics: [
+      'Scientific Literature Search',
+      'PubMed Research',
+      'Literature Review',
+      'Research Gap',
+      'Critical Appraisal',
+      'Scientific Paper Structure',
+      'Abstract Writing',
+      'Results Writing',
+      'Discussion Writing',
+      'Academic English',
+    ],
+  },
+  {
+    id: 'thesis',
+    title: 'Thesis Research Studio',
+    subtitle: 'Core Learning Module 08',
+    description: 'Personal research workspace for the primary thesis project.',
+    icon: FolderKanban,
+    tone: 'gold',
+    completed: 1,
+    topics: [
+      'Research Question',
+      'Literature Review',
+      'Research Framework',
+      'Study Design',
+      'Variable Definition',
+      'Dataset Preparation',
+      'Statistical Analysis Plan',
+      'SAS Implementation',
+      'Results Interpretation',
+      'Thesis Writing',
+    ],
+  },
+]
+
+const moduleToneClasses: Record<string, string> = {
+  sage: 'bg-emerald-100 text-emerald-800',
+  peach: 'bg-orange-100 text-orange-800',
+  lavender: 'bg-violet-100 text-violet-800',
+  blue: 'bg-sky-100 text-sky-800',
+  yellow: 'bg-amber-100 text-amber-800',
+  mint: 'bg-teal-100 text-teal-800',
+  rose: 'bg-rose-100 text-rose-800',
+  gold: 'bg-yellow-100 text-yellow-800',
+}
+
+function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [modulesOpen, setModulesOpen] = useState(true)
+  const [expandedModuleId, setExpandedModuleId] = useState('nutrition')
+  const [selectedModuleId, setSelectedModuleId] = useState('nutrition')
+  const [selectedTopic, setSelectedTopic] = useState(modules[0].topics[0])
+  const [activeTab, setActiveTab] = useState<'overview' | 'outline' | 'resources'>('overview')
+  const [search, setSearch] = useState('')
+
+  const activeModule = modules.find((module) => module.id === selectedModuleId) ?? modules[0]
+  const ActiveModuleIcon = activeModule.icon
+  const normalizedSearch = search.trim().toLocaleLowerCase()
+
+  const visibleModules = useMemo(
+    () =>
+      modules
+        .map((module) => {
+          const matchesTitle = `${module.title} ${module.description}`
+            .toLocaleLowerCase()
+            .includes(normalizedSearch)
+          const topics = normalizedSearch
+            ? matchesTitle
+              ? module.topics
+              : module.topics.filter((topic) => topic.toLocaleLowerCase().includes(normalizedSearch))
+            : module.topics
+
+          return { module, topics }
+        })
+        .filter(({ module, topics }) => !normalizedSearch || topics.length > 0 || module.title.toLocaleLowerCase().includes(normalizedSearch)),
+    [normalizedSearch],
+  )
+
+  function selectTopic(moduleId: string, topic: string) {
+    setSelectedModuleId(moduleId)
+    setExpandedModuleId(moduleId)
+    setSelectedTopic(topic)
+    setActiveTab('overview')
+    setSidebarOpen(false)
+    document.getElementById('lesson-content')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  function selectModule(module: LearningModule) {
+    setSelectedModuleId(module.id)
+    setSelectedTopic(module.topics[0])
+    setExpandedModuleId((current) => current === module.id ? '' : module.id)
+    setActiveTab('overview')
+  }
+
+  function openLibrary() {
+    setSidebarOpen(false)
+    document.getElementById('lesson-content')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  function scrollToAnalytics() {
+    setSidebarOpen(false)
+    document.getElementById('analytics')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {sidebarOpen && (
+        <button
+          aria-label="Tutup menu"
+          className="fixed inset-0 z-20 bg-slate-950/30 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      <aside className={`fixed inset-y-0 left-0 z-30 flex w-[276px] flex-col border-r bg-white p-4 transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="mb-8 flex items-center gap-3 px-1">
+          <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800"><Sparkles size={20} /></div>
+          <div className="flex flex-col leading-tight">
+            <strong className="font-heading text-2xl font-normal text-emerald-950">ruang ilmu</strong>
+            <span className="mt-1 text-[9px] font-bold tracking-[0.16em] text-muted-foreground">PERSONAL LEARNING</span>
+          </div>
+          <Button
+            aria-label="Tutup navigasi"
+            className="ml-auto lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+            size="icon"
+            variant="ghost"
+          >
+            <X />
+          </Button>
+        </div>
+
+        <div className="mb-2 px-2 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">MENU UTAMA</div>
+        <nav aria-label="Navigasi utama" className="grid gap-1">
+          <Button className="h-10 justify-start gap-3 bg-emerald-50 px-3 text-emerald-900 hover:bg-emerald-100" onClick={() => setSidebarOpen(false)} variant="ghost">
+            <Home /> <span>Beranda</span>
+          </Button>
+          <Button className="h-10 justify-start gap-3 px-3 text-muted-foreground" onClick={scrollToAnalytics} variant="ghost">
+            <Target /> <span>Statistik belajar</span>
+          </Button>
+          <Button className="h-10 justify-start gap-3 px-3 text-muted-foreground" onClick={openLibrary} variant="ghost">
+            <Library /> <span>Perpustakaan</span>
+            <Badge className="ml-auto rounded-full bg-emerald-100 text-emerald-800" variant="secondary">{modules.length}</Badge>
+          </Button>
+        </nav>
+
+        <div className="mb-3 mt-8 flex items-center justify-between px-2 text-[10px] font-bold tracking-[0.12em] text-muted-foreground">
+          <span>CORE LEARNING MODULES</span>
+          <Button
+            aria-label={modulesOpen ? 'Tutup daftar modul' : 'Buka daftar modul'}
+            className="size-7 text-muted-foreground"
+            onClick={() => setModulesOpen((open) => !open)}
+            size="icon"
+            variant="ghost"
+          >
+            {modulesOpen ? <ChevronDown /> : <ChevronRight />}
+          </Button>
+        </div>
+        {modulesOpen && (
+          <div className="min-h-0 space-y-2 overflow-y-auto pr-1">
+            {visibleModules.map(({ module, topics }) => {
+              const ModuleIcon = module.icon
+              const expanded = normalizedSearch.length > 0 || expandedModuleId === module.id
+
+              return (
+                <div className="space-y-1" key={module.id}>
+                  <button
+                    aria-expanded={expanded}
+                    className={`flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left transition-colors hover:bg-muted ${selectedModuleId === module.id ? 'bg-muted/80' : ''}`}
+                    onClick={() => selectModule(module)}
+                  >
+                    <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${moduleToneClasses[module.tone]}`}><ModuleIcon size={16} /></span>
+                    <span className="min-w-0 flex-1">
+                      <strong className="block text-[9px] font-bold tracking-wide text-muted-foreground">{module.subtitle.replace('Core Learning Module ', 'MODULE ')}</strong>
+                      <small className="mt-0.5 block truncate text-xs font-medium text-foreground">{module.title}</small>
+                    </span>
+                    <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                  </button>
+                  {expanded && (
+                    <nav aria-label={`${module.title} topics`} className="ml-4 space-y-0.5 border-l pl-2">
+                      {topics.map((topic) => (
+                        <button
+                          className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-xs leading-snug transition-colors ${selectedModuleId === module.id && selectedTopic === topic ? 'bg-emerald-50 font-medium text-emerald-900' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
+                          key={topic}
+                          onClick={() => selectTopic(module.id, topic)}
+                        >
+                          <span className="pt-px font-mono text-[9px] text-muted-foreground">{String(module.topics.indexOf(topic) + 1).padStart(2, '0')}</span>
+                          <span>{topic}</span>
+                        </button>
+                      ))}
+                    </nav>
+                  )}
+                </div>
+              )
+            })}
+            {visibleModules.length === 0 && <p className="px-2 py-4 text-xs text-muted-foreground">Tidak ada modul atau topik yang cocok.</p>}
+          </div>
+        )}
+
+        <div className="mt-auto pt-5">
+          <Card className="mb-3 border-emerald-100 bg-emerald-50/70 ring-0">
+            <CardContent className="p-3">
+              <div className="mb-2 flex items-center gap-2 text-emerald-800"><Heart size={16} /><strong className="text-xs">Belajar bertahap</strong></div>
+              <p className="text-xs leading-relaxed text-muted-foreground">Bangun pemahaman yang kuat, satu topik setiap hari.</p>
+            </CardContent>
+          </Card>
+          <div className="flex items-center gap-3 rounded-xl border p-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-emerald-800 text-sm font-semibold text-white">S</div>
+            <span className="min-w-0 flex-1">
+              <strong className="block text-sm">Sayang</strong>
+              <small className="block truncate text-xs text-muted-foreground">Personal learning space</small>
+            </span>
+            <ChevronDown className="size-4 text-muted-foreground" />
+          </div>
+        </div>
+      </aside>
+
+      <main className="min-w-0 flex-1 lg:ml-[276px]">
+        <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-3 border-b bg-white/90 px-4 backdrop-blur-md md:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <Button aria-label="Buka navigasi" className="lg:hidden" onClick={() => setSidebarOpen(true)} size="icon" variant="ghost">
+              <Menu />
+            </Button>
+            <div className="flex items-center gap-2 truncate text-sm">
+              <span className="truncate text-muted-foreground">Ruang ilmu</span>
+              <ChevronRight className="size-4 text-muted-foreground" />
+              <strong>Dashboard</strong>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2 md:gap-4">
+            <label className="relative block w-[min(48vw,20rem)]">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                aria-label="Cari modul atau topik"
+                className="h-9 bg-background pl-9 pr-8 text-sm"
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Cari modul atau topik..."
+                value={search}
+              />
+              <kbd className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border bg-white px-1.5 py-0.5 text-[10px] text-muted-foreground sm:block">/</kbd>
+            </label>
+            <Button aria-label="Notifikasi" className="relative text-muted-foreground" size="icon" variant="ghost">
+              <Bell />
+              <span className="absolute right-2 top-2 size-2 rounded-full bg-amber-500 ring-2 ring-white" />
+            </Button>
+            <div className="flex size-9 items-center justify-center rounded-full bg-emerald-800 text-sm font-semibold text-white">S</div>
+          </div>
+        </header>
+
+        <div className="mx-auto w-full max-w-[1440px] space-y-7 px-4 py-6 md:px-8 md:py-8">
+          <section className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="mb-2 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">{formattedDate} <span className="px-1 text-emerald-700">✦</span> YOUR LEARNING SPACE</p>
+              <h1 className="font-heading text-3xl font-normal leading-tight text-emerald-950 sm:text-4xl">Selamat datang kembali, Sayang <span>🌿</span></h1>
+              <p className="mt-2 text-sm text-muted-foreground">Ruang belajar sains gizi, riset, dan analisis statistikmu.</p>
+            </div>
+            <div className="flex items-center gap-2 rounded-xl border bg-white px-4 py-2.5">
+              <span className="text-lg">🔥</span>
+              <span><strong className="block text-sm">5 hari</strong><small className="text-xs text-muted-foreground">streak belajar</small></span>
+            </div>
+          </section>
+
+          <section aria-label="Ringkasan modul belajar">
+            <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-emerald-950 via-emerald-900 to-green-800 text-white ring-0">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 size-72 rounded-full border-[40px] border-white/5" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-40 size-64 rounded-full bg-emerald-400/10 blur-2xl" />
+              <CardContent className="relative flex min-h-64 items-center justify-between gap-8 p-6 sm:p-9">
+                <div className="max-w-2xl">
+                  <Badge className="mb-4 gap-1.5 border-white/20 bg-white/10 text-emerald-50" variant="outline"><Sparkles size={14} /> PERSONAL ACADEMIC DASHBOARD</Badge>
+                  <h2 className="font-heading text-3xl font-normal leading-tight sm:text-4xl">Belajar terarah,<br />bertumbuh dengan percaya diri.</h2>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-emerald-50/80">Delapan modul untuk membangun fondasi ilmu gizi, epidemiologi, biostatistik, dan riset tesis.</p>
+                  <Button className="mt-6 bg-white text-emerald-950 hover:bg-emerald-50" onClick={openLibrary} variant="secondary">
+                    Jelajahi materi <ArrowRight />
+                  </Button>
+                </div>
+                <div aria-hidden="true" className="hidden size-36 shrink-0 flex-col items-center justify-center rounded-full border border-white/25 bg-white/5 sm:flex">
+                  <span className="font-heading text-5xl">08</span>
+                  <small className="mt-1 text-[9px] font-semibold tracking-[0.16em] text-emerald-50/80">CORE MODULES</small>
+                </div>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* <section aria-label="Ringkasan progres belajar" className="stats-grid">
+            <article className="stat-card">
+              <div className="stat-icon stat-icon--peach"><Clock3 size={19} /></div>
+              <div className="stat-label">Waktu belajar</div>
+              <div className="stat-value">4,5 <span>jam</span></div>
+              <div className="stat-change"><ArrowUpRight size={14} /> 12% dari minggu lalu</div>
+            </article>
+            <article className="stat-card">
+              <div className="stat-icon stat-icon--lavender"><BookOpen size={19} /></div>
+              <div className="stat-label">Topik dipelajari</div>
+              <div className="stat-value">{completedTopics} <span>/ {totalTopics} topik</span></div>
+              <div className="mini-progress"><span style={{ width: `${Math.round(completedTopics / totalTopics * 100)}%` }} /></div>
+            </article>
+            <article className="stat-card">
+              <div className="stat-icon stat-icon--yellow"><Flame size={19} /></div>
+              <div className="stat-label">Streak terpanjang</div>
+              <div className="stat-value">5 <span>hari</span></div>
+              <div className="stat-note">Konsisten itu hebat ✨</div>
+            </article>
+            <article className="stat-card">
+              <div className="stat-icon stat-icon--mint"><Trophy size={19} /></div>
+              <div className="stat-label">Target mingguan</div>
+              <div className="stat-value">70 <span>%</span></div>
+              <div className="stat-note">3 dari 5 hari tercapai</div>
+            </article>
+          </section> */}
+
+          {/* <section className="analytics-grid" id="analytics">
+            <article className="panel chart-panel">
+              <div className="panel-heading">
+                <div>
+                  <span className="section-kicker">PROGRES MINGGUAN</span>
+                  <h2>Waktu belajar</h2>
+                </div>
+                <span className="period-select">7 hari terakhir</span>
+              </div>
+              <div className="chart-summary"><strong>4j 48m</strong><span className="positive-change">↗ 12%</span><small>dibanding minggu lalu</small></div>
+              <div className="chart-wrap">
+                <Suspense fallback={<div className="chart-placeholder">Memuat grafik...</div>}>
+                  <WeeklyChart data={weeklyMinutes} />
+                </Suspense>
+              </div>
+            </article>
+
+            <article className="panel goal-panel">
+              <div className="panel-heading">
+                <div>
+                  <span className="section-kicker">LANGKAH KECIL</span>
+                  <h2>Target mingguan</h2>
+                </div>
+                <div className="goal-icon"><Target size={19} /></div>
+              </div>
+              <div className="goal-progress-wrap">
+                <div className="goal-ring"><div><strong>70<span>%</span></strong><small>tercapai</small></div></div>
+                <div className="goal-copy"><strong>Hampir sampai!</strong><p>Tinggal belajar <b>2 hari lagi</b> untuk mencapai target mingguanmu.</p></div>
+              </div>
+              <div className="week-dots" aria-label="3 dari 5 hari target tercapai">
+                {['Sen', 'Sel', 'Rab', 'Kam', 'Jum'].map((day, index) => (
+                  <div className={`week-day ${index < 3 ? 'week-day--done' : ''}`} key={day}>
+                    <span>{index < 3 ? <Check size={14} /> : '·'}</span><small>{day}</small>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </section> */}
+
+          <section className="space-y-4" id="lesson-content">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="mb-1 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">{activeModule.subtitle.toLocaleUpperCase('en')}</p>
+                <h2 className="font-heading text-3xl font-normal text-emerald-950">{activeModule.title}</h2>
+              </div>
+              <Badge className="gap-1.5 bg-white px-3 py-1.5 text-muted-foreground" variant="outline"><BookOpen size={14} /> {activeModule.topics.length} topics</Badge>
+            </div>
+            <Card className="overflow-hidden">
+              <CardHeader className="flex flex-row items-center gap-3 space-y-0 border-b bg-white px-4 py-4 sm:px-6">
+                <div className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${moduleToneClasses[activeModule.tone]}`}><ActiveModuleIcon size={19} /></div>
+                <div className="min-w-0 flex-1">
+                  <CardTitle className="truncate text-base">{activeModule.title}</CardTitle>
+                  <p className="mt-1 text-xs text-muted-foreground">{activeModule.subtitle} · {activeModule.topics.length} learning topics</p>
+                </div>
+                {activeModule.id === 'thesis' && <Badge className="hidden gap-1 sm:inline-flex" variant="secondary"><FolderKanban size={13} /> Thesis workspace</Badge>}
+              </CardHeader>
+              <CardContent className="p-4 sm:p-6">
+                <Tabs
+                  className="gap-5"
+                  onValueChange={(value) => {
+                    if (value === 'overview' || value === 'outline' || value === 'resources') setActiveTab(value)
+                  }}
+                  value={activeTab}
+                >
+                  <TabsList aria-label="Jenis tampilan materi" className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b bg-transparent p-0">
+                    <TabsTrigger className="flex-none rounded-none px-2 py-2 text-xs sm:px-3 sm:text-sm" value="overview">Overview</TabsTrigger>
+                    <TabsTrigger aria-label="Topic outline" className="flex-none gap-2 rounded-none px-2 py-2 text-xs sm:px-3 sm:text-sm" value="outline"><span className="sm:hidden">Outline</span><span className="hidden sm:inline">Topic outline</span><span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px]">{activeModule.topics.length}</span></TabsTrigger>
+                    <TabsTrigger className="flex-none rounded-none px-2 py-2 text-xs sm:px-3 sm:text-sm" value="resources">Resources</TabsTrigger>
+                  </TabsList>
+
+                  <TabsContent className="m-0" value="overview">
+                    {activeModule.id === 'nutrition' && selectedTopic === 'Introduction to Human Nutrition' ? (
+                      <IntroductionToHumanNutrition />
+                    ) : (
+                      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)]">
+                        <Card className="border-emerald-100 bg-emerald-50/50 ring-0">
+                          <CardContent className="p-5 sm:p-6">
+                            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                              <Badge className={moduleToneClasses[activeModule.tone]} variant="secondary">{activeModule.subtitle}</Badge>
+                              <span className="text-xs text-muted-foreground">{String(activeModule.topics.indexOf(selectedTopic) + 1).padStart(2, '0')} / {String(activeModule.topics.length).padStart(2, '0')}</span>
+                            </div>
+                            <div className={`mb-4 flex size-12 items-center justify-center rounded-xl ${moduleToneClasses[activeModule.tone]}`}><ActiveModuleIcon size={22} /></div>
+                            <p className="text-[10px] font-bold tracking-[0.14em] text-muted-foreground">CURRENT TOPIC</p>
+                            <h3 className="mt-2 font-heading text-2xl font-normal text-emerald-950">{selectedTopic}</h3>
+                            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{activeModule.description}</p>
+                            {activeModule.id === 'thesis' && (
+                              <div className="mt-5 flex items-center gap-3 rounded-lg border border-emerald-100 bg-white p-3">
+                                <FolderKanban className="size-5 text-emerald-800" />
+                                <span><strong className="block text-sm">Primary thesis workspace</strong><small className="text-xs text-muted-foreground">Personal space for your main research project.</small></span>
+                              </div>
+                            )}
+                            <div className="mt-5 flex items-start gap-2 rounded-lg border bg-white/80 p-3 text-xs leading-relaxed text-muted-foreground">
+                              <BookOpen className="mt-0.5 size-4 shrink-0 text-emerald-800" />
+                              <span>Lesson notes, references, and supporting materials for this topic can be added here.</span>
+                            </div>
+                          </CardContent>
+                        </Card>
+                        <Card className="ring-0">
+                          <CardHeader className="flex flex-row items-center justify-between pb-3">
+                            <CardTitle className="text-sm">Module topics</CardTitle>
+                            <span className="text-xs text-muted-foreground">{activeModule.topics.length} topics</span>
+                          </CardHeader>
+                          <CardContent className="space-y-1">
+                            {activeModule.topics.slice(0, 5).map((topic, index) => (
+                              <button
+                                className={`flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm transition-colors ${topic === selectedTopic ? 'bg-emerald-50 font-medium text-emerald-900' : 'text-muted-foreground hover:bg-muted'}`}
+                                key={topic}
+                                onClick={() => selectTopic(activeModule.id, topic)}
+                              >
+                                <span className="font-mono text-[10px] text-muted-foreground">{String(index + 1).padStart(2, '0')}</span>
+                                <span className="min-w-0 flex-1">{topic}</span>
+                                {topic === selectedTopic && <Check className="size-4 text-emerald-700" />}
+                              </button>
+                            ))}
+                            {activeModule.topics.length > 5 && (
+                              <Button className="mt-2 w-full" onClick={() => setActiveTab('outline')} variant="ghost">
+                                View all topics <ArrowRight />
+                              </Button>
+                            )}
+                          </CardContent>
+                        </Card>
+                      </div>
+                    )}
+                  </TabsContent>
+
+                  <TabsContent className="m-0" value="outline">
+                    <div className="grid gap-1 sm:grid-cols-2">
+                      {activeModule.topics.map((topic, index) => (
+                        <button
+                          className={`flex items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm transition-colors ${topic === selectedTopic ? 'border-emerald-100 bg-emerald-50 font-medium text-emerald-900' : 'hover:border-border hover:bg-muted/60'}`}
+                          key={topic}
+                          onClick={() => selectTopic(activeModule.id, topic)}
+                        >
+                          <span className="font-mono text-[10px] text-muted-foreground">{String(index + 1).padStart(2, '0')}</span>
+                          <span className="min-w-0 flex-1">{topic}</span>
+                          {topic === selectedTopic && <Check className="size-4 text-emerald-700" />}
+                        </button>
+                      ))}
+                    </div>
+                  </TabsContent>
+
+                  <TabsContent className="m-0" value="resources">
+                    <div className="flex items-start gap-4 rounded-xl border bg-muted/30 p-5 sm:p-6">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800"><FileText size={19} /></div>
+                      <div>
+                        <h3 className="font-heading text-xl text-emerald-950">Study resources</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Reading notes, datasets, videos, and references for <strong className="text-foreground">{selectedTopic}</strong> can be organized in this section.</p>
+                        <span className="mt-3 block text-xs text-muted-foreground">Resource library · {activeModule.title}</span>
+                      </div>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+              </CardContent>
+            </Card>
+          </section>
+
+          <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">Built with care for your learning journey <Heart size={13} className="text-rose-500" /></span>
+            <span>One topic at a time.</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+export default App
