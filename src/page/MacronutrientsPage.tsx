@@ -196,6 +196,10 @@ function IntroductionToMacronutrients() {
             <p><strong>Hal yang perlu diingat:</strong> Istilah “makro” menunjukkan jumlah zat gizi yang
               dibutuhkan relatif besar, bukan berarti zat gizi tersebut lebih penting daripada mikronutrien.</p>
           </div>
+          <div className="mt-3 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-emerald-950">
+            <Lightbulb className="mt-1 size-5 shrink-0 text-emerald-700" />
+            <p><strong>Analogi sederhana:</strong> Dalam sebuah rumah, karbohidrat seperti listrik yang mudah dipakai untuk menjalankan kegiatan, lemak seperti cadangan energi sekaligus bahan pelindung, dan protein seperti bahan serta tukang untuk membangun dan memperbaiki bagian rumah. Tubuh dapat memakai zat gizi dengan cara yang saling berhubungan, jadi ketiganya tidak benar-benar bisa saling menggantikan.</p>
+          </div>
         </section>
 
         <section aria-labelledby="macro-types" className="border-t py-6">

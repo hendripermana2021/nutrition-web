@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -30,7 +30,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import IntroductionToHumanNutrition from './page/IntroductionToHumanNutrition'
+import IntroductionToMacronutrients from './page/MacronutrientsPage'
+import NutritionTopicLesson from './page/NutritionTopicLesson'
 import { TopicOverviewLayout } from './page/TopicOverviewLayout'
+
+const EpidemiologyTopicLesson = lazy(() => import('./page/EpidemiologyTopicLesson'))
 
 const formattedDate = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -73,28 +77,28 @@ const modules: LearningModule[] = [
   },
   {
     id: 'epidemiology',
-    title: 'Epidemiology',
-    subtitle: 'Core Learning Module 02',
-    description: 'Understand how health patterns are described, compared, and studied in populations.',
+    title: 'Epidemiologi',
+    subtitle: 'Modul Inti 02',
+    description: 'Pelajari pola masalah kesehatan, faktor yang memengaruhinya, dan cara menelitinya pada populasi.',
     icon: Activity,
     tone: 'peach',
     completed: 3,
     topics: [
-      'Introduction to Epidemiology',
-      'Descriptive Epidemiology',
-      'Analytical Epidemiology',
-      'Prevalence and Incidence',
-      'Cross-sectional Study',
-      'Cohort Study',
-      'Case-control Study',
-      'Selection Bias',
-      'Information Bias',
-      'Confounding',
-      'Effect Modification',
-      'Causal Inference',
-      'Measures of Disease Frequency',
-      'Study Design',
-      'Bias and Confounding'
+      'Pengantar Epidemiologi',
+      'Epidemiologi Deskriptif',
+      'Epidemiologi Analitik',
+      'Prevalensi dan Insidensi',
+      'Studi Potong Lintang',
+      'Studi Kohort',
+      'Studi Kasus-Kontrol',
+      'Bias Seleksi',
+      'Bias Informasi',
+      'Perancu',
+      'Modifikasi Efek',
+      'Inferensi Kausal',
+      'Ukuran Frekuensi Penyakit',
+      'Desain Penelitian',
+      'Bias dan Perancu',
     ],
   },
   {
@@ -592,15 +596,23 @@ function App() {
                   <TabsContent className="m-0" value="overview">
                     {activeModule.id === 'nutrition' && selectedTopic === 'Introduction to Human Nutrition' ? (
                       <IntroductionToHumanNutrition />
+                    ) : activeModule.id === 'nutrition' && selectedTopic === 'Macronutrients' ? (
+                      <IntroductionToMacronutrients />
+                    ) : activeModule.id === 'nutrition' ? (
+                      <NutritionTopicLesson topic={selectedTopic} />
+                    ) : activeModule.id === 'epidemiology' ? (
+                      <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi epidemiologi...</div>}>
+                        <EpidemiologyTopicLesson topic={selectedTopic} />
+                      </Suspense>
                     ) : (
-                       <TopicOverviewLayout
-                          activeModule={activeModule}
-                          selectedTopic={selectedTopic}
-                          selectTopic={selectTopic}
-                          setActiveTab={setActiveTab}
-                          moduleToneClasses={moduleToneClasses}
-                          ActiveModuleIcon={ActiveModuleIcon}
-                        />
+                      <TopicOverviewLayout
+                        activeModule={activeModule}
+                        selectedTopic={selectedTopic}
+                        selectTopic={selectTopic}
+                        setActiveTab={setActiveTab}
+                        moduleToneClasses={moduleToneClasses}
+                        ActiveModuleIcon={ActiveModuleIcon}
+                      />
                     )}
                   </TabsContent>
 

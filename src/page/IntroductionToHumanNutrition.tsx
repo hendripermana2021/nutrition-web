@@ -202,6 +202,10 @@ function IntroductionToHumanNutrition() {
             <Lightbulb className="mt-1 size-5 shrink-0 text-amber-700" />
             <p><strong>Perbedaan yang perlu dipahami:</strong> Makanan adalah sesuatu yang kita konsumsi, sedangkan zat gizi merupakan komponen dalam makanan yang dibutuhkan tubuh. Satu jenis makanan mengandung campuran berbagai komponen, bukan hanya satu zat gizi.</p>
           </div>
+          <div className="mt-3 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-emerald-950">
+            <Lightbulb className="mt-1 size-5 shrink-0 text-emerald-700" />
+            <p><strong>Analogi sederhana:</strong> Bayangkan tubuh seperti kota. Makanan adalah kiriman bahan dari luar kota; pencernaan membongkar paket, usus menjadi pintu masuk, darah menjadi kendaraan pengantar, dan sel menggunakan kiriman untuk bekerja atau menyimpannya. Analogi ini membantu membayangkan alurnya, walau proses tubuh sebenarnya jauh lebih kompleks.</p>
+          </div>
         </section>
 
         <section aria-labelledby="nutrition-nutrients" className="border-t py-6">
