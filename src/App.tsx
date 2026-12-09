@@ -35,6 +35,8 @@ import NutritionTopicLesson from './page/NutritionTopicLesson'
 import { TopicOverviewLayout } from './page/TopicOverviewLayout'
 
 const EpidemiologyTopicLesson = lazy(() => import('./page/EpidemiologyTopicLesson'))
+const ResearchMethodologyTopicLesson = lazy(() => import('./page/ResearchMethodologyTopicLesson'))
+const BiostatisticsTopicLesson = lazy(() => import('./page/BiostatisticsTopicLesson'))
 
 const formattedDate = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -103,56 +105,56 @@ const modules: LearningModule[] = [
   },
   {
     id: 'research-methodology',
-    title: 'Research Methodology',
-    subtitle: 'Core Learning Module 03',
-    description: 'Plan a rigorous study, from a clear research question through ethical data collection.',
+    title: 'Metodologi Penelitian',
+    subtitle: 'Modul Inti 03',
+    description: 'Rancang penelitian yang kuat, dari pertanyaan yang jelas hingga pengumpulan data yang etis.',
     icon: FlaskConical,
     tone: 'lavender',
     completed: 3,
     topics: [
-      'Scientific Research Process',
-      'Research Questions',
+      'Proses Penelitian Ilmiah',
+      'Pertanyaan Penelitian',
       'PICO / PECO',
-      'Hypothesis Development',
-      'Study Population',
-      'Sampling Methods',
-      'Sample Size Calculation',
-      'Independent Variables',
-      'Dependent Variables',
-      'Covariates',
-      'Questionnaire Design',
-      'Research Ethics',
+      'Pengembangan Hipotesis',
+      'Populasi Penelitian',
+      'Metode Sampling',
+      'Perhitungan Ukuran Sampel',
+      'Variabel Independen',
+      'Variabel Dependen',
+      'Kovariat',
+      'Perancangan Kuesioner',
+      'Etika Penelitian',
     ],
   },
   {
     id: 'biostatistics',
-    title: 'Biostatistics',
-    subtitle: 'Core Learning Module 04',
-    description: 'Build confidence with statistical concepts, tests, and models used in health research.',
+    title: 'Biostatistik',
+    subtitle: 'Modul Inti 04',
+    description: 'Pahami konsep, uji, dan model statistik yang digunakan dalam penelitian kesehatan.',
     icon: BarChart3,
     tone: 'blue',
     completed: 4,
     topics: [
-      'Descriptive Statistics',
-      'Mean, Median, Mode',
-      'Standard Deviation',
-      'Probability',
-      'Normal Distribution',
-      'Sampling Distribution',
-      'Standard Error',
-      'Confidence Intervals',
-      'Hypothesis Testing',
-      'p-values',
-      't-test',
+      'Statistik Deskriptif',
+      'Rata-rata, Median, dan Modus',
+      'Simpangan Baku',
+      'Probabilitas',
+      'Distribusi Normal',
+      'Distribusi Sampling',
+      'Standard Error (Kesalahan Baku)',
+      'Interval Kepercayaan',
+      'Uji Hipotesis',
+      'Nilai-p',
+      'Uji-t',
       'ANOVA',
-      'Chi-square',
-      'Correlation',
-      'Linear Regression',
-      'Logistic Regression',
-      'Multivariable Analysis',
-      'Comparing Two Groups',
-      'Association Between Categorical Variables',
-      'Correlation and Linear Regression'
+      'Uji Chi-kuadrat',
+      'Korelasi',
+      'Regresi Linear',
+      'Regresi Logistik',
+      'Analisis Multivariabel',
+      'Membandingkan Dua Kelompok',
+      'Asosiasi Antarvariabel Kategorik',
+      'Korelasi dan Regresi Linear'
     ],
   },
   {
@@ -603,6 +605,14 @@ function App() {
                     ) : activeModule.id === 'epidemiology' ? (
                       <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi epidemiologi...</div>}>
                         <EpidemiologyTopicLesson topic={selectedTopic} />
+                      </Suspense>
+                    ) : activeModule.id === 'research-methodology' ? (
+                      <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi metodologi penelitian...</div>}>
+                        <ResearchMethodologyTopicLesson topic={selectedTopic} />
+                      </Suspense>
+                    ) : activeModule.id === 'biostatistics' ? (
+                      <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi biostatistik...</div>}>
+                        <BiostatisticsTopicLesson topic={selectedTopic} />
                       </Suspense>
                     ) : (
                       <TopicOverviewLayout
