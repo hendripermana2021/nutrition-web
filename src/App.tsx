@@ -37,6 +37,10 @@ import { TopicOverviewLayout } from './page/TopicOverviewLayout'
 const EpidemiologyTopicLesson = lazy(() => import('./page/EpidemiologyTopicLesson'))
 const ResearchMethodologyTopicLesson = lazy(() => import('./page/ResearchMethodologyTopicLesson'))
 const BiostatisticsTopicLesson = lazy(() => import('./page/BiostatisticsTopicLesson'))
+const SasTopicLesson = lazy(() => import('./page/SasTopicLesson'))
+const AnalysisLabTopicLesson = lazy(() => import('./page/AnalysisLabTopicLesson'))
+const ScientificResearchTopicLesson = lazy(() => import('./page/ScientificResearchTopicLesson'))
+const ThesisTopicLesson = lazy(() => import('./page/ThesisTopicLesson'))
 
 const formattedDate = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -159,93 +163,93 @@ const modules: LearningModule[] = [
   },
   {
     id: 'sas',
-    title: 'SAS Programming',
-    subtitle: 'Core Learning Module 05',
-    description: 'Learn the SAS workflow for importing, preparing, transforming, and analyzing data.',
+    title: 'Pemrograman SAS',
+    subtitle: 'Modul Inti 05',
+    description: 'Pelajari alur SAS untuk mengimpor, menyiapkan, mengubah, dan menganalisis data.',
     icon: Code2,
     tone: 'yellow',
     completed: 5,
     topics: [
-      'Introduction to SAS',
-      'SAS Studio Environment',
-      'SAS Dataset Structure',
+      'Pengenalan SAS',
+      'Lingkungan SAS Studio',
+      'Struktur Dataset SAS',
       'DATA Step',
-      'PROC IMPORT',
-      'PROC CONTENTS',
-      'PROC PRINT',
-      'PROC SORT',
-      'PROC FREQ',
-      'PROC MEANS',
-      'PROC SUMMARY',
-      'PROC TTEST',
-      'PROC GLM',
-      'PROC REG',
-      'PROC LOGISTIC',
-      'Data Cleaning',
-      'Missing Data',
-      'Variable Transformation',
+      'Mengimpor Data (PROC IMPORT)',
+      'Memeriksa Struktur (PROC CONTENTS)',
+      'Menampilkan Data (PROC PRINT)',
+      'Mengurutkan Data (PROC SORT)',
+      'Frekuensi dan Tabel Silang (PROC FREQ)',
+      'Ringkasan Statistik (PROC MEANS)',
+      'Ringkasan Data (PROC SUMMARY)',
+      'Uji-t (PROC TTEST)',
+      'ANOVA / GLM (PROC GLM)',
+      'Regresi Linear (PROC REG)',
+      'Regresi Logistik (PROC LOGISTIC)',
+      'Pembersihan Data',
+      'Data Hilang',
+      'Transformasi Variabel',
     ],
   },
   {
     id: 'analysis-lab',
-    title: 'Statistical Analysis Laboratory',
-    subtitle: 'Core Learning Module 06',
-    description: 'Practice a complete analysis workflow, from exploring a dataset to communicating results.',
+    title: 'Laboratorium Analisis Statistik',
+    subtitle: 'Modul Inti 06',
+    description: 'Latih alur analisis lengkap, dari mengeksplorasi dataset hingga menyampaikan hasil.',
     icon: Microscope,
     tone: 'mint',
     completed: 2,
     topics: [
-      'Dataset Exploration',
-      'Data Cleaning',
-      'Missing Data Analysis',
-      'Descriptive Analysis',
-      'Bivariate Analysis',
-      'Multivariable Analysis',
-      'Regression Diagnostics',
-      'Statistical Interpretation',
-      'Tables and Figures',
+      'Eksplorasi Dataset',
+      'Pembersihan Data',
+      'Analisis Data Hilang',
+      'Analisis Deskriptif',
+      'Analisis Bivariat',
+      'Analisis Multivariabel',
+      'Diagnostik Regresi',
+      'Interpretasi Statistik',
+      'Tabel dan Visualisasi',
     ],
   },
   {
     id: 'scientific-research',
-    title: 'Scientific Research',
-    subtitle: 'Core Learning Module 07',
-    description: 'Develop literature search, critical appraisal, and scientific writing skills.',
+    title: 'Penelitian Ilmiah',
+    subtitle: 'Modul Inti 07',
+    description: 'Kembangkan keterampilan menelusuri literatur, menelaah bukti, dan menulis ilmiah.',
     icon: FileText,
     tone: 'rose',
     completed: 2,
     topics: [
-      'Scientific Literature Search',
-      'PubMed Research',
-      'Literature Review',
-      'Research Gap',
-      'Critical Appraisal',
-      'Scientific Paper Structure',
-      'Abstract Writing',
-      'Results Writing',
-      'Discussion Writing',
-      'Academic English',
+      'Pencarian Literatur Ilmiah',
+      'Penelusuran PubMed',
+      'Tinjauan Pustaka',
+      'Kesenjangan Penelitian',
+      'Telaah Kritis',
+      'Struktur Artikel Ilmiah',
+      'Menulis Abstrak',
+      'Menulis Hasil',
+      'Menulis Diskusi',
+      'Bahasa Inggris Akademik',
     ],
   },
   {
     id: 'thesis',
-    title: 'Thesis Research Studio',
-    subtitle: 'Core Learning Module 08',
-    description: 'Personal research workspace for the primary thesis project.',
+    title: 'Studio Riset Tesis',
+    subtitle: 'Modul Inti 08',
+    description: 'Ruang belajar untuk merancang dan mengembangkan proyek tesis utama.',
     icon: FolderKanban,
     tone: 'gold',
     completed: 1,
     topics: [
-      'Research Question',
-      'Literature Review',
-      'Research Framework',
-      'Study Design',
-      'Variable Definition',
-      'Dataset Preparation',
-      'Statistical Analysis Plan',
-      'SAS Implementation',
-      'Results Interpretation',
-      'Thesis Writing',
+      'Pertanyaan Penelitian',
+      'Tinjauan Pustaka',
+      'Kerangka Penelitian',
+      'Desain Studi',
+      'Definisi Variabel',
+      'Persiapan Dataset',
+      'Rencana Analisis Statistik',
+      'Implementasi SAS',
+      'Interpretasi Hasil',
+      'Penulisan Tesis',
     ],
   },
 ]
@@ -613,6 +617,22 @@ function App() {
                     ) : activeModule.id === 'biostatistics' ? (
                       <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi biostatistik...</div>}>
                         <BiostatisticsTopicLesson topic={selectedTopic} />
+                      </Suspense>
+                    ) : activeModule.id === 'sas' ? (
+                      <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi SAS...</div>}>
+                        <SasTopicLesson topic={selectedTopic} />
+                      </Suspense>
+                    ) : activeModule.id === 'analysis-lab' ? (
+                      <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi laboratorium analisis...</div>}>
+                        <AnalysisLabTopicLesson topic={selectedTopic} />
+                      </Suspense>
+                    ) : activeModule.id === 'scientific-research' ? (
+                      <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi penelitian ilmiah...</div>}>
+                        <ScientificResearchTopicLesson topic={selectedTopic} />
+                      </Suspense>
+                    ) : activeModule.id === 'thesis' ? (
+                      <Suspense fallback={<div className="py-8 text-center text-sm text-muted-foreground">Memuat materi tesis...</div>}>
+                        <ThesisTopicLesson topic={selectedTopic} />
                       </Suspense>
                     ) : (
                       <TopicOverviewLayout
