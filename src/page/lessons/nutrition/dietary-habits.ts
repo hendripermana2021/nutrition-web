@@ -1,55 +1,101 @@
+
 import type { CoreLesson } from '../lessonTypes'
 
 const lesson: CoreLesson = {
-    topic: 'Dietary Habits',
-    title: 'Kebiasaan dan Pola Makan',
-    englishTitle: 'Dietary Habits',
-    introduction:
-      'Kebiasaan makan adalah perilaku yang berulang terkait pemilihan, waktu, tempat, dan cara mengonsumsi makanan. Kebiasaan terbentuk dari gabungan kebutuhan tubuh, pengalaman, keluarga, budaya, rutinitas, emosi, ketersediaan pangan, waktu, biaya, dan lingkungan. Memahaminya membantu menjelaskan pola makan tanpa menyederhanakannya sebagai soal kemauan semata.',
-    objectives: [
-      'Membedakan kebiasaan makan dari satu kali pilihan makanan.',
-      'Mengenali pengaruh biologis, sosial, budaya, dan lingkungan terhadap makan.',
-      'Menerapkan pendekatan perubahan kebiasaan yang realistis dan tidak menghakimi.',
-    ],
-    analogy:
-      'Kebiasaan makan seperti jalur yang sering dilalui di taman. Semakin sering digunakan, jalur itu semakin mudah dipilih tanpa banyak berpikir. Untuk membangun jalur baru, seseorang dapat membuat langkah kecil yang mudah diulang dan mengatur lingkungan agar pilihan yang diinginkan lebih mudah dijangkau. Jalur lama tidak selalu bisa diubah hanya dengan “niat”; waktu, biaya, budaya, dan keadaan hidup ikut menentukan.',
-    sections: [
-      {
-        title: 'Apa saja yang membentuk kebiasaan makan?',
-        paragraphs: [
-          'Rasa lapar dan kenyang adalah sinyal biologis, tetapi keputusan makan juga dipengaruhi jadwal kerja atau sekolah, tradisi keluarga, agama, kebiasaan berkumpul, iklan, ketersediaan toko, harga pangan, keterampilan memasak, serta fasilitas penyimpanan dan memasak.',
-          'Pengalaman masa kecil, preferensi rasa, stres, suasana hati, kurang tidur, dan kondisi kesehatan juga dapat memengaruhi perilaku. Satu faktor jarang menjelaskan seluruh kebiasaan seseorang. Pola makan keluarga atau komunitas dapat menjadi sumber dukungan, identitas, dan kebersamaan, bukan sekadar daftar zat gizi.',
-        ],
-      },
-      {
-        title: 'Memahami pemicu dan rutinitas',
-        paragraphs: [
-          'Salah satu cara sederhana mengamati kebiasaan adalah mencatat situasi sebelum makan, perilaku yang terjadi, dan hal yang membuatnya berulang. Misalnya, jadwal rapat yang padat dapat membuat seseorang melewatkan makan siang, lalu memilih camilan yang tersedia saat sore. Pengamatan ini bukan diagnosis, melainkan petunjuk tentang kebutuhan atau hambatan.',
-          'Perubahan akan lebih mungkin bertahan bila sesuai kehidupan nyata. Menyiapkan pilihan praktis, menaruh air minum di tempat mudah dijangkau, merencanakan camilan, atau menambahkan sayur ke hidangan yang sudah biasa dapat menjadi langkah kecil. Tidak semua langkah cocok untuk setiap rumah tangga.',
-        ],
-      },
-      {
-        title: 'Perubahan bertahap dan dukungan lingkungan',
-        paragraphs: [
-          'Pilih satu perubahan yang jelas, dapat dilakukan, dan bisa diulang, lalu amati apa yang membantu atau menghalanginya. Fokus pada penambahan kebiasaan yang mendukung—misalnya variasi pangan atau waktu makan yang lebih teratur bila memungkinkan—sering lebih konstruktif daripada memberi label makanan sebagai “baik” atau “buruk”.',
-          'Lingkungan juga dapat diubah: membuat bahan makanan lebih mudah dijangkau, menyepakati waktu makan bersama, atau meminta pilihan yang sesuai di tempat kerja. Jika akses pangan terbatas, solusi perlu mempertimbangkan biaya, transportasi, waktu, serta dukungan komunitas dan layanan sosial.',
-        ],
-      },
-      {
-        title: 'Sikap yang tidak menghakimi',
-        paragraphs: [
-          'Berat badan atau pilihan makan tidak memberi tahu keseluruhan cerita kesehatan seseorang. Rasa bersalah dan aturan yang terlalu kaku dapat memperburuk hubungan dengan makanan bagi sebagian orang. Dengarkan pengalaman individu, hormati budaya dan preferensinya, serta gunakan tujuan yang disepakati bersama.',
-          'Kesulitan makan yang berkaitan dengan rasa takut, kehilangan kendali, pembatasan ekstrem, atau tekanan emosional layak dibicarakan dengan tenaga kesehatan yang sesuai. Materi pendidikan umum tidak menggantikan penilaian profesional.',
-        ],
-      },
-    ],
-    example:
-      'Jika sarapan sering terlewat karena terburu-buru, langkah pertama bukan menyalahkan diri sendiri. Amati penyebabnya: waktu bangun, rasa lapar, akses makanan, atau jadwal perjalanan. Bila sesuai, seseorang dapat mencoba menyiapkan makanan sederhana pada malam sebelumnya atau memilih opsi praktis yang tersedia. Keberhasilan diukur dari kecocokan dengan rutinitas, bukan dari kesempurnaan.',
-    takeaways: [
-      'Kebiasaan makan terbentuk oleh faktor biologis, budaya, sosial, ekonomi, dan lingkungan.',
-      'Mengamati pemicu serta hambatan lebih berguna daripada menyalahkan diri.',
-      'Perubahan kecil, realistis, dan didukung lingkungan dapat lebih mudah dipertahankan.',
-    ],
-  }
+  topic: 'Dietary Habits',
+  title: 'Kebiasaan dan Pola Makan',
+  englishTitle: 'Dietary Habits',
+
+  difficulty: 'beginner',
+  estimatedDuration: 10,
+
+  introduction:
+    'Kebiasaan makan adalah perilaku yang dilakukan berulang kali saat memilih, menyiapkan, dan mengonsumsi makanan. Contohnya adalah sarapan setiap pagi, makan bersama keluarga, atau membeli camilan setelah sekolah. Kebiasaan ini tidak terbentuk begitu saja, tetapi dipengaruhi oleh keluarga, budaya, lingkungan, waktu, biaya, dan kebutuhan tubuh.',
+
+  objectives: [
+    'Memahami pengertian kebiasaan makan.',
+    'Mengetahui faktor yang memengaruhi pola makan.',
+    'Mengenali hubungan antara kebiasaan dan lingkungan.',
+    'Memahami cara membangun kebiasaan makan yang lebih sehat.',
+  ],
+
+  analogy:
+    'Bayangkan kebiasaan makan seperti jalan yang sering kita lewati. Jika setiap pagi kita terbiasa sarapan, lama-kelamaan hal itu menjadi rutinitas. Sebaliknya, jika kita sering melewatkan sarapan, kebiasaan tersebut juga bisa terbentuk. Untuk membuat kebiasaan baru, kita bisa memulai dari langkah kecil yang mudah dilakukan berulang kali.',
+
+  sections: [
+    {
+      title: '1. Apa Itu Kebiasaan Makan?',
+      paragraphs: [
+        'Kebiasaan makan adalah pola perilaku seseorang dalam memilih dan mengonsumsi makanan sehari-hari. Kebiasaan ini mencakup jenis makanan, jumlah, waktu, tempat, dan cara makan.',
+        'Contohnya, seseorang terbiasa sarapan sebelum sekolah, makan siang bersama teman, dan minum air putih setelah berolahraga. Jika perilaku tersebut dilakukan berulang kali, perilaku itu menjadi bagian dari rutinitas.',
+        'Kebiasaan makan berbeda dengan satu kali pilihan makanan. Makan sayur sekali belum berarti seseorang memiliki kebiasaan makan sayur. Kita perlu melihat pola yang dilakukan dalam jangka waktu tertentu.',
+      ],
+      points: [
+        'Jenis makanan: apa yang biasa dimakan.',
+        'Waktu makan: kapan seseorang makan.',
+        'Jumlah makanan: seberapa banyak makanan dikonsumsi.',
+        'Cara makan: di mana dan bagaimana seseorang makan.',
+      ],
+    },
+
+    {
+      title: '2. Apa yang Memengaruhi Kebiasaan Makan?',
+      paragraphs: [
+        'Kebiasaan makan dipengaruhi oleh banyak hal. Rasa lapar dan kenyang berasal dari sinyal tubuh, tetapi keputusan untuk makan juga dipengaruhi oleh keadaan di sekitar kita.',
+        'Keluarga dan budaya dapat menentukan jenis makanan yang biasa disajikan. Harga dan ketersediaan pangan memengaruhi makanan yang bisa dibeli. Jadwal sekolah atau pekerjaan juga dapat menentukan waktu makan.',
+        'Selain itu, suasana hati, stres, kurang tidur, iklan, dan lingkungan pertemanan dapat memengaruhi pilihan makanan seseorang. Karena itu, kebiasaan makan tidak hanya bergantung pada kemauan pribadi.',
+      ],
+      points: [
+        'Biologis: rasa lapar, kenyang, dan kebutuhan tubuh.',
+        'Keluarga dan budaya: tradisi serta makanan yang biasa dikonsumsi.',
+        'Ekonomi: harga dan kemampuan membeli makanan.',
+        'Lingkungan: ketersediaan makanan di rumah, sekolah, atau tempat kerja.',
+        'Psikologis: suasana hati, stres, dan pengalaman pribadi.',
+      ],
+    },
+
+    {
+      title: '3. Bagaimana Kebiasaan Makan Terbentuk?',
+      paragraphs: [
+        'Kebiasaan biasanya terbentuk melalui pengulangan. Ketika seseorang melakukan perilaku yang sama dalam situasi tertentu secara berulang, perilaku tersebut dapat menjadi rutinitas.',
+        'Misalnya, seorang siswa selalu membeli camilan setelah pulang sekolah karena melewati toko yang sama setiap hari. Lama-kelamaan, melewati toko tersebut dapat menjadi pemicu untuk membeli camilan.',
+        'Untuk memahami kebiasaan, kita bisa mengamati tiga hal: pemicu, perilaku, dan hasilnya. Pemicu adalah sesuatu yang mendorong tindakan, perilaku adalah tindakan yang dilakukan, sedangkan hasil adalah sesuatu yang membuat perilaku tersebut mungkin diulang.',
+      ],
+      points: [
+        'Pemicu: merasa lapar atau melihat makanan.',
+        'Perilaku: membeli dan memakan camilan.',
+        'Hasil: merasa kenyang atau menikmati rasanya.',
+      ],
+    },
+
+    {
+      title: '4. Bagaimana Membangun Kebiasaan Makan yang Lebih Sehat?',
+      paragraphs: [
+        'Mengubah kebiasaan makan tidak harus dilakukan sekaligus. Perubahan kecil yang mudah dilakukan dan diulang sering kali lebih realistis untuk dipertahankan.',
+        'Contohnya, seseorang yang jarang makan sayur dapat mulai menambahkan satu jenis sayuran ke dalam makanan sehari-hari. Orang yang sering lupa minum dapat menyediakan botol air di dekat tempat belajar atau bekerja.',
+        'Lingkungan juga dapat membantu. Menyiapkan bahan makanan di rumah, merencanakan waktu makan, dan makan bersama keluarga dapat membuat kebiasaan sehat lebih mudah dilakukan.',
+        'Jika seseorang mengalami kesulitan mengubah pola makan karena biaya, waktu, kondisi kesehatan, atau ketersediaan pangan, solusi perlu disesuaikan dengan keadaannya. Tujuannya bukan menjadi sempurna, tetapi membangun kebiasaan yang lebih baik secara bertahap.',
+      ],
+      points: [
+        'Mulai dari satu perubahan kecil.',
+        'Pilih perubahan yang sesuai dengan rutinitas.',
+        'Buat makanan yang lebih bergizi mudah dijangkau.',
+        'Lakukan secara bertahap dan konsisten.',
+        'Jangan menyalahkan diri sendiri ketika sesekali gagal.',
+      ],
+    },
+  ],
+
+  example:
+    'Andi sering melewatkan sarapan karena bangun terlalu siang. Akibatnya, ia merasa lapar ketika belajar di sekolah. Daripada menyalahkan dirinya sendiri, Andi mencoba menyiapkan roti dan telur pada malam sebelumnya. Dengan cara ini, ia memiliki pilihan sarapan yang lebih praktis. Contoh ini menunjukkan bahwa perubahan kebiasaan dapat dimulai dengan memahami penyebab masalah dan membuat langkah kecil yang sesuai.',
+
+  takeaways: [
+    'Kebiasaan makan adalah perilaku yang dilakukan berulang kali dalam kehidupan sehari-hari.',
+    'Keluarga, budaya, ekonomi, lingkungan, dan kondisi tubuh memengaruhi pola makan.',
+    'Kebiasaan terbentuk melalui pengulangan dan dapat dipengaruhi oleh pemicu di sekitar kita.',
+    'Perubahan kecil yang realistis dapat membantu membangun kebiasaan makan yang lebih sehat.',
+    'Memahami keadaan seseorang lebih baik daripada menghakimi pilihan makanannya.',
+  ],
+}
 
 export default lesson

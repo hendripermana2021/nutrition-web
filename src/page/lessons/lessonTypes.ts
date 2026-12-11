@@ -1,7 +1,16 @@
+
+export type LessonImage = {
+  src: string
+  alt: string
+  caption?: string
+  position?: 'top' | 'middle' | 'bottom'
+}
+
 export type LessonSection = {
   title: string
   paragraphs: string[]
   points?: string[]
+  image?: LessonImage
 }
 
 export type CoreLesson = {
@@ -14,7 +23,19 @@ export type CoreLesson = {
   sections: LessonSection[]
   example: string
   takeaways: string[]
+
+  // Optional learning enhancements
+  coverImage?: LessonImage
+  references?: {
+    title: string
+    author?: string
+    year?: number
+    url?: string
+  }[]
+  difficulty?: 'beginner' | 'intermediate' | 'advanced'
+  estimatedDuration?: number
 }
+
 
 export type KnowledgeCheck = {
   question: string

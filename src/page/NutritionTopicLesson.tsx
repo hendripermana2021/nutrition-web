@@ -236,6 +236,24 @@ export default function NutritionTopicLesson({ topic }: NutritionTopicLessonProp
                     ))}
                   </ul>
                 )}
+
+                {section.image && (
+                  <figure className="my-4 space-y-2">
+                    <img
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      className="w-full rounded-xl border object-cover"
+                      loading="lazy"
+                    />
+
+                    {section.image.caption && (
+                      <figcaption className="text-center text-xs leading-relaxed text-muted-foreground">
+                        {section.image.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+
               </CardContent>
             </Card>
           </section>

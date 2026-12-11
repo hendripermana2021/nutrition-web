@@ -1,55 +1,166 @@
+
 import type { CoreLesson } from '../lessonTypes'
 
 const lesson: CoreLesson = {
-    topic: 'Nutritional Status',
-    title: 'Status Gizi dan Cara Menilainya',
-    englishTitle: 'Nutritional Status',
-    introduction:
-      'Status gizi menggambarkan keadaan tubuh yang terbentuk dari hubungan antara asupan zat gizi, kebutuhan, penyerapan, penggunaan, kesehatan, dan lingkungan. Penilaian status gizi menggabungkan beberapa jenis informasi; satu angka atau satu tanda fisik saja biasanya tidak cukup untuk memberi gambaran menyeluruh.',
-    objectives: [
-      'Menjelaskan arti status gizi dan mengapa penilaiannya menggunakan beberapa sumber informasi.',
-      'Mengenali komponen antropometri, biokimia, klinis, dan riwayat asupan.',
-      'Memahami kegunaan sekaligus keterbatasan indikator seperti indeks massa tubuh.',
-    ],
-    analogy:
-      'Menilai status gizi seperti memeriksa kesehatan sebuah kebun. Tinggi tanaman saja tidak menjelaskan apakah tanahnya subur, akarnya sehat, airnya cukup, atau ada hama. Kita perlu melihat beberapa petunjuk bersama: pertumbuhan, kondisi tanah, daun, air, dan riwayat perawatannya. Pada manusia, indikator tubuh juga perlu dibaca bersama riwayat makan dan kesehatan, bukan sebagai label tunggal.',
-    sections: [
-      {
-        title: 'Empat kelompok informasi yang saling melengkapi',
-        paragraphs: [
-          'Pendekatan ABCD sering digunakan sebagai kerangka pengantar. Antropometri (A) mencakup ukuran tubuh seperti berat, tinggi, lingkar tubuh, dan pola pertumbuhan. Biokimia (B) mencakup pemeriksaan laboratorium tertentu. Klinis (C) mencakup riwayat kesehatan dan tanda fisik. Dietary (D) mencakup pola konsumsi, akses pangan, dan faktor yang memengaruhi asupan.',
-          'Setiap kelompok memiliki kelebihan dan keterbatasan. Hasil laboratorium dapat dipengaruhi peradangan atau penyakit; ukuran tubuh dipengaruhi cairan dan komposisi tubuh; tanda fisik bisa muncul terlambat atau memiliki banyak penyebab. Karena itu, interpretasi perlu mempertimbangkan keseluruhan konteks.',
-        ],
+  topic: 'Nutritional Status',
+  title: 'Status Gizi dan Cara Menilainya',
+  englishTitle: 'Nutritional Status',
+
+  difficulty: 'beginner',
+  estimatedDuration: 12,
+
+  coverImage: {
+    src: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80',
+    alt: 'Berbagai makanan bergizi dalam satu hidangan',
+    caption: 'Status gizi berkaitan dengan asupan makanan, kebutuhan, dan kondisi kesehatan tubuh.',
+  },
+
+  introduction:
+    'Status gizi adalah gambaran keadaan tubuh yang dipengaruhi oleh makanan yang dikonsumsi, kebutuhan zat gizi, dan kondisi kesehatan. Tubuh membutuhkan zat gizi untuk tumbuh, memperbaiki jaringan, dan menjalankan berbagai fungsi. Untuk mengetahui status gizi seseorang, kita tidak cukup hanya melihat berat badan. Kita perlu menggabungkan beberapa informasi tentang ukuran tubuh, hasil pemeriksaan, kondisi fisik, dan kebiasaan makan.',
+
+  objectives: [
+    'Memahami pengertian status gizi.',
+    'Mengenali empat cara utama menilai status gizi (ABCD).',
+    'Memahami cara menghitung dan keterbatasan IMT.',
+    'Membedakan skrining dengan diagnosis.',
+    'Memahami pentingnya menilai kondisi seseorang secara menyeluruh.',
+  ],
+
+  analogy:
+    'Bayangkan kita ingin mengetahui apakah sebuah kebun tumbuh dengan baik. Kita tidak cukup hanya mengukur tinggi tanamannya. Kita juga perlu memeriksa kondisi tanah, air, daun, dan akarnya. Begitu juga dengan manusia. Berat dan tinggi badan saja belum cukup untuk mengetahui status gizi. Kita perlu melihat hasil pengukuran tubuh, pemeriksaan kesehatan, kondisi fisik, dan makanan yang dikonsumsi.',
+
+  sections: [
+    {
+      title: '1. Apa Itu Status Gizi?',
+      paragraphs: [
+        'Status gizi menggambarkan keadaan tubuh berdasarkan hubungan antara zat gizi yang masuk, kebutuhan tubuh, dan bagaimana tubuh menggunakan zat gizi tersebut.',
+        'Jika tubuh mendapatkan zat gizi yang cukup dan dapat menggunakannya dengan baik, zat gizi tersebut membantu mendukung pertumbuhan dan kesehatan. Sebaliknya, kekurangan atau kelebihan zat gizi dalam jangka waktu tertentu dapat memengaruhi kondisi tubuh.',
+        'Status gizi tidak hanya berkaitan dengan berat badan. Seseorang bisa memiliki berat badan yang terlihat normal, tetapi tetap mengalami kekurangan zat gizi tertentu. Karena itu, penilaian harus melihat beberapa informasi sekaligus.',
+      ],
+      image: {
+        src: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&q=80',
+        alt: 'Berbagai bahan makanan yang menyediakan zat gizi',
+        caption: 'Makanan menyediakan zat gizi yang dibutuhkan tubuh untuk tumbuh dan berfungsi.',
+        position: 'middle',
       },
-      {
-        title: 'Antropometri dan indeks massa tubuh',
-        paragraphs: [
-          'Indeks massa tubuh (IMT) dihitung dari berat dalam kilogram dibagi kuadrat tinggi dalam meter. IMT berguna sebagai alat skrining populasi atau bagian awal penilaian, tetapi tidak mengukur lemak tubuh secara langsung, tidak menunjukkan distribusi lemak, dan dapat menyesatkan untuk individu tertentu.',
-          'Interpretasi IMT perlu memperhatikan usia, tahap pertumbuhan, kehamilan, komposisi tubuh, kondisi kesehatan, dan populasi yang dinilai. Pada anak dan remaja, interpretasi menggunakan rujukan pertumbuhan sesuai usia dan jenis kelamin, bukan batas dewasa secara langsung. Tren pertumbuhan dari waktu ke waktu sering lebih informatif daripada satu pengukuran.',
-        ],
+    },
+
+    {
+      title: '2. Empat Cara Menilai Status Gizi (ABCD)',
+      paragraphs: [
+        'Dalam ilmu gizi, terdapat empat kelompok informasi yang sering digunakan untuk menilai status gizi. Keempatnya dikenal sebagai ABCD.',
+        'A adalah Anthropometric atau antropometri, yaitu pengukuran tubuh. B adalah Biochemical atau biokimia, yaitu pemeriksaan zat atau penanda tertentu melalui darah dan sampel tubuh lainnya. C adalah Clinical atau klinis, yaitu pemeriksaan kondisi fisik dan riwayat kesehatan. D adalah Dietary atau asupan makanan, yaitu informasi tentang makanan dan minuman yang dikonsumsi.',
+        'Setiap metode memberikan informasi yang berbeda. Menggabungkan keempatnya dapat memberikan gambaran yang lebih lengkap dibandingkan hanya menggunakan satu metode.',
+      ],
+      image: {
+        src: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80',
+        alt: 'Tenaga kesehatan melakukan pemeriksaan pasien',
+        caption: 'Penilaian status gizi dapat melibatkan pengukuran tubuh dan pemeriksaan kesehatan.',
+        position: 'middle',
       },
-      {
-        title: 'Skrining bukan diagnosis',
-        paragraphs: [
-          'Skrining bertujuan menemukan orang yang mungkin memerlukan penilaian lebih lanjut. Hasil skrining yang menunjukkan risiko bukan diagnosis dan tidak seharusnya menjadi dasar untuk memberi stigma. Penilaian klinis yang lebih lengkap dapat memerlukan wawancara, pemeriksaan, laboratorium, serta pertimbangan tenaga kesehatan.',
-          'Perubahan berat badan yang tidak direncanakan, kesulitan makan, gangguan menelan, luka yang sulit sembuh, atau tanda lain dapat menjadi alasan untuk mencari nasihat profesional, terutama bila disertai gejala atau penyakit. Tidak ada satu daftar gejala yang dapat menggantikan evaluasi individual.',
-        ],
+      points: [
+        'A — Antropometri: berat badan, tinggi badan, dan lingkar tubuh.',
+        'B — Biokimia: pemeriksaan darah atau penanda laboratorium.',
+        'C — Klinis: kondisi fisik, gejala, dan riwayat kesehatan.',
+        'D — Dietary: jenis makanan, jumlah, dan kebiasaan makan.',
+      ],
+    },
+
+    {
+      title: '3. Mengenal Antropometri dan IMT',
+      paragraphs: [
+        'Antropometri adalah cara menilai tubuh dengan melakukan pengukuran, seperti berat badan, tinggi badan, dan lingkar pinggang. Pengukuran ini sering digunakan karena relatif mudah dilakukan.',
+        'Salah satu indikator yang dikenal adalah Indeks Massa Tubuh (IMT). IMT dihitung dengan membagi berat badan dalam kilogram dengan tinggi badan dalam meter yang dikuadratkan.',
+        'Contohnya, seseorang memiliki berat badan 60 kg dan tinggi 1,65 meter. IMT-nya adalah sekitar 22,0 kg/m².',
+        'Namun, IMT tidak mengukur lemak tubuh secara langsung. Dua orang dengan IMT sama bisa memiliki jumlah otot, lemak, dan kondisi kesehatan yang berbeda. Pada anak dan remaja, penilaian juga harus menggunakan standar pertumbuhan berdasarkan usia dan jenis kelamin, bukan langsung memakai batas IMT orang dewasa.',
+      ],
+      image: {
+        src: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80',
+        alt: 'Seseorang melakukan aktivitas fisik dan menjaga kebugaran',
+        caption: 'Ukuran tubuh perlu dipahami bersama komposisi tubuh dan kondisi kesehatan.',
+        position: 'middle',
       },
-      {
-        title: 'Membaca hasil secara bertanggung jawab',
-        paragraphs: [
-          'Catat kapan dan bagaimana pengukuran dilakukan, alat yang dipakai, kondisi hidrasi, serta faktor yang relevan. Untuk membandingkan hasil, gunakan metode yang konsisten dan rujukan yang sesuai. Pada penelitian, cara pengukuran dan definisi kategori harus dijelaskan agar hasil dapat ditafsirkan dan dibandingkan dengan benar.',
-          'Status gizi bukan nilai tentang kedisiplinan atau harga diri seseorang. Faktor kesehatan, akses makanan, obat-obatan, kondisi sosial, dan lingkungan ikut membentuk hasil. Komunikasi yang berempati membantu orang memahami data tanpa menyalahkan tubuhnya.',
-        ],
+      points: [
+        'Rumus IMT = berat badan (kg) ÷ tinggi badan (m)².',
+        'IMT merupakan alat skrining, bukan diagnosis kesehatan.',
+        'Usia, pertumbuhan, kehamilan, dan komposisi tubuh perlu dipertimbangkan.',
+      ],
+    },
+
+    {
+      title: '4. Mengapa Perlu Pemeriksaan Tambahan?',
+      paragraphs: [
+        'Pengukuran berat dan tinggi badan tidak dapat menjelaskan semua kondisi tubuh. Karena itu, tenaga kesehatan dapat menggunakan pemeriksaan tambahan sesuai kebutuhan.',
+        'Pemeriksaan biokimia dapat membantu mengetahui kondisi tertentu, misalnya kadar hemoglobin untuk membantu menilai kemungkinan anemia. Pemeriksaan klinis dapat melihat tanda fisik, keluhan, dan riwayat penyakit. Sementara itu, wawancara makanan membantu mengetahui apakah seseorang mendapatkan zat gizi yang dibutuhkan.',
+        'Hasil pemeriksaan juga harus dibaca dengan hati-hati. Penyakit, peradangan, kondisi cairan tubuh, dan faktor lainnya dapat memengaruhi hasil. Tidak ada satu hasil pemeriksaan yang selalu bisa menjelaskan seluruh status gizi seseorang.',
+      ],
+      image: {
+        src: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80',
+        alt: 'Pemeriksaan sampel darah di laboratorium',
+        caption: 'Pemeriksaan laboratorium dapat memberikan informasi tambahan tentang kondisi tubuh.',
+        position: 'middle',
       },
-    ],
-    example:
-      'Dua orang memiliki IMT yang sama, tetapi usia, komposisi tubuh, riwayat perubahan berat, hasil laboratorium, pola makan, dan kondisi kesehatannya dapat berbeda. Karena itu, angka IMT yang sama tidak otomatis berarti status gizi atau kebutuhan mereka sama.',
-    takeaways: [
-      'Status gizi mencakup lebih dari berat dan tinggi badan.',
-      'Antropometri, biokimia, klinis, dan riwayat asupan perlu dipertimbangkan bersama.',
-      'IMT dapat membantu skrining, tetapi memiliki keterbatasan dan bukan diagnosis individual.',
-    ],
-  }
+    },
+
+    {
+      title: '5. Apa Perbedaan Skrining dan Diagnosis?',
+      paragraphs: [
+        'Skrining adalah pemeriksaan awal untuk menemukan seseorang yang mungkin memiliki risiko masalah gizi atau kesehatan. Tujuannya adalah menentukan siapa yang membutuhkan pemeriksaan lebih lanjut.',
+        'Diagnosis adalah penilaian yang lebih lengkap untuk menentukan kondisi seseorang berdasarkan informasi dan pemeriksaan yang sesuai. Hasil skrining yang menunjukkan risiko belum berarti seseorang pasti mengalami penyakit atau masalah gizi.',
+        'Misalnya, hasil IMT dapat menunjukkan bahwa seseorang perlu diperiksa lebih lanjut. Namun, tenaga kesehatan tetap perlu mempertimbangkan usia, riwayat kesehatan, pemeriksaan fisik, dan informasi lainnya sebelum membuat kesimpulan.',
+      ],
+      image: {
+        src: 'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1200&q=80',
+        alt: 'Tenaga kesehatan berkonsultasi dengan pasien',
+        caption: 'Hasil skrining dapat menjadi langkah awal menuju pemeriksaan yang lebih lengkap.',
+        position: 'middle',
+      },
+      points: [
+        'Skrining: mencari kemungkinan adanya risiko.',
+        'Diagnosis: menentukan kondisi berdasarkan penilaian lebih lengkap.',
+        'Hasil skrining bukan keputusan akhir tentang kesehatan seseorang.',
+      ],
+    },
+
+    {
+      title: '6. Mengapa Hasil Harus Dilihat Secara Menyeluruh?',
+      paragraphs: [
+        'Setiap orang memiliki usia, aktivitas, kondisi kesehatan, dan kebutuhan zat gizi yang berbeda. Karena itu, hasil pengukuran harus disesuaikan dengan keadaan individu.',
+        'Pengukuran juga sebaiknya dilakukan dengan alat dan cara yang konsisten. Misalnya, berat badan dapat berubah karena kondisi cairan tubuh. Perubahan dari waktu ke waktu sering memberikan informasi lebih baik daripada hanya melihat satu hasil pengukuran.',
+        'Status gizi bukan ukuran nilai diri seseorang. Tujuan penilaian adalah memahami kondisi tubuh dan menentukan dukungan yang sesuai, bukan menghakimi bentuk tubuh atau kebiasaan makan seseorang.',
+      ],
+      image: {
+        src: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80',
+        alt: 'Tenaga kesehatan memberikan konsultasi kesehatan',
+        caption: 'Hasil penilaian perlu dipahami berdasarkan kondisi dan kebutuhan setiap individu.',
+        position: 'middle',
+      },
+    },
+  ],
+
+  example:
+    'Andi dan Budi memiliki berat dan tinggi badan yang sama sehingga IMT mereka juga sama. Namun, Andi aktif berolahraga, sedangkan Budi memiliki kondisi kesehatan yang berbeda. Pola makan dan hasil pemeriksaan mereka juga tidak sama. Karena itu, meskipun IMT keduanya sama, status gizi dan kebutuhan kesehatannya belum tentu sama. Kita perlu melihat informasi lain sebelum membuat kesimpulan.',
+
+  takeaways: [
+    'Status gizi menggambarkan keadaan tubuh berdasarkan asupan, kebutuhan, dan penggunaan zat gizi.',
+    'ABCD adalah empat kelompok informasi untuk menilai status gizi: antropometri, biokimia, klinis, dan dietary.',
+    'IMT membantu skrining, tetapi tidak dapat menjelaskan seluruh kondisi tubuh.',
+    'Skrining bukan diagnosis. Hasil yang menunjukkan risiko perlu dinilai lebih lanjut.',
+    'Penilaian status gizi harus mempertimbangkan kondisi individu secara menyeluruh.',
+  ],
+
+  references: [
+    {
+      title: 'Nutrition Assessment',
+      author: 'Food and Agriculture Organization (FAO)',
+      url: 'https://www.fao.org/nutrition/assessment/en/',
+    },
+    {
+      title: 'Obesity and Overweight',
+      author: 'World Health Organization (WHO)',
+      url: 'https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight',
+    },
+  ],
+}
 
 export default lesson

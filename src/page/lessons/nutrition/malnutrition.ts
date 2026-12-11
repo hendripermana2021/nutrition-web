@@ -1,55 +1,110 @@
+
 import type { CoreLesson } from '../lessonTypes'
 
 const lesson: CoreLesson = {
-    topic: 'Malnutrition',
-    title: 'Malnutrisi: Kekurangan, Ketidakseimbangan, dan Kelebihan',
-    englishTitle: 'Malnutrition',
-    introduction:
-      'Malnutrisi adalah istilah luas untuk keadaan ketika asupan atau pemanfaatan zat gizi tidak sesuai kebutuhan. Malnutrisi tidak hanya berarti kekurangan makan. Istilah ini dapat mencakup kekurangan energi atau protein, kekurangan mikronutrien, serta kelebihan berat badan atau obesitas dan risiko kesehatan yang terkait pola makan.',
-    objectives: [
-      'Membedakan bentuk utama malnutrisi.',
-      'Memahami penyebab langsung dan faktor sosial yang dapat berkontribusi.',
-      'Mengenali peran skrining, pencegahan, dan bantuan profesional.',
-    ],
-    analogy:
-      'Bayangkan tubuh seperti rumah yang sedang direnovasi. Malnutrisi dapat terjadi jika bahan bangunan kurang, ada bahan penting yang hilang, bahan tidak dapat sampai ke lokasi kerja, atau persediaan yang masuk tidak seimbang dengan kebutuhan. Melihat tampilan luar rumah saja tidak cukup untuk mengetahui masalahnya; kita perlu memeriksa pasokan, kondisi struktur, dan hambatan prosesnya.',
-    sections: [
-      {
-        title: 'Bentuk malnutrisi',
-        paragraphs: [
-          'Kekurangan gizi dapat melibatkan energi dan protein yang tidak mencukupi, penurunan berat atau pertumbuhan yang tidak optimal, serta kekurangan vitamin atau mineral tertentu. Kekurangan zat gizi dapat terjadi bersamaan dan penyebabnya beragam.',
-          'Kelebihan berat badan dan obesitas juga termasuk bentuk malnutrisi dalam penggunaan istilah kesehatan masyarakat, terutama karena dapat berkaitan dengan pola makan, lingkungan, faktor biologis, dan peningkatan risiko penyakit tidak menular. Seseorang juga dapat memiliki berat badan tinggi sekaligus kekurangan mikronutrien; kedua hal tersebut tidak saling meniadakan.',
-        ],
-      },
-      {
-        title: 'Mengapa malnutrisi terjadi?',
-        paragraphs: [
-          'Penyebab langsung dapat berupa asupan yang tidak memadai atau penyakit yang mengganggu pencernaan, penyerapan, dan penggunaan zat gizi. Infeksi dapat menurunkan nafsu makan dan meningkatkan kebutuhan; penyakit kronis, nyeri, gangguan menelan, atau efek samping obat juga dapat berperan.',
-          'Penyebab yang lebih luas termasuk kemiskinan, harga pangan, konflik, bencana, keterbatasan air bersih, kurangnya layanan kesehatan, ketidakamanan pangan, serta kurangnya dukungan pengasuhan. Faktor-faktor ini menunjukkan bahwa solusi tidak selalu cukup dengan memberi tahu seseorang “makan lebih baik”.',
-        ],
-      },
-      {
-        title: 'Mengenali risiko dan mencari bantuan',
-        paragraphs: [
-          'Tanda yang mungkin memerlukan penilaian mencakup penurunan berat tidak disengaja, pertumbuhan anak yang terhambat, kelemahan, nafsu makan menurun, luka sulit sembuh, atau kesulitan mengunyah dan menelan. Namun, tanda tersebut memiliki banyak kemungkinan penyebab dan tidak dapat digunakan sendiri untuk memastikan diagnosis.',
-          'Skrining membantu mengidentifikasi risiko, sedangkan diagnosis dan perencanaan perawatan membutuhkan evaluasi sesuai kondisi. Bila seseorang sakit berat, mengalami penurunan berat cepat, tidak mampu makan atau minum, atau menunjukkan tanda dehidrasi, segera hubungi tenaga kesehatan atau layanan darurat setempat sesuai tingkat kegawatannya.',
-        ],
-      },
-      {
-        title: 'Pencegahan dan dukungan',
-        paragraphs: [
-          'Pencegahan dapat mencakup akses terhadap pangan yang beragam dan aman, dukungan menyusui dan tumbuh kembang, imunisasi serta pencegahan infeksi, air dan sanitasi yang layak, pendidikan gizi, dan layanan kesehatan. Pada kelompok rentan, pemantauan pertumbuhan dan skrining yang tepat dapat membantu mengenali masalah lebih dini.',
-          'Penanganan berbeda tergantung penyebab, usia, tingkat keparahan, penyakit penyerta, dan kemampuan makan. Suplemen atau peningkatan asupan tertentu tidak selalu aman untuk semua orang; terutama pada malnutrisi berat, penanganan perlu dilakukan secara terencana oleh tenaga profesional.',
-        ],
-      },
-    ],
-    example:
-      'Seorang lansia yang kehilangan nafsu makan setelah sakit mungkin mengalami penurunan asupan, tetapi penyebabnya dapat melibatkan rasa nyeri, obat, masalah gigi, kesepian, atau keterbatasan berbelanja. Pendekatan yang baik mencari penyebab dan dukungan yang sesuai, bukan hanya menyuruhnya menambah porsi.',
-    takeaways: [
-      'Malnutrisi mencakup kekurangan, kekurangan mikronutrien, serta kelebihan berat badan atau obesitas.',
-      'Penyebabnya dapat melibatkan penyakit dan faktor sosial-ekonomi, bukan hanya pilihan individu.',
-      'Tanda risiko perlu dinilai oleh tenaga kesehatan; penanganan harus sesuai penyebab dan kondisi.',
-    ],
-  }
+  topic: 'Malnutrition',
+  title: 'Malnutrisi: Kekurangan, Ketidakseimbangan, dan Kelebihan',
+  englishTitle: 'Malnutrition',
+  difficulty: 'beginner',
+  estimatedDuration: 12,
+  introduction:
+    'Malnutrisi adalah kondisi ketika tubuh mengalami kekurangan, kelebihan, atau ketidakseimbangan energi dan zat gizi. Malnutrisi tidak hanya berarti kekurangan makanan. Kondisi ini juga mencakup kekurangan vitamin atau mineral, serta kelebihan energi yang dapat berkontribusi terhadap berat badan berlebih dan obesitas. Malnutrisi dapat memengaruhi pertumbuhan, kesehatan, daya tahan tubuh, dan fungsi organ.',
+
+  objectives: [
+    'Memahami pengertian dan bentuk utama malnutrisi.',
+    'Membedakan kekurangan gizi, kekurangan mikronutrien, dan kelebihan gizi.',
+    'Menjelaskan penyebab langsung dan faktor sosial yang berkontribusi terhadap malnutrisi.',
+    'Memahami cara mengenali risiko, mencegah, dan menangani malnutrisi.',
+  ],
+
+  analogy:
+    'Bayangkan tubuh seperti rumah yang sedang dibangun. Rumah membutuhkan berbagai bahan seperti batu bata, semen, kayu, dan air. Jika bahan terlalu sedikit, ada bahan penting yang tidak tersedia, atau jumlahnya tidak seimbang, rumah tidak dapat dibangun dengan baik. Tubuh juga membutuhkan energi dan berbagai zat gizi dalam jumlah yang sesuai. Karena itu, melihat penampilan luar saja tidak cukup untuk mengetahui apakah kebutuhan tubuh sudah terpenuhi.',
+
+  sections: [
+    {
+      title: '1. Bentuk-bentuk malnutrisi',
+      paragraphs: [
+        'Malnutrisi dapat dibagi menjadi tiga kelompok besar: kekurangan gizi (undernutrition), kekurangan mikronutrien, dan kelebihan gizi (overnutrition). Ketiganya dapat terjadi pada usia dan kelompok masyarakat yang berbeda.',
+        'Kekurangan gizi terjadi ketika tubuh tidak mendapatkan energi atau protein yang cukup. Pada anak, kondisi ini dapat menyebabkan pertumbuhan terhambat atau berat badan tidak sesuai dengan pertumbuhan yang diharapkan. Pada orang dewasa, kondisi ini dapat ditandai dengan penurunan berat badan dan massa otot.',
+        'Kekurangan mikronutrien terjadi ketika tubuh tidak memperoleh vitamin atau mineral dalam jumlah yang dibutuhkan. Contohnya adalah kekurangan zat besi yang dapat menyebabkan anemia, kekurangan vitamin A yang dapat mengganggu penglihatan, dan kekurangan yodium yang dapat memengaruhi fungsi tiroid.',
+        'Kelebihan gizi terjadi ketika asupan energi dalam jangka panjang melebihi kebutuhan tubuh. Kondisi ini dapat berkontribusi terhadap berat badan berlebih dan obesitas. Kelebihan berat badan juga dapat terjadi bersamaan dengan kekurangan vitamin atau mineral.',
+      ],
+      points: [
+        'Undernutrition: kekurangan energi dan/atau protein.',
+        'Micronutrient deficiencies: kekurangan vitamin atau mineral.',
+        'Overnutrition: kelebihan asupan energi yang dapat berkontribusi terhadap berat badan berlebih dan obesitas.',
+      ],
+    },
+    {
+      title: '2. Mengapa malnutrisi terjadi?',
+      paragraphs: [
+        'Penyebab langsung malnutrisi umumnya berkaitan dengan asupan zat gizi yang tidak mencukupi atau gangguan kesehatan yang memengaruhi pencernaan, penyerapan, dan penggunaan zat gizi oleh tubuh.',
+        'Misalnya, infeksi dapat menurunkan nafsu makan sekaligus meningkatkan kebutuhan energi tubuh. Penyakit kronis, gangguan pencernaan, nyeri, masalah gigi, kesulitan menelan, dan efek samping obat juga dapat memengaruhi asupan atau pemanfaatan zat gizi.',
+        'Selain faktor kesehatan, kondisi sosial dan lingkungan juga berperan. Kemiskinan, harga pangan yang tinggi, konflik, bencana, keterbatasan air bersih, sanitasi buruk, dan sulitnya mengakses layanan kesehatan dapat meningkatkan risiko malnutrisi.',
+        'Lingkungan makanan juga berpengaruh. Ketersediaan makanan bergizi, harga, iklan, kebiasaan keluarga, dan akses terhadap makanan segar dapat memengaruhi pilihan serta pola makan seseorang.',
+      ],
+      points: [
+        'Faktor langsung: asupan tidak mencukupi dan penyakit.',
+        'Faktor tidak langsung: kemiskinan, ketidakamanan pangan, sanitasi, dan akses layanan kesehatan.',
+        'Faktor lingkungan: ketersediaan, harga, dan kemudahan memperoleh makanan bergizi.',
+      ],
+    },
+    {
+      title: '3. Mengenali risiko malnutrisi',
+      paragraphs: [
+        'Beberapa tanda yang dapat menunjukkan risiko malnutrisi adalah penurunan berat badan tanpa disengaja, nafsu makan yang menurun, kelemahan, berkurangnya massa otot, pertumbuhan anak yang tidak optimal, dan luka yang sulit sembuh.',
+        'Kekurangan mikronutrien juga dapat menimbulkan tanda tertentu. Sebagai contoh, kekurangan zat besi dapat menyebabkan kelelahan dan pucat. Namun, tanda-tanda tersebut tidak selalu spesifik dan dapat disebabkan oleh kondisi kesehatan lainnya.',
+        'Penilaian risiko dapat menggunakan informasi tentang perubahan berat badan, pola makan, kondisi kesehatan, serta pemeriksaan antropometri dan klinis. Pada anak, pemantauan pertumbuhan membantu melihat apakah berat dan tinggi badan berkembang sesuai usia.',
+        'Skrining malnutrisi bertujuan menemukan orang yang berisiko dan membutuhkan pemeriksaan lebih lanjut. Skrining bukan diagnosis. Diagnosis memerlukan evaluasi tenaga kesehatan dengan mempertimbangkan kondisi setiap individu.',
+      ],
+      points: [
+        'Perhatikan perubahan berat badan dan nafsu makan.',
+        'Amati pertumbuhan anak secara berkala.',
+        'Pertimbangkan penyakit, pola makan, dan kemampuan mengonsumsi makanan.',
+        'Gunakan skrining untuk mengenali risiko, bukan untuk memastikan diagnosis.',
+      ],
+    },
+    {
+      title: '4. Pencegahan dan penanganan',
+      paragraphs: [
+        'Pencegahan malnutrisi membutuhkan pendekatan yang menyeluruh. Beberapa upaya penting meliputi menyediakan makanan yang beragam dan bergizi, mendukung pemberian ASI, memantau pertumbuhan anak, mencegah infeksi, serta memastikan akses terhadap air bersih dan sanitasi.',
+        'Pendidikan gizi juga membantu masyarakat memahami kebutuhan tubuh dan memilih makanan yang sesuai dengan kondisi kesehatan, budaya, serta kemampuan ekonomi.',
+        'Penanganan malnutrisi harus disesuaikan dengan penyebab, usia, tingkat keparahan, penyakit penyerta, dan kemampuan seseorang untuk makan. Seseorang yang mengalami kekurangan gizi mungkin membutuhkan dukungan asupan energi dan protein, sedangkan kekurangan mikronutrien tertentu dapat membutuhkan perbaikan pola makan atau suplementasi yang tepat.',
+        'Pada malnutrisi berat, peningkatan asupan makanan secara sembarangan dapat berbahaya. Penanganan perlu dilakukan secara bertahap dan diawasi tenaga kesehatan karena terdapat risiko komplikasi, termasuk refeeding syndrome pada kondisi tertentu.',
+        'Pada kasus kelebihan gizi, pendekatan yang tepat berfokus pada pola makan seimbang, aktivitas fisik, kualitas tidur, dan dukungan kesehatan jangka panjang, bukan sekadar pembatasan makanan secara ekstrem.',
+      ],
+      points: [
+        'Pastikan akses terhadap makanan yang aman dan bergizi.',
+        'Dukung kesehatan ibu dan anak serta pemantauan pertumbuhan.',
+        'Cegah dan tangani infeksi serta penyakit yang memengaruhi status gizi.',
+        'Sesuaikan penanganan dengan penyebab dan kondisi individu.',
+      ],
+    },
+  ],
+
+  example:
+    'Seorang lansia mengalami penurunan nafsu makan setelah sakit dan berat badannya terus menurun. Masalahnya mungkin bukan hanya karena porsi makan yang sedikit. Ia bisa mengalami nyeri saat mengunyah, efek samping obat, kesulitan berbelanja, atau merasa kesepian ketika makan. Untuk membantunya, tenaga kesehatan perlu mencari penyebab tersebut dan menentukan dukungan yang sesuai, misalnya pemeriksaan kesehatan, perbaikan kondisi gigi, atau bantuan dalam menyediakan makanan bergizi.',
+
+  takeaways: [
+    'Malnutrisi mencakup kekurangan gizi, kekurangan mikronutrien, dan kelebihan gizi.',
+    'Seseorang dapat mengalami berat badan berlebih sekaligus kekurangan vitamin atau mineral.',
+    'Malnutrisi disebabkan oleh berbagai faktor, termasuk asupan makanan, penyakit, kondisi sosial, dan lingkungan.',
+    'Skrining membantu mengenali risiko, sedangkan diagnosis membutuhkan penilaian lebih lanjut.',
+    'Pencegahan dan penanganan harus disesuaikan dengan kebutuhan serta kondisi setiap individu.',
+  ],
+
+  references: [
+    {
+      title: 'Malnutrition',
+      author: 'World Health Organization (WHO)',
+      url: 'https://www.who.int/news-room/fact-sheets/detail/malnutrition',
+    },
+    {
+      title: 'Malnutrition',
+      author: 'UNICEF',
+      url: 'https://www.unicef.org/nutrition',
+    },
+  ],
+}
 
 export default lesson
