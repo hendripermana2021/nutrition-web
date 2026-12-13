@@ -51,7 +51,10 @@ export type GlossaryTerm = {
 
 export type StudyLesson = CoreLesson & {
   map: string[]
-  formula?: string
+  formula?: {
+    label: string,
+    expression: string
+  }[] | string
   quiz: KnowledgeCheck
   glossary: GlossaryTerm[]
 }
