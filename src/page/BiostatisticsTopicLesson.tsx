@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
@@ -15,6 +15,28 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
 import { lessons } from './lessons/biostatistics'
+import ChiSquareSimulator from './lessons/biostatistics/lab/ChiSquareSimulator'
+
+const NormalDistributionLab = lazy(() => import('./lessons/biostatistics/lab/NormalDistributionLab'))
+const SamplingDistributionLab = lazy(() => import('./lessons/biostatistics/lab/SamplingDistributionLab'))
+const ConfidenceIntervalLab = lazy(() => import('./lessons/biostatistics/lab/ConfidenceIntervalLab'))
+const CorrelationLab = lazy(() => import('./lessons/biostatistics/lab/CorrelationLab'))
+const ComparingTwoGroupsLab = lazy(() => import('./lessons/biostatistics/lab/ComparingTwoGroupsLab'))
+const PValueLab = lazy(() => import('./lessons/biostatistics/lab/PValueLab'))
+const ProbabilityLab = lazy(() => import('./lessons/biostatistics/lab/ProbabilityLab'))
+const CentralTendencyLab = lazy(() => import('./lessons/biostatistics/lab/CentralTendencyLab'))
+const LinearRegressionLab = lazy(() => import('./lessons/biostatistics/lab/LinearRegressionLab'))
+const LogisticRegretion = lazy(() => import('./lessons/biostatistics/lab/LogisticRegressionLab'))
+const StandardDeviationLab = lazy(() => import('./lessons/biostatistics/lab/StandardDeviationLab'))
+const StandardErrorLab = lazy(() => import('./lessons/biostatistics/lab/StandardErrorLab'))
+const StatisticDescriptiveLab = lazy(() => import('./lessons/biostatistics/lab/DescriptiveStatisticsSimulator'))
+const ChiSquareLab = lazy(() => import('./lessons/biostatistics/lab/ChiSquareSimulator'))
+const HypothesisTestLab = lazy(() => import('./lessons/biostatistics/lab/HypothesisTestingSimulator'))
+const TTestLab = lazy(() => import('./lessons/biostatistics/lab/TTestSimulator'))
+const AnovaLab = lazy(() => import('./lessons/biostatistics/lab/AnovaSimulator'))
+const MultivariableLab = lazy(() => import('./lessons/biostatistics/lab/MultivariableAnalysisSimulator'))
+const CategoricalAssociationLab = lazy(() => import('./lessons/biostatistics/lab/CategoricalAssociationSimulator'))
+
 
 
 type BiostatisticsTopicLessonProps = {
@@ -55,6 +77,11 @@ export default function BiostatisticsTopicLesson({ topic }: BiostatisticsTopicLe
               {section.title}
             </a>
           ))}
+          {topic === 'Distribusi Normal' && (
+            <a className="rounded-full border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-sky-200 hover:bg-sky-50 hover:text-sky-900" href="#normal-distribution-lab">
+              Laboratorium interaktif
+            </a>
+          )}
           <a className="rounded-full border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-sky-200 hover:bg-sky-50 hover:text-sky-900" href="#biostatistics-quiz">Uji pemahaman</a>
         </nav>
       </header>
@@ -194,6 +221,265 @@ export default function BiostatisticsTopicLesson({ topic }: BiostatisticsTopicLe
           </Card>
         </section>
 
+        {topic === 'Distribusi Normal' && (
+          <section aria-labelledby="normal-distribution-lab-heading" className="border-t py-6" id="normal-distribution-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="normal-distribution-lab-heading">Laboratorium distribusi normal interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p>
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat laboratorium distribusi normal...</p>}>
+              <NormalDistributionLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Distribusi Sampling' && (
+          <section aria-labelledby="normal-distribution-sampling-lab-heading" className="border-t py-6" id="distribution-sampling-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="normal-distribution-lab-heading">Laboratorium sampling distribusi interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p>
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat laboratorium sampling distribusi...</p>}>
+              <SamplingDistributionLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Interval Kepercayaan' && (
+          <section aria-labelledby="interval-kepercayaan-lab-heading" className="border-t py-6" id="distribution-sampling-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium interval kepercayaan interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p>
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat laboratorium simulasi...</p>}>
+              <ConfidenceIntervalLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Korelasi dan Regresi Linear' && (
+          <section aria-labelledby="korelasi-dan-regresi-linear-lab-heading" className="border-t py-6" id="distribution-sampling-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium interval kepercayaan interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat Korelasi dan Regresi Linear simulasi...</p>}>
+              <ConfidenceIntervalLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Korelasi' && (
+          <section aria-labelledby="korelasi-dan-regresi-linear-lab-heading" className="border-t py-6" id="distribution-sampling-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Korelasi interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <CorrelationLab />
+            </Suspense>
+          </section>
+        )}
+
+         {topic === 'Membandingkan Dua Kelompok' && (
+          <section aria-labelledby="comparing-two-groups-lab-heading" className="border-t py-6" id="distribution-sampling-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Membandingkan 2 kelompok interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <ComparingTwoGroupsLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Nilai-p' && (
+          <section aria-labelledby="comparing-two-groups-lab-heading" className="border-t py-6" id="distribution-sampling-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Nilai-p interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <PValueLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Probabilitas' && (
+          <section aria-labelledby="comparing-two-groups-lab-heading" className="border-t py-6" id="probability-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Probability interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <ProbabilityLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Rata-rata, Median, dan Modus' && (
+          <section aria-labelledby="comparing-two-groups-lab-heading" className="border-t py-6" id="probability-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Rata-rata, Median, dan Modus interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <CentralTendencyLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Regresi Linear' && (
+          <section aria-labelledby="comparing-two-groups-lab-heading" className="border-t py-6" id="probability-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Linear Regresi interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <LinearRegressionLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Regresi Logistik' && (
+          <section aria-labelledby="comparing-two-groups-lab-heading" className="border-t py-6" id="probability-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Regresi Logistik interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <LogisticRegretion />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Simpangan Baku' && (
+          <section aria-labelledby="simpangan-baku-lab-heading" className="border-t py-6" id="simpangan-baku-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Simpangan Baku interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <StandardDeviationLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Standard Error (Kesalahan Baku)' && (
+          <section aria-labelledby="standar-error-lab-heading" className="border-t py-6" id="standar-error-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Standar Error interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <StandardErrorLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Statistik Deskriptif' && (
+          <section aria-labelledby="statistik-descriptive-lab-heading" className="border-t py-6" id="statistic-descriptive-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Statistic Descriptive interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <StatisticDescriptiveLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Uji Chi-kuadrat' && (
+          <section aria-labelledby="uji-chi-kuadrat-lab-heading" className="border-t py-6" id="uji-chi-kuadrat-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Uji Chi-kuadrat interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <ChiSquareLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Uji Hipotesis' && (
+          <section aria-labelledby="hypothesis-test-lab-heading" className="border-t py-6" id="hypothesis-test-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="interval-kepercayaan-lab-heading">Laboratorium Uji Hipotesis interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <HypothesisTestLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Uji-t' && (
+          <section aria-labelledby="t-test-lab-heading" className="border-t py-6" id="t-test-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="t-test-lab-heading">Laboratorium Uji T interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <TTestLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'ANOVA' && (
+          <section aria-labelledby="anova-lab-heading" className="border-t py-6" id="anova-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="anova-lab-heading">Laboratorium Uji T interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <AnovaLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Analisis Multivariabel' && (
+          <section aria-labelledby="multivariable-analysis-lab-heading" className="border-t py-6" id="multivariable-analysis-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="multivariable-analysis-lab-heading">Laboratorium Uji T interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <MultivariableLab />
+            </Suspense>
+          </section>
+        )}
+
+        {topic === 'Asosiasi Antarvariabel Kategorik' && (
+          <section aria-labelledby="associate-2-categorical-lab-heading" className="border-t py-6" id="associate-2-categorical-lab">
+            <div className="mb-4">
+              <span className="text-[10px] font-bold tracking-[0.12em] text-muted-foreground">COBA SENDIRI</span>
+              <h3 className="mt-1" id="associate-2-categorical-lab-heading">Laboratorium Uji T interaktif</h3>
+              <p className="mt-2">Ubah parameter kurva, bandingkan bentuk distribusi, jalankan simulasi rata-rata sampel, dan uji pemahaman.</p> 
+            </div>
+            <Suspense fallback={<p className="rounded-xl border bg-muted/40 p-4 text-sm" role="status">Memuat simulasi...</p>}>
+              <CategoricalAssociationLab />
+            </Suspense>
+          </section>
+        )}
         <section aria-labelledby="biostatistics-quiz-title" className="border-t py-6" id="biostatistics-quiz">
           <div className="mb-4 flex items-start gap-3">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 font-heading text-sm text-amber-900">?</span>

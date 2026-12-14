@@ -1,0 +1,39 @@
+import { useMemo, useState } from 'react'
+
+const critical = { 90: 1.6448536, 95: 1.959964, 99: 2.575829 } as const
+type Level = keyof typeof critical
+const fmt = (x: number) => x.toLocaleString('id-ID', { maximumFractionDigits: 2 })
+function normal() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()) }
+const panel = 'rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 sm:p-6'
+const btn = 'rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800'
+export default function ConfidenceIntervalLab() {
+  const [n, setN] = useState(100)
+  const [sd, setSd] = useState(60)
+  const [level, setLevel] = useState<Level>(95)
+  const [estimate, setEstimate] = useState(150)
+  const [bias, setBias] = useState(0)
+  const [reps, setReps] = useState(100)
+  const [draws, setDraws] = useState<number[]>([])
+  const [answer, setAnswer] = useState<number | null>(null)
+  const se = sd / Math.sqrt(n), margin = critical[level] * se
+  const intervals = useMemo(() => draws.map(z => { const m = 150 + bias + z * se; return { m, lo: m-margin, hi: m+margin, hit: Math.abs(m-150)<=margin } }), [draws, bias, se, margin])
+  const coverage = intervals.length ? intervals.filter(i=>i.hit).length / intervals.length * 100 : 0
+  const shown = intervals.slice(0, 40)
+  const low = Math.min(150, estimate-margin, ...shown.map(i=>i.lo)) - 5
+  const high = Math.max(150, estimate+margin, ...shown.map(i=>i.hi)) + 5
+  const x = (v:number) => 45 + (v-low)/(high-low)*610
+  const slider = (label:string, value:number, min:number, max:number, step:number, change:(v:number)=>void) => <label className="block space-y-2"><span className="flex justify-between gap-2 text-sm"><span>{label}</span><strong>{fmt(value)}</strong></span><input className="w-full accent-emerald-600" type="range" min={min} max={max} step={step} value={value} onChange={e=>change(Number(e.target.value))}/></label>
+  return <section className="space-y-5 text-slate-800 dark:text-slate-100">
+    <header className="rounded-2xl bg-emerald-950 p-6 text-white"><p className="text-xs tracking-widest text-emerald-200">RESEARCH ACADEMY · STATISTICS LAB</p><h2 className="mt-2 text-2xl font-bold">Confidence Interval Lab</h2><p className="mt-2 text-sm text-emerald-100">Eksperimen presisi, cakupan, dan bias menggunakan model normal dengan SD populasi diketahui.</p></header>
+    <div className={panel}><h3 className="mb-4 text-lg font-bold">1. Interval explorer</h3><div className="grid gap-4 sm:grid-cols-2">{slider('Ukuran sampel (n)',n,4,400,1,setN)}{slider('SD populasi (σ)',sd,10,100,1,setSd)}{slider('Estimasi mean',estimate,100,200,1,setEstimate)}<label className="text-sm">Confidence level<select className="mt-2 block w-full rounded-lg border bg-transparent p-2" value={level} onChange={e=>setLevel(Number(e.target.value) as Level)}>{([90,95,99] as const).map(l=><option key={l} value={l}>{l}%</option>)}</select></label></div>
+    <div className="my-5 grid grid-cols-2 gap-3 sm:grid-cols-4">{[['Standard error',se],['Margin of error',margin],['Batas bawah',estimate-margin],['Batas atas',estimate+margin]].map(([label,v])=><div key={label} className="rounded-xl bg-slate-100 p-3 dark:bg-slate-800"><p className="text-xs">{label}</p><strong className="text-xl">{fmt(Number(v))}</strong></div>)}</div>
+    <svg viewBox="0 0 700 125" className="w-full" role="img" aria-label="Interval kepercayaan estimasi mean"><line x1={x(estimate-margin)} x2={x(estimate+margin)} y1="55" y2="55" stroke="#059669" strokeWidth="5"/>{[estimate-margin,estimate+margin].map(v=><g key={v}><line x1={x(v)} x2={x(v)} y1="42" y2="68" stroke="#059669" strokeWidth="3"/><text x={x(v)} y="90" textAnchor="middle" fill="currentColor" fontSize="12">{fmt(v)}</text></g>)}<circle cx={x(estimate)} cy="55" r="7" fill="#059669"/><text x={x(estimate)} y="30" textAnchor="middle" fill="currentColor" fontSize="13">Mean {fmt(estimate)}</text></svg>
+    <p className="text-sm">CI = {fmt(estimate)} ± {fmt(critical[level])} × {fmt(se)}. Lebar interval = {fmt(2*margin)}. Coba naikkan n empat kali atau ubah confidence level.</p></div>
+    <div className={panel}><h3 className="text-lg font-bold">2. Coverage & bias experiment</h3><p className="my-3 text-sm">Mean target tetap 150. Setiap pengulangan menghasilkan mean acak dari distribusi sampling normal. Bias menggeser pusat sampling tanpa mengubah SE.</p><div className="grid gap-4 sm:grid-cols-2">{slider('Bias sistematis',bias,-40,40,1,setBias)}{slider('Jumlah pengulangan',reps,20,2000,20,setReps)}</div><button type="button" className={`${btn} my-4`} onClick={()=>setDraws(Array.from({length:reps},normal))}>Jalankan simulasi</button><p aria-live="polite" className="text-sm">{intervals.length ? `Cakupan empiris: ${fmt(coverage)}% (${intervals.filter(i=>i.hit).length}/${intervals.length}).` : 'Jalankan simulasi untuk melihat hasil.'}</p>
+    {shown.length>0 && <><svg viewBox={`0 0 700 ${shown.length*15+45}`} className="w-full" role="img" aria-label="Interval berulang hijau mencakup target, merah tidak"><line x1={x(150)} x2={x(150)} y1="15" y2={shown.length*15+18} stroke="#d97706" strokeDasharray="5 4"/><text x={x(150)} y="12" textAnchor="middle" fontSize="12" fill="currentColor">μ = 150</text>{shown.map((i,k)=><g key={k}><line x1={x(i.lo)} x2={x(i.hi)} y1={30+k*15} y2={30+k*15} stroke={i.hit?'#059669':'#dc2626'} strokeWidth="2.5"/><circle cx={x(i.m)} cy={30+k*15} r="3" fill={i.hit?'#059669':'#dc2626'}/></g>)}</svg><p className="text-xs">Menampilkan {shown.length} interval pertama. Hijau: mencakup target; merah: tidak. Cakupan dihitung dari semua pengulangan. Perubahan n, SD, bias dan level menggunakan kembali bilangan acak standar yang sama agar perbandingan lebih mudah.</p></>}
+    <p className="mt-3 text-sm">Tanpa bias, cakupan jangka panjang mendekati {level}%. Dengan bias, interval sempit dapat semakin sering meleset dari target.</p></div>
+    <div className={panel}><h3 className="text-lg font-bold">3. Membaca hasil penelitian</h3><svg viewBox="0 0 700 170" className="w-full" role="img" aria-label="Tiga interval selisih dengan garis acuan nol"><line x1="350" x2="350" y1="15" y2="140" stroke="#d97706" strokeDasharray="4 4"/>{[{m:-15,l:-25,h:-5},{m:5,l:-10,h:20},{m:2,l:1,h:3}].map((r,i)=><g key={i}><text x="10" y={35+i*45} fill="currentColor" fontSize="12">{r.m} [{r.l}, {r.h}]</text><line x1={350+r.l*8} x2={350+r.h*8} y1={30+i*45} y2={30+i*45} stroke="#059669" strokeWidth="3"/><circle cx={350+r.m*8} cy={30+i*45} r="5" fill="#059669"/></g>)}<text x="350" y="160" textAnchor="middle" fill="currentColor" fontSize="12">0 (tidak ada selisih)</text></svg><p className="text-sm">Interval pertama tidak mencakup nol; kedua mencakup nol dan masih kompatibel dengan efek positif maupun negatif; ketiga mengecualikan nol tetapi efeknya kecil. Relevansi praktis harus dinilai terpisah. Untuk rasio, nilai acuan adalah 1.</p></div>
+    <div className={panel}><h3 className="text-lg font-bold">4. Uji pemahaman</h3><p className="my-3">Jika n meningkat empat kali dan SD serta confidence level tetap, apa yang terjadi pada lebar interval normal?</p><div className="grid gap-2">{['Menjadi dua kali lipat','Menjadi setengah','Tetap sama'].map((a,i)=><button type="button" key={a} onClick={()=>setAnswer(i)} className={`rounded-lg border p-3 text-left ${answer===i?'border-emerald-600 ring-1 ring-emerald-600':'border-slate-300 dark:border-slate-600'}`}>{a}</button>)}</div>{answer!==null&&<p className="mt-3 text-sm" role="status">{answer===1?'Benar!':'Belum tepat.'} SE = σ/√n, sehingga lebar interval menjadi setengah.</p>}</div>
+    <button type="button" className={btn} onClick={()=>{setN(100);setSd(60);setLevel(95);setEstimate(150);setBias(0);setReps(100);setDraws([]);setAnswer(null)}}>Reset laboratorium</button>
+  </section>
+}

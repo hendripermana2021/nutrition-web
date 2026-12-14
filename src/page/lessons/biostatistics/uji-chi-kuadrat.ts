@@ -1,59 +1,273 @@
 import type { StudyLesson } from '../lessonTypes'
 
 const lesson: StudyLesson = {
-    topic: 'Uji Chi-kuadrat',
-    englishTitle: 'Chi-square',
-    introduction:
-      'Uji chi-kuadrat (χ²) membandingkan frekuensi kategorik yang diamati dengan frekuensi yang diharapkan menurut hipotesis tertentu. Uji ini dapat menilai asosiasi dua variabel kategorik atau kesesuaian distribusi dengan proporsi acuan.',
-    objectives: [
-      'Membedakan uji independensi dan uji kesesuaian.',
-      'Memahami frekuensi harapan dan struktur tabel kontingensi.',
-      'Memilih alternatif saat data jarang atau asumsi tidak terpenuhi.',
-    ],
-    analogy:
-      'Bayangkan menyusun balok ke beberapa kotak warna. Uji chi-kuadrat menilai apakah jumlah balok pada tiap kotak jauh berbeda dari jumlah yang diharapkan jika pola tertentu—misalnya tidak ada hubungan—berlaku.',
-    map: ['Susun tabel frekuensi', 'Hitung frekuensi harapan', 'Bandingkan observasi dan harapan', 'Tafsirkan asosiasi dan ukuran efek'],
-    formula: 'χ² = Σ (frekuensi teramati − frekuensi harapan)² ÷ frekuensi harapan',
-    sections: [
-      {
-        title: 'Dua penggunaan umum',
-        paragraphs: [
-          'Uji independensi menilai apakah dua variabel kategorik berasosiasi dalam tabel kontingensi. Uji kesesuaian membandingkan satu distribusi kategori dengan proporsi yang telah ditentukan.',
-          'Uji ini bekerja pada hitungan/frekuensi, bukan langsung pada persentase. Tabel perlu disusun sehingga setiap unit berkontribusi pada kategori yang sesuai dan pengamatan independen menurut desain sederhana.',
-        ],
-      },
-      {
-        title: 'Frekuensi harapan dan sel kecil',
-        paragraphs: [
-          'Frekuensi harapan dihitung di bawah hipotesis nol. Pendekatan chi-kuadrat mengandalkan aproksimasi yang dapat kurang baik bila frekuensi harapan sangat kecil atau tabel jarang.',
-          'Untuk tabel 2×2 dengan data kecil, uji eksak Fisher sering dipertimbangkan. Penggabungan kategori harus beralasan substantif, bukan semata-mata agar p-value berubah.',
-        ],
-      },
-      {
-        title: 'Asosiasi bukan ukuran dampak lengkap',
-        paragraphs: [
-          'Hasil uji menunjukkan bukti terhadap independensi, bukan besar atau arah asosiasi secara lengkap. Sajikan proporsi per kelompok, ukuran efek seperti phi atau Cramér’s V, dan interval bila tersedia.',
-          'Desain penelitian tetap menentukan interpretasi. Asosiasi dalam survei potong lintang tidak dengan sendirinya membuktikan sebab-akibat.',
-        ],
-      },
-    ],
-    example:
-      'Peneliti membuat tabel status merokok (ya/tidak) menurut kelompok usia dan menggunakan uji chi-kuadrat untuk menilai apakah distribusi status merokok berbeda antar kelompok. Ia juga melaporkan frekuensi, persentase, dan ukuran efek.',
-    takeaways: [
-      'Chi-kuadrat digunakan untuk frekuensi kategori, termasuk asosiasi dalam tabel.',
-      'Periksa frekuensi harapan; data jarang mungkin memerlukan metode eksak.',
-      'Laporkan pola/ukuran efek, bukan hanya nilai-p.',
-    ],
-    quiz: {
-      question: 'Uji chi-kuadrat umumnya diterapkan pada...',
-      options: ['Frekuensi dalam kategori', 'Mean dua variabel kontinu', 'Waktu sampai kejadian tanpa kategori'],
-      answer: 'Frekuensi dalam kategori',
-      explanation: 'Statistik chi-kuadrat membandingkan frekuensi teramati dan frekuensi harapan pada kategori.',
+  topic: 'Uji Chi-kuadrat',
+  englishTitle: 'Chi-square',
+
+  introduction:
+    'Uji chi-kuadrat (χ²) adalah metode statistik yang digunakan untuk membandingkan jumlah data yang benar-benar ditemukan dengan jumlah yang seharusnya diharapkan berdasarkan suatu hipotesis. Uji ini sering digunakan untuk mengetahui apakah dua variabel kategorik memiliki hubungan secara statistik.',
+
+  objectives: [
+    'Memahami tujuan penggunaan uji chi-kuadrat.',
+    'Membedakan uji independensi dan uji kesesuaian.',
+    'Memahami frekuensi teramati dan frekuensi harapan.',
+    'Menghitung nilai chi-kuadrat secara sederhana.',
+    'Memahami derajat kebebasan dan p-value.',
+    'Mengenali asumsi dan keterbatasan uji chi-kuadrat.',
+    'Menafsirkan hasil dalam penelitian kesehatan dan gizi.',
+  ],
+
+  analogy:
+    'Bayangkan sebuah sekolah memiliki dua kelas dengan jumlah siswa yang sama. Guru ingin mengetahui apakah pilihan buah favorit berhubungan dengan kelas siswa. Jika tidak ada hubungan, proporsi pilihan buah di kedua kelas seharusnya relatif mirip. Jika perbedaannya sangat besar, guru mulai menduga adanya hubungan. Uji chi-kuadrat membantu menilai apakah perbedaan tersebut cukup besar dibandingkan variasi yang mungkin terjadi secara kebetulan.',
+
+  map: [
+    'Tentukan hipotesis',
+    'Susun tabel kontingensi',
+    'Hitung frekuensi harapan',
+    'Hitung nilai chi-kuadrat',
+    'Tentukan derajat kebebasan',
+    'Hitung p-value',
+    'Tafsirkan hasil dan ukuran efek',
+  ],
+
+  formula:
+    'χ² = Σ [(O − E)² / E]',
+
+  sections: [
+    {
+      title: '1. Apa itu uji chi-kuadrat?',
+      paragraphs: [
+        'Uji chi-kuadrat digunakan untuk menganalisis data kategorik, yaitu data yang berbentuk kelompok, bukan ukuran numerik seperti berat badan atau tinggi badan.',
+
+        'Contoh data kategorik adalah status merokok (ya atau tidak), aktivitas fisik (rendah atau tinggi), serta status gizi (kurang, normal, atau berlebih).',
+
+        'Prinsip dasarnya adalah membandingkan jumlah yang ditemukan dalam penelitian dengan jumlah yang diharapkan apabila hipotesis nol benar.',
+
+        'Semakin besar perbedaan antara frekuensi teramati dan frekuensi harapan, semakin besar nilai chi-kuadrat.',
+      ],
     },
-    glossary: [
-      { term: 'Tabel kontingensi', definition: 'Tabel frekuensi yang menyilangkan kategori dari dua atau lebih variabel.' },
-      { term: 'Frekuensi harapan', definition: 'Jumlah yang diperkirakan pada sel tabel jika hipotesis nol berlaku.' },
+    {
+      title: '2. Jenis uji chi-kuadrat',
+      paragraphs: [
+        'Chi-square Test of Independence atau uji independensi digunakan untuk mengetahui apakah dua variabel kategorik memiliki hubungan.',
+
+        'Contohnya, apakah kategori durasi caregiving berhubungan dengan kategori aktivitas fisik perempuan lanjut usia?',
+
+        'Chi-square Goodness of Fit atau uji kesesuaian digunakan untuk mengetahui apakah distribusi satu variabel kategorik sesuai dengan proporsi yang telah ditentukan.',
+
+        'Contohnya, apakah pilihan tiga jenis makanan mengikuti proporsi yang diharapkan, yaitu 40%, 30%, dan 30%?',
+      ],
+    },
+    {
+      title: '3. Hipotesis nol dan hipotesis alternatif',
+      paragraphs: [
+        'Hipotesis nol (H₀) pada uji independensi menyatakan bahwa tidak terdapat hubungan antara kedua variabel kategorik dalam populasi.',
+
+        'Hipotesis alternatif (H₁) menyatakan bahwa terdapat hubungan antara kedua variabel tersebut.',
+
+        'Misalnya, H₀ menyatakan bahwa durasi caregiving dan tingkat aktivitas fisik saling independen. H₁ menyatakan bahwa keduanya berhubungan.',
+
+        'Uji chi-kuadrat membantu menilai seberapa kuat bukti data terhadap hipotesis nol.',
+      ],
+    },
+    {
+      title: '4. Tabel kontingensi',
+      paragraphs: [
+        'Tabel kontingensi adalah tabel yang menunjukkan jumlah peserta berdasarkan kombinasi dua variabel kategorik.',
+
+        'Misalnya, dari 50 peserta dengan durasi caregiving pendek, 15 memiliki aktivitas fisik rendah dan 35 memiliki aktivitas fisik tinggi.',
+
+        'Sementara itu, dari 50 peserta dengan durasi caregiving panjang, 35 memiliki aktivitas fisik rendah dan 15 memiliki aktivitas fisik tinggi.',
+
+        'Karena terdapat dua kategori caregiving dan dua kategori aktivitas fisik, tabel tersebut disebut tabel 2 × 2.',
+      ],
+    },
+    {
+      title: '5. Frekuensi teramati dan frekuensi harapan',
+      paragraphs: [
+        'Observed frequency (O) adalah jumlah peserta yang benar-benar ditemukan dalam setiap sel tabel penelitian.',
+
+        'Expected frequency (E) adalah jumlah peserta yang diperkirakan apabila hipotesis nol benar.',
+
+        'Pada uji independensi, frekuensi harapan dihitung menggunakan rumus E = (total baris × total kolom) / total seluruh peserta.',
+
+        'Misalnya, total baris adalah 50, total kolom adalah 50, dan jumlah seluruh peserta adalah 100. Frekuensi harapannya adalah (50 × 50) / 100 = 25.',
+
+        'Frekuensi harapan boleh berupa angka desimal karena merupakan nilai teoritis, bukan jumlah peserta yang benar-benar diamati.',
+      ],
+    },
+    {
+      title: '6. Menghitung nilai chi-kuadrat',
+      paragraphs: [
+        'Nilai chi-kuadrat dihitung menggunakan rumus χ² = Σ [(O − E)² / E].',
+
+        'Pertama, kurangi frekuensi teramati dengan frekuensi harapan. Kedua, kuadratkan selisih tersebut. Ketiga, bagi hasilnya dengan frekuensi harapan.',
+
+        'Misalnya, O = 15 dan E = 25. Kontribusi sel tersebut adalah (15 − 25)² / 25 = 4.',
+
+        'Lakukan perhitungan yang sama untuk seluruh sel, kemudian jumlahkan hasilnya.',
+
+        'Jika seluruh frekuensi teramati sama dengan frekuensi harapan, nilai chi-kuadrat adalah nol.',
+      ],
+    },
+    {
+      title: '7. Derajat kebebasan (Degrees of Freedom)',
+      paragraphs: [
+        'Derajat kebebasan atau degrees of freedom (df) membantu menentukan distribusi chi-kuadrat yang digunakan untuk menghitung p-value.',
+
+        'Pada uji independensi, rumusnya adalah df = (jumlah baris − 1) × (jumlah kolom − 1).',
+
+        'Untuk tabel 2 × 2, df = (2 − 1) × (2 − 1) = 1.',
+
+        'Untuk tabel 3 × 3, df = (3 − 1) × (3 − 1) = 4.',
+
+        'Pada uji kesesuaian dengan proporsi acuan yang telah ditentukan, df biasanya adalah jumlah kategori dikurangi satu.',
+      ],
+    },
+    {
+      title: '8. Memahami p-value',
+      paragraphs: [
+        'P-value menunjukkan peluang memperoleh nilai chi-kuadrat sebesar atau lebih besar daripada hasil penelitian apabila hipotesis nol dan asumsi uji benar.',
+
+        'Jika p-value lebih kecil dari tingkat signifikansi yang telah ditentukan, misalnya 0,05, peneliti dapat menolak hipotesis nol.',
+
+        'Jika p-value lebih besar atau sama dengan 0,05, bukti yang tersedia belum cukup untuk menolak hipotesis nol.',
+
+        'Hasil yang tidak signifikan bukan berarti hubungan pasti tidak ada. Sebaliknya, hasil signifikan tidak otomatis berarti hubungan tersebut besar atau penting secara klinis.',
+      ],
+    },
+    {
+      title: '9. Asumsi uji chi-kuadrat',
+      paragraphs: [
+        'Data harus berupa frekuensi atau jumlah pengamatan, bukan langsung berupa persentase, mean, atau simpangan baku.',
+
+        'Setiap peserta harus masuk ke satu kombinasi kategori yang sesuai dan pengamatan harus independen dalam desain penelitian sederhana.',
+
+        'Frekuensi harapan tidak boleh terlalu kecil. Pedoman umum adalah tidak ada frekuensi harapan di bawah 1 dan maksimal 20% sel memiliki frekuensi harapan di bawah 5.',
+
+        'Untuk tabel 2 × 2 dengan frekuensi harapan kecil, Fisher’s Exact Test sering menjadi alternatif yang lebih sesuai.',
+
+        'Kategori tidak boleh digabungkan atau dihapus hanya untuk memperoleh p-value yang signifikan.',
+      ],
+    },
+    {
+      title: '10. Mengukur kekuatan hubungan',
+      paragraphs: [
+        'Uji chi-kuadrat membantu mengetahui apakah terdapat bukti statistik mengenai hubungan, tetapi tidak secara langsung menjelaskan seberapa kuat hubungan tersebut.',
+
+        'Cramér’s V merupakan salah satu ukuran kekuatan asosiasi antarvariabel kategorik.',
+
+        'Nilainya berada antara 0 dan 1. Nilai mendekati 0 menunjukkan asosiasi yang lebih lemah, sedangkan nilai mendekati 1 menunjukkan asosiasi yang lebih kuat.',
+
+        'Untuk tabel 2 × 2, koefisien phi juga dapat digunakan sebagai ukuran asosiasi.',
+
+        'Persentase per kelompok tetap perlu dilaporkan agar pembaca dapat memahami arah dan pola hubungan.',
+      ],
+    },
+    {
+      title: '11. Keterbatasan uji chi-kuadrat',
+      paragraphs: [
+        'Uji chi-kuadrat tidak membuktikan hubungan sebab-akibat.',
+
+        'Misalnya, hubungan antara caregiving dan aktivitas fisik dapat dipengaruhi oleh usia, kondisi kesehatan, pekerjaan, atau faktor lainnya.',
+
+        'Uji chi-kuadrat sederhana tidak secara langsung mengendalikan faktor perancu tersebut.',
+
+        'Pada penelitian yang membutuhkan pengendalian kovariat, metode seperti regresi logistik dapat dipertimbangkan sesuai jenis hasil dan desain penelitian.',
+      ],
+    },
+  ],
+
+  example:
+    'Seorang peneliti mengamati 100 perempuan lanjut usia. Pada kelompok caregiving pendek, 15 dari 50 peserta memiliki aktivitas fisik rendah. Pada kelompok caregiving panjang, 35 dari 50 peserta memiliki aktivitas fisik rendah. Frekuensi harapan setiap sel adalah 25. Setelah dihitung, diperoleh χ² = 16, df = 1, p-value sekitar 0,000063, dan Cramér’s V = 0,40. Hasil ini memberikan bukti adanya asosiasi antara kategori durasi caregiving dan aktivitas fisik, tetapi tidak membuktikan hubungan sebab-akibat.',
+
+  takeaways: [
+    'Uji chi-kuadrat digunakan untuk data kategorik.',
+    'Frekuensi teramati adalah jumlah yang benar-benar ditemukan.',
+    'Frekuensi harapan dihitung berdasarkan hipotesis nol.',
+    'Nilai chi-kuadrat meningkat ketika perbedaan observasi dan harapan semakin besar.',
+    'Derajat kebebasan digunakan dalam penentuan p-value.',
+    'P-value tidak menunjukkan kekuatan hubungan.',
+    'Cramér’s V membantu mengukur kekuatan asosiasi.',
+    'Fisher’s Exact Test dapat digunakan untuk tabel 2 × 2 dengan data jarang.',
+    'Asosiasi tidak sama dengan hubungan sebab-akibat.',
+  ],
+
+  quiz: {
+    question:
+      'Jika hasil uji chi-kuadrat menunjukkan p-value = 0,02 dengan tingkat signifikansi 0,05, kesimpulan mana yang paling tepat?',
+
+    options: [
+      'Terdapat bukti statistik untuk menolak hipotesis independensi',
+      'Kedua variabel pasti memiliki hubungan sebab-akibat',
+      'Hubungan kedua variabel pasti sangat kuat',
+      'Hipotesis nol terbukti benar',
     ],
-  }
+
+    answer:
+      'Terdapat bukti statistik untuk menolak hipotesis independensi',
+
+    explanation:
+      'P-value 0,02 lebih kecil dari 0,05 sehingga terdapat bukti untuk menolak hipotesis nol. Namun, hasil tersebut tidak secara langsung menunjukkan kekuatan hubungan atau membuktikan sebab-akibat.',
+  },
+
+  glossary: [
+    {
+      term: 'Chi-square',
+      definition:
+        'Uji statistik yang membandingkan frekuensi teramati dengan frekuensi harapan.',
+    },
+    {
+      term: 'Contingency Table',
+      definition:
+        'Tabel frekuensi berdasarkan kombinasi kategori beberapa variabel.',
+    },
+    {
+      term: 'Observed Frequency',
+      definition:
+        'Jumlah pengamatan yang benar-benar ditemukan.',
+    },
+    {
+      term: 'Expected Frequency',
+      definition:
+        'Jumlah pengamatan yang diperkirakan apabila hipotesis nol benar.',
+    },
+    {
+      term: 'Null Hypothesis',
+      definition:
+        'Hipotesis awal yang diuji menggunakan data penelitian.',
+    },
+    {
+      term: 'Independence',
+      definition:
+        'Kondisi ketika distribusi satu variabel tidak bergantung pada variabel lainnya.',
+    },
+    {
+      term: 'Goodness of Fit',
+      definition:
+        'Uji kesesuaian distribusi teramati dengan distribusi acuan.',
+    },
+    {
+      term: 'Degrees of Freedom',
+      definition:
+        'Derajat kebebasan yang menentukan distribusi acuan suatu statistik uji.',
+    },
+    {
+      term: 'P-value',
+      definition:
+        'Peluang memperoleh statistik uji setidaknya seekstrem hasil observasi jika hipotesis nol dan asumsi uji benar.',
+    },
+    {
+      term: 'Cramér’s V',
+      definition:
+        'Ukuran kekuatan asosiasi antara dua variabel kategorik.',
+    },
+    {
+      term: 'Fisher’s Exact Test',
+      definition:
+        'Uji eksak yang sering digunakan untuk tabel kontingensi 2 × 2 dengan data jarang.',
+    },
+  ],
+}
 
 export default lesson

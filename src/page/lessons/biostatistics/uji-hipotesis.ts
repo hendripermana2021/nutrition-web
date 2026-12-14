@@ -1,58 +1,331 @@
 import type { StudyLesson } from '../lessonTypes'
 
 const lesson: StudyLesson = {
-    topic: 'Uji Hipotesis',
-    englishTitle: 'Hypothesis Testing',
-    introduction:
-      'Uji hipotesis adalah prosedur untuk menilai seberapa cocok data dengan hipotesis nol di bawah asumsi tertentu. Hasil uji perlu dibaca bersama ukuran efek, interval kepercayaan, kualitas desain, dan konteks—bukan sebagai stempel “benar” atau “salah”.',
-    objectives: [
-      'Mengenali hipotesis nol, alternatif, dan tingkat signifikansi.',
-      'Memahami kesalahan tipe I, tipe II, dan daya.',
-      'Menafsirkan hasil uji bersama estimasi dan ketidakpastian.',
-    ],
-    analogy:
-      'Uji hipotesis seperti alarm asap. Alarm yang berbunyi tidak membuktikan pasti ada kebakaran; ia menunjukkan data cukup tidak biasa di bawah kondisi “tidak ada api” sehingga perlu diperiksa. Alarm yang tidak berbunyi juga tidak membuktikan kebakaran mustahil terjadi.',
-    map: ['Nyatakan H₀ dan Ha', 'Tetapkan analisis/alpha', 'Hitung statistik uji', 'Tafsirkan bukti dan efek'],
-    sections: [
-      {
-        title: 'Hipotesis dan statistik uji',
-        paragraphs: [
-          'Hipotesis nol (H₀) menyatakan nilai acuan atau tidak ada perbedaan pada parameter; hipotesis alternatif (Ha) menyatakan perbedaan atau hubungan yang dinilai. Statistik uji merangkum jarak hasil data dari apa yang diharapkan di bawah H₀ relatif terhadap variasi sampling.',
-          'Tingkat signifikansi alpha, misalnya 0,05, adalah batas keputusan yang ditetapkan sebelumnya untuk kesalahan tipe I dalam kerangka uji tertentu. Alpha bukan peluang bahwa H₀ benar.',
-        ],
-      },
-      {
-        title: 'Kesalahan tipe I, tipe II, dan daya',
-        paragraphs: [
-          'Kesalahan tipe I terjadi saat H₀ ditolak padahal benar; kesalahan tipe II terjadi saat H₀ tidak ditolak padahal alternatif tertentu benar. Daya adalah peluang mendeteksi efek yang ditetapkan bila efek itu benar ada, menurut asumsi perhitungan.',
-          'Keputusan dipengaruhi ukuran sampel, variasi, besar efek, kualitas pengukuran, dan alpha. Mengubah alpha setelah melihat hasil atau melakukan banyak uji tanpa rencana dapat meningkatkan peluang temuan positif kebetulan.',
-        ],
-      },
-      {
-        title: 'Keputusan bukan ukuran pentingnya efek',
-        paragraphs: [
-          '“Tidak menolak H₀” bukan bukti bahwa dua kelompok identik. Bisa jadi estimasi tidak presisi. Untuk menilai apakah perbedaan yang bermakna dapat dikesampingkan, diperlukan desain dan pendekatan seperti uji ekuivalensi atau noninferioritas dengan batas yang ditetapkan sebelumnya.',
-          'Laporkan estimasi efek, interval kepercayaan, nilai-p bila relevan, dan makna praktis. Kesimpulan juga perlu mengakui bias, asumsi, serta keterbatasan studi.',
-        ],
-      },
-    ],
-    example:
-      'Sebuah uji membandingkan skor sebelum dan sesudah program. H₀ menyatakan tidak ada perubahan rerata; Ha menyatakan ada perubahan. Jika hasil tidak signifikan, tim tetap melihat selisih yang diperkirakan dan intervalnya untuk menilai apakah data cukup presisi.',
-    takeaways: [
-      'Uji hipotesis menilai kompatibilitas data dengan H₀ di bawah asumsi.',
-      'Alpha, daya, dan kesalahan tipe I/II adalah konsep berbeda.',
-      'Keputusan uji tidak menggantikan ukuran efek dan interval kepercayaan.',
-    ],
-    quiz: {
-      question: 'Apa arti “tidak menolak hipotesis nol” yang paling tepat?',
-      options: ['Data belum memberi bukti cukup untuk menolaknya; bukan bukti pasti bahwa efek nol', 'Hipotesis nol terbukti benar', 'Semua kelompok pasti identik'],
-      answer: 'Data belum memberi bukti cukup untuk menolaknya; bukan bukti pasti bahwa efek nol',
-      explanation: 'Hasil tidak signifikan dapat mencerminkan tidak adanya efek atau ketidakpastian yang besar; estimasi dan interval perlu dinilai.',
+  topic: 'Uji Hipotesis',
+  englishTitle: 'Hypothesis Testing',
+
+  introduction:
+    'Uji hipotesis adalah metode statistik untuk menilai apakah data penelitian memberikan bukti yang cukup terhadap suatu dugaan awal. Metode ini membantu peneliti membedakan apakah perbedaan yang ditemukan mungkin terjadi karena variasi acak atau menunjukkan adanya suatu efek. Namun, uji hipotesis tidak memberikan kepastian mutlak bahwa suatu dugaan benar atau salah.',
+
+  objectives: [
+    'Memahami tujuan uji hipotesis dalam penelitian.',
+    'Membedakan hipotesis nol dan hipotesis alternatif.',
+    'Memahami tingkat signifikansi dan p-value.',
+    'Membedakan uji satu arah dan dua arah.',
+    'Memahami kesalahan tipe I dan tipe II.',
+    'Memahami statistical power dan faktor yang memengaruhinya.',
+    'Menafsirkan hasil pengujian secara tepat.',
+  ],
+
+  analogy:
+    'Bayangkan sebuah alarm kebakaran. Kondisi awal yang kita anggap adalah tidak ada kebakaran. Jika alarm berbunyi, kita memiliki alasan untuk mencurigai adanya kebakaran. Namun, alarm bisa berbunyi karena asap masakan, atau gagal berbunyi ketika benar-benar terjadi kebakaran. Uji hipotesis bekerja dengan prinsip serupa: mengambil keputusan berdasarkan bukti yang tersedia, meskipun masih terdapat kemungkinan kesalahan.',
+
+  map: [
+    'Tentukan pertanyaan penelitian',
+    'Susun H₀ dan Ha',
+    'Tentukan tingkat signifikansi',
+    'Kumpulkan data',
+    'Hitung statistik uji',
+    'Hitung p-value',
+    'Ambil keputusan',
+    'Tafsirkan hasil dalam konteks penelitian',
+  ],
+
+  formula:
+    'Statistik uji = (Estimasi − Nilai hipotesis nol) / Standard Error',
+
+  sections: [
+    {
+      title: '1. Apa itu uji hipotesis?',
+      paragraphs: [
+        'Hipotesis adalah dugaan atau pernyataan mengenai suatu kondisi dalam populasi yang dapat diuji menggunakan data.',
+
+        'Misalnya, seorang peneliti menduga bahwa perempuan lanjut usia dengan durasi caregiving yang panjang memiliki aktivitas fisik lebih rendah.',
+
+        'Perbedaan yang ditemukan dalam sampel belum tentu mencerminkan perbedaan dalam populasi. Perbedaan tersebut juga dapat muncul akibat variasi pengambilan sampel.',
+
+        'Uji hipotesis membantu menilai apakah hasil penelitian cukup tidak biasa apabila hipotesis nol benar.',
+      ],
     },
-    glossary: [
-      { term: 'Alpha', definition: 'Tingkat signifikansi yang ditetapkan sebagai batas kesalahan tipe I dalam prosedur uji.' },
-      { term: 'Daya', definition: 'Peluang mendeteksi efek tertentu jika efek tersebut benar ada menurut asumsi.' },
+    {
+      title: '2. Hipotesis nol (Null Hypothesis)',
+      paragraphs: [
+        'Hipotesis nol atau H₀ merupakan pernyataan awal yang akan diuji. Hipotesis ini sering menyatakan tidak adanya perbedaan, hubungan, atau efek.',
+
+        'Contohnya, H₀: tidak terdapat perbedaan rata-rata aktivitas fisik antara kelompok caregiving pendek dan kelompok caregiving panjang.',
+
+        'Jika selisih rata-rata kedua kelompok dinyatakan dengan Δ, hipotesis nol dapat ditulis H₀: Δ = 0.',
+
+        'Peneliti kemudian menilai apakah data memberikan bukti yang cukup untuk menolak pernyataan tersebut.',
+      ],
+    },
+    {
+      title: '3. Hipotesis alternatif (Alternative Hypothesis)',
+      paragraphs: [
+        'Hipotesis alternatif atau Ha merupakan pernyataan yang menjadi alternatif terhadap hipotesis nol.',
+
+        'Contohnya, Ha: terdapat perbedaan rata-rata aktivitas fisik antara kelompok caregiving pendek dan panjang.',
+
+        'Hipotesis alternatif tersebut dapat ditulis Ha: Δ ≠ 0.',
+
+        'Hipotesis sebaiknya ditentukan sebelum peneliti melihat hasil analisis agar keputusan tidak dipengaruhi oleh hasil yang diinginkan.',
+      ],
+    },
+    {
+      title: '4. Uji satu arah dan dua arah',
+      paragraphs: [
+        'Uji dua arah (two-tailed test) digunakan ketika peneliti ingin mengetahui apakah terdapat perbedaan, tanpa menentukan arah perbedaannya.',
+
+        'Contohnya, apakah aktivitas fisik kedua kelompok berbeda? Aktivitas fisik kelompok pertama mungkin lebih tinggi atau lebih rendah.',
+
+        'Uji satu arah (one-tailed test) digunakan ketika hipotesis alternatif secara khusus menentukan arah efek.',
+
+        'Contohnya, apakah aktivitas fisik kelompok caregiving panjang lebih rendah daripada kelompok caregiving pendek?',
+
+        'Pemilihan uji satu atau dua arah harus didasarkan pada pertanyaan penelitian dan ditentukan sebelum melihat hasil data.',
+      ],
+    },
+    {
+      title: '5. Tingkat signifikansi (Alpha)',
+      paragraphs: [
+        'Alpha (α) adalah batas tingkat kesalahan tipe I yang ditetapkan sebelum melakukan pengujian.',
+
+        'Nilai alpha yang sering digunakan adalah 0,05 atau 5%. Nilai lainnya adalah 0,01 dan 0,10, tergantung tujuan penelitian.',
+
+        'Jika alpha adalah 0,05, prosedur pengujian dirancang agar peluang menolak H₀ yang benar tidak melebihi 5% dalam pengujian berulang sesuai asumsi.',
+
+        'Alpha bukan berarti terdapat peluang 5% bahwa kesimpulan penelitian tertentu salah.',
+      ],
+    },
+    {
+      title: '6. Statistik uji (Test Statistic)',
+      paragraphs: [
+        'Statistik uji menunjukkan seberapa jauh hasil penelitian dari nilai yang dinyatakan oleh hipotesis nol, dengan mempertimbangkan ketidakpastian estimasi.',
+
+        'Untuk beberapa jenis pengujian, statistik uji dihitung dengan membagi selisih antara estimasi dan nilai hipotesis nol dengan standard error.',
+
+        'Misalnya, selisih rata-rata yang ditemukan adalah 10 menit dan standard error adalah 5 menit. Statistik uji yang diperoleh adalah 10 / 5 = 2.',
+
+        'Jenis statistik uji bergantung pada metode yang digunakan, seperti z-statistic, t-statistic, chi-square, atau F-statistic.',
+      ],
+    },
+    {
+      title: '7. Memahami p-value',
+      paragraphs: [
+        'P-value adalah peluang memperoleh statistik uji yang sama ekstrem atau lebih ekstrem daripada hasil yang diamati, apabila hipotesis nol dan asumsi pengujian benar.',
+
+        'P-value kecil menunjukkan bahwa hasil yang ditemukan relatif tidak biasa apabila hipotesis nol benar.',
+
+        'Jika p-value lebih kecil dari alpha, peneliti menolak hipotesis nol.',
+
+        'Jika p-value lebih besar atau sama dengan alpha, peneliti gagal menolak hipotesis nol.',
+
+        'P-value bukan peluang bahwa hipotesis nol benar dan bukan ukuran besarnya efek.',
+      ],
+    },
+    {
+      title: '8. Kesalahan tipe I (Type I Error)',
+      paragraphs: [
+        'Kesalahan tipe I terjadi ketika peneliti menolak hipotesis nol, padahal hipotesis nol sebenarnya benar.',
+
+        'Misalnya, peneliti menyimpulkan terdapat perbedaan aktivitas fisik, padahal sebenarnya tidak terdapat perbedaan dalam populasi.',
+
+        'Kesalahan ini sering disebut false positive atau positif palsu.',
+
+        'Dalam analogi alarm kebakaran, kesalahan tipe I terjadi ketika alarm berbunyi padahal tidak ada kebakaran.',
+
+        'Peluang kesalahan tipe I dikendalikan melalui tingkat signifikansi alpha.',
+      ],
+    },
+    {
+      title: '9. Kesalahan tipe II (Type II Error)',
+      paragraphs: [
+        'Kesalahan tipe II terjadi ketika peneliti gagal menolak hipotesis nol, padahal suatu efek tertentu sebenarnya ada.',
+
+        'Misalnya, aktivitas fisik kedua kelompok sebenarnya berbeda, tetapi penelitian tidak berhasil menemukan bukti yang cukup mengenai perbedaan tersebut.',
+
+        'Kesalahan ini disebut false negative atau negatif palsu.',
+
+        'Dalam analogi alarm kebakaran, kesalahan tipe II terjadi ketika kebakaran benar-benar ada, tetapi alarm tidak berbunyi.',
+
+        'Peluang kesalahan tipe II dilambangkan dengan beta (β) dan bergantung pada besar efek yang sedang dipertimbangkan.',
+      ],
+    },
+    {
+      title: '10. Statistical Power (Daya Statistik)',
+      paragraphs: [
+        'Statistical power adalah peluang suatu penelitian berhasil menolak hipotesis nol ketika efek tertentu benar-benar ada.',
+
+        'Power dihitung menggunakan rumus Power = 1 − β.',
+
+        'Jika power adalah 80%, maka dalam pengulangan penelitian dengan efek dan asumsi yang sama, sekitar 80% pengujian akan berhasil mendeteksi efek tersebut.',
+
+        'Power yang rendah meningkatkan kemungkinan penelitian gagal mendeteksi efek yang sebenarnya ada.',
+
+        'Dalam perencanaan penelitian, power sebesar 80% atau 90% sering digunakan sebagai target, tetapi pemilihannya perlu disesuaikan dengan tujuan penelitian.',
+      ],
+    },
+    {
+      title: '11. Faktor yang memengaruhi statistical power',
+      paragraphs: [
+        'Ukuran sampel: semakin besar jumlah peserta, biasanya semakin tinggi power karena estimasi menjadi lebih presisi.',
+
+        'Besar efek: efek yang lebih besar biasanya lebih mudah dideteksi daripada efek yang kecil.',
+
+        'Variasi data: semakin besar variasi data, biasanya semakin sulit mendeteksi suatu efek.',
+
+        'Alpha: menggunakan alpha yang lebih kecil membuat syarat penolakan hipotesis nol lebih ketat dan dapat menurunkan power jika faktor lainnya tetap.',
+
+        'Kualitas pengukuran: pengukuran yang tidak konsisten dapat meningkatkan variasi dan mengurangi kemampuan penelitian mendeteksi efek.',
+      ],
+    },
+    {
+      title: '12. Signifikansi statistik dan makna praktis',
+      paragraphs: [
+        'Signifikansi statistik tidak selalu berarti bahwa suatu efek penting dalam kehidupan nyata.',
+
+        'Misalnya, penelitian dengan 100.000 peserta menemukan perbedaan aktivitas fisik sebesar 1 menit per hari dengan p-value sangat kecil.',
+
+        'Perbedaan tersebut mungkin signifikan secara statistik, tetapi belum tentu penting secara kesehatan.',
+
+        'Sebaliknya, penelitian kecil dapat menemukan perbedaan 30 menit per hari yang berpotensi penting, tetapi belum signifikan karena ketidakpastian yang besar.',
+
+        'Oleh karena itu, peneliti perlu mempertimbangkan ukuran efek, interval kepercayaan, dan makna klinis atau praktis.',
+      ],
+    },
+    {
+      title: '13. Hubungan dengan confidence interval',
+      paragraphs: [
+        'Confidence interval atau interval kepercayaan membantu menggambarkan ketidakpastian suatu estimasi.',
+
+        'Misalnya, selisih rata-rata aktivitas fisik adalah 15 menit dengan interval kepercayaan 95% antara 5 dan 25 menit.',
+
+        'Karena interval tersebut tidak mencakup nol, hasilnya signifikan pada alpha 0,05 untuk uji dua arah yang menggunakan metode dan asumsi yang sesuai.',
+
+        'Jika intervalnya adalah −5 sampai 35 menit, nilai nol masih termasuk dalam interval sehingga hasilnya tidak signifikan pada pengujian yang sesuai.',
+
+        'Interval kepercayaan memberikan informasi mengenai besar efek dan ketidakpastian, bukan hanya keputusan signifikan atau tidak signifikan.',
+      ],
+    },
+    {
+      title: '14. Kesalahan umum dalam uji hipotesis',
+      paragraphs: [
+        'Menganggap p-value sebagai peluang bahwa hipotesis nol benar.',
+
+        'Menganggap hasil tidak signifikan sebagai bukti bahwa efek pasti tidak ada.',
+
+        'Menganggap hasil signifikan sebagai bukti hubungan sebab-akibat.',
+
+        'Mengubah alpha atau hipotesis setelah melihat hasil penelitian tanpa melaporkannya secara transparan.',
+
+        'Melakukan banyak pengujian tanpa mempertimbangkan meningkatnya peluang temuan positif secara kebetulan.',
+
+        'Mengabaikan ukuran efek, interval kepercayaan, bias, dan kualitas desain penelitian.',
+      ],
+    },
+  ],
+
+  example:
+    'Seorang peneliti membandingkan aktivitas fisik perempuan lanjut usia berdasarkan durasi caregiving. Kelompok caregiving pendek memiliki rata-rata aktivitas fisik 60 menit per hari, sedangkan kelompok caregiving panjang memiliki rata-rata 45 menit. Selisih yang ditemukan adalah 15 menit dengan interval kepercayaan 95% antara 5 dan 25 menit serta p-value sekitar 0,003. Pada alpha 0,05, hipotesis nol ditolak. Hasil tersebut memberikan bukti adanya perbedaan aktivitas fisik, tetapi peneliti tetap perlu mempertimbangkan faktor perancu sebelum membuat kesimpulan sebab-akibat.',
+
+  takeaways: [
+    'Uji hipotesis membantu mengambil keputusan berdasarkan bukti statistik.',
+    'H₀ sering menyatakan tidak adanya efek atau perbedaan.',
+    'Ha menyatakan alternatif terhadap H₀.',
+    'Alpha mengendalikan tingkat kesalahan tipe I.',
+    'P-value mengukur seberapa tidak biasa hasil di bawah H₀.',
+    'Kesalahan tipe I adalah false positive.',
+    'Kesalahan tipe II adalah false negative.',
+    'Statistical power adalah 1 − β.',
+    'Tidak signifikan bukan berarti tidak ada efek.',
+    'Signifikansi statistik tidak sama dengan kepentingan praktis.',
+    'Ukuran efek dan confidence interval perlu dilaporkan.',
+  ],
+
+  quiz: {
+    question:
+      'Sebuah penelitian gagal menemukan perbedaan yang signifikan, padahal perbedaan tersebut sebenarnya ada dalam populasi. Kesalahan apakah yang terjadi?',
+
+    options: [
+      'Kesalahan tipe I',
+      'Kesalahan tipe II',
+      'Kesalahan penghitungan mean',
+      'Tidak mungkin terjadi kesalahan',
     ],
-  }
+
+    answer: 'Kesalahan tipe II',
+
+    explanation:
+      'Kesalahan tipe II terjadi ketika hipotesis nol gagal ditolak, padahal efek yang diteliti sebenarnya ada. Hal ini dapat terjadi karena ukuran sampel kecil, variasi data besar, atau statistical power rendah.',
+  },
+
+  glossary: [
+    {
+      term: 'Hypothesis Testing',
+      definition:
+        'Prosedur statistik untuk menilai bukti data terhadap hipotesis nol.',
+    },
+    {
+      term: 'Null Hypothesis (H₀)',
+      definition:
+        'Hipotesis acuan yang diuji menggunakan data penelitian.',
+    },
+    {
+      term: 'Alternative Hypothesis (Ha)',
+      definition:
+        'Hipotesis yang menyatakan alternatif terhadap hipotesis nol.',
+    },
+    {
+      term: 'Alpha (α)',
+      definition:
+        'Tingkat signifikansi yang mengendalikan kesalahan tipe I.',
+    },
+    {
+      term: 'Beta (β)',
+      definition:
+        'Peluang kesalahan tipe II untuk suatu alternatif tertentu.',
+    },
+    {
+      term: 'P-value',
+      definition:
+        'Peluang memperoleh statistik uji setidaknya seekstrem hasil observasi jika H₀ dan asumsi uji benar.',
+    },
+    {
+      term: 'Type I Error',
+      definition:
+        'Menolak hipotesis nol ketika hipotesis nol benar.',
+    },
+    {
+      term: 'Type II Error',
+      definition:
+        'Gagal menolak hipotesis nol ketika alternatif tertentu benar.',
+    },
+    {
+      term: 'Statistical Power',
+      definition:
+        'Peluang menolak hipotesis nol ketika efek tertentu benar-benar ada.',
+    },
+    {
+      term: 'Test Statistic',
+      definition:
+        'Nilai yang dihitung dari data untuk melakukan pengujian statistik.',
+    },
+    {
+      term: 'Effect Size',
+      definition:
+        'Ukuran besarnya efek, perbedaan, atau hubungan.',
+    },
+    {
+      term: 'Confidence Interval',
+      definition:
+        'Interval yang dibentuk dengan prosedur statistik untuk menggambarkan ketidakpastian estimasi.',
+    },
+    {
+      term: 'Statistical Significance',
+      definition:
+        'Kondisi ketika hasil memenuhi kriteria penolakan H₀ pada tingkat signifikansi yang ditentukan.',
+    },
+  ],
+}
 
 export default lesson
