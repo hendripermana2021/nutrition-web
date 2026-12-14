@@ -15,7 +15,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
 import { lessons } from './lessons/biostatistics'
-import ChiSquareSimulator from './lessons/biostatistics/lab/ChiSquareSimulator'
 
 const NormalDistributionLab = lazy(() => import('./lessons/biostatistics/lab/NormalDistributionLab'))
 const SamplingDistributionLab = lazy(() => import('./lessons/biostatistics/lab/SamplingDistributionLab'))
