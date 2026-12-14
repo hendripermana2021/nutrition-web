@@ -1,64 +1,307 @@
+
 import type { StudyLesson } from '../lessonTypes'
 
 const lesson: StudyLesson = {
-    topic: 'PICO / PECO',
-    englishTitle: 'PICO / PECO',
-    introduction:
-      'PICO dan PECO adalah kerangka untuk menyusun pertanyaan penelitian kesehatan secara teratur. PICO umumnya dipakai untuk pertanyaan intervensi; PECO lebih cocok untuk pertanyaan paparan. Keduanya membantu peneliti dan pembaca melihat siapa yang diteliti, apa yang dibandingkan, hasil apa yang dinilai, dan dalam rentang waktu berapa.',
-    objectives: [
-      'Menjelaskan arti setiap unsur PICO dan PECO.',
-      'Memilih kerangka yang sesuai dengan pertanyaan intervensi atau paparan.',
-      'Mengubah topik umum menjadi pertanyaan yang lebih terarah.',
-    ],
-    analogy:
-      'PICO/PECO seperti daftar bahan sebelum memasak. Jika satu unsur—misalnya bahan utama atau hasil yang diinginkan—tidak jelas, resep penelitian sulit diikuti. Kerangka ini membantu merapikan pertanyaan, bukan menentukan desain atau membuktikan jawaban dengan sendirinya.',
-    map: ['P: Populasi', 'I/E: Intervensi atau paparan', 'C: Pembanding', 'O: Hasil (+ T: waktu)'],
-    sections: [
-      {
-        title: 'Memahami setiap unsur',
-        paragraphs: [
-          'P adalah populasi atau kelompok yang menjadi fokus. I pada PICO berarti intervensi; E pada PECO berarti paparan. C adalah pembanding, seperti perawatan biasa, tanpa paparan, atau kelompok alternatif. O adalah outcome atau hasil yang diukur.',
-          'Terkadang kerangka diperluas menjadi PICOT atau PECOT dengan T untuk waktu tindak lanjut atau periode yang relevan. Tidak semua pertanyaan memerlukan pembanding eksplisit atau batas waktu yang sama detailnya.',
-        ],
-        points: [
-          'P: mahasiswa tahun pertama dengan gangguan tidur.',
-          'I/E: program edukasi tidur (I) atau paparan kebisingan malam (E).',
-          'C: layanan biasa atau paparan yang lebih rendah.',
-          'O: kualitas tidur yang diukur dengan instrumen tervalidasi.',
-        ],
-      },
-      {
-        title: 'Kapan menggunakan PICO dan PECO?',
-        paragraphs: [
-          'PICO sesuai bila pertanyaan menilai intervensi yang sengaja diberikan, misalnya apakah konseling dibandingkan edukasi standar meningkatkan kepatuhan. Kerangka ini sering digunakan dalam uji klinis dan telaah bukti intervensi.',
-          'PECO sesuai bila peneliti mengamati paparan yang tidak dialokasikan, seperti kebisingan, pola kerja, atau konsumsi tertentu. Paparan bisa berupa faktor risiko atau faktor pelindung; penggunaan PECO tidak berarti hubungan yang diteliti pasti kausal.',
-        ],
-      },
-      {
-        title: 'Perbaiki pertanyaan secara bertahap',
-        paragraphs: [
-          'Mulailah dari topik, lalu isi unsur yang relevan. Pastikan hasil dapat didefinisikan dan diukur; “kesehatan membaik” terlalu umum jika tidak dijelaskan apakah yang dimaksud gejala, kualitas hidup, tekanan darah, atau hasil lain.',
-          'Jika kerangka terasa memaksa, jangan menambahkan unsur yang tidak relevan hanya demi melengkapi singkatan. Pertanyaan kualitatif atau eksploratif mungkin lebih cocok memakai kerangka lain atau rumusan terbuka.',
-        ],
-      },
-    ],
-    example:
-      'PICO: Pada orang dewasa dengan tekanan darah tinggi (P), apakah konseling aktivitas fisik (I), dibandingkan edukasi standar (C), menurunkan tekanan darah sistolik (O) setelah enam bulan (T)? PECO: Pada pekerja malam (P), apakah paparan cahaya terang saat malam (E), dibandingkan paparan lebih rendah (C), berkaitan dengan kualitas tidur (O)?',
-    takeaways: [
-      'PICO merapikan pertanyaan intervensi; PECO merapikan pertanyaan paparan.',
-      'Unsur utama adalah populasi, intervensi/paparan, pembanding, dan hasil; waktu dapat ditambahkan bila relevan.',
-      'Kerangka membantu menyusun pertanyaan, tetapi tidak menggantikan pemilihan desain dan analisis.',
-    ],
-    quiz: {
-      question: 'Kerangka mana yang umumnya lebih sesuai untuk pertanyaan tentang paparan lingkungan yang diamati?',
-      options: ['PECO', 'PICO saja', 'Tidak perlu menentukan populasi atau hasil'],
-      answer: 'PECO',
-      explanation: 'Huruf E pada PECO mewakili exposure atau paparan, sehingga sesuai untuk pertanyaan paparan yang diamati.',
+  topic: 'PICO / PECO',
+  englishTitle: 'PICO / PECO',
+  introduction:
+    'PICO dan PECO adalah kerangka yang membantu peneliti menyusun pertanyaan penelitian secara jelas, terarah, dan mudah dipahami. Bayangkan seseorang ingin mengetahui apakah olahraga baik untuk kesehatan. Pertanyaan tersebut masih terlalu luas. Siapa yang berolahraga? Olahraga seperti apa? Dibandingkan dengan siapa? Bagian kesehatan apa yang ingin diukur? PICO dan PECO membantu menjawab pertanyaan-pertanyaan tersebut sebelum penelitian dimulai.',
+
+  objectives: [
+    'Memahami pengertian dan tujuan PICO serta PECO.',
+    'Menjelaskan arti setiap huruf dalam PICO dan PECO.',
+    'Membedakan intervensi (Intervention) dan paparan (Exposure).',
+    'Memahami pentingnya kelompok pembanding dan hasil penelitian.',
+    'Mengubah topik yang luas menjadi pertanyaan penelitian yang spesifik.',
+    'Menerapkan PICO dan PECO dalam penelitian kesehatan dan gizi.',
+  ],
+
+  analogy:
+    'Bayangkan kamu ingin mengetahui apakah pupuk membuat tanaman tumbuh lebih tinggi. Kamu menyiapkan dua kelompok tanaman sejenis. Kelompok pertama diberi pupuk, sedangkan kelompok kedua tidak. Setelah empat minggu, kamu mengukur tinggi tanaman. Tanaman adalah Population (P), pemberian pupuk adalah Intervention (I), tanaman tanpa pupuk adalah Comparison (C), dan tinggi tanaman adalah Outcome (O). Ini adalah contoh PICO. Namun, jika kamu hanya mengamati tanaman yang secara alami mendapatkan jumlah sinar matahari berbeda tanpa mengatur paparannya, kamu menggunakan pendekatan PECO.',
+
+  map: [
+    'Tentukan topik penelitian',
+    'P: Siapa yang diteliti?',
+    'I/E: Apa yang diberikan atau diamati?',
+    'C: Dibandingkan dengan apa?',
+    'O: Hasil apa yang diukur?',
+    'T: Berapa lama atau kapan?',
+    'Susun pertanyaan penelitian',
+  ],
+
+  sections: [
+    {
+      title: '1. Apa itu PICO dan PECO?',
+      paragraphs: [
+        'PICO dan PECO adalah kerangka untuk memecah pertanyaan penelitian menjadi beberapa bagian penting. Dengan kerangka ini, peneliti dapat mengetahui informasi apa yang perlu dikumpulkan dan hasil apa yang ingin diketahui.',
+        'PICO biasanya digunakan ketika penelitian membahas suatu tindakan atau perlakuan. PECO biasanya digunakan ketika penelitian membahas suatu kondisi, kebiasaan, atau paparan yang dialami seseorang.',
+      ],
+      points: [
+        'PICO = Population, Intervention, Comparison, Outcome.',
+        'PECO = Population, Exposure, Comparison, Outcome.',
+        'Perbedaan utamanya terletak pada huruf I dan E.',
+        'Keduanya membantu membuat pertanyaan penelitian lebih terarah.',
+      ],
     },
-    glossary: [
-      { term: 'Intervensi', definition: 'Tindakan atau perlakuan yang diberikan atau ditetapkan dalam penelitian.' },
-      { term: 'Outcome', definition: 'Hasil atau keadaan kesehatan yang diukur untuk menjawab pertanyaan penelitian.' },
+    {
+      title: '2. P — Population (Populasi)',
+      paragraphs: [
+        'Population adalah kelompok orang atau objek yang menjadi fokus penelitian. Peneliti perlu menentukan siapa yang ingin dipelajari agar pertanyaan penelitian tidak terlalu luas.',
+        'Misalnya, jika kita ingin meneliti pola makan, kita perlu menentukan apakah penelitian dilakukan pada anak-anak, remaja, ibu hamil, orang dewasa, atau lansia. Setiap kelompok memiliki karakteristik dan kebutuhan yang berbeda.',
+      ],
+      points: [
+        'Anak sekolah berusia 12–15 tahun.',
+        'Wanita berusia 60 tahun ke atas.',
+        'Ibu hamil pada trimester kedua.',
+        'Orang dewasa dengan tekanan darah tinggi.',
+        'Pertanyaan sederhana: Siapa yang ingin kita teliti?',
+      ],
+    },
+    {
+      title: '3. I — Intervention (Intervensi)',
+      paragraphs: [
+        'Intervensi adalah tindakan atau perlakuan yang sengaja diberikan untuk mengetahui apakah tindakan tersebut menghasilkan perubahan tertentu.',
+        'Bayangkan seorang guru memberikan metode belajar baru kepada satu kelompok siswa. Guru ingin mengetahui apakah metode tersebut meningkatkan nilai ujian. Metode belajar baru merupakan intervensi.',
+        'Dalam penelitian kesehatan, intervensi tidak selalu berupa obat. Intervensi juga dapat berupa edukasi, program olahraga, perubahan pola makan, atau konseling kesehatan.',
+      ],
+      points: [
+        'Pemberian suplemen zat besi.',
+        'Program olahraga selama 12 minggu.',
+        'Edukasi tentang makanan bergizi.',
+        'Program pengurangan konsumsi garam.',
+        'Pertanyaan sederhana: Apa yang diberikan atau dilakukan?',
+      ],
+    },
+    {
+      title: '4. E — Exposure (Paparan)',
+      paragraphs: [
+        'Exposure atau paparan adalah faktor, kebiasaan, atau kondisi yang dialami seseorang dan ingin dipelajari hubungannya dengan suatu hasil.',
+        'Berbeda dengan intervensi, dalam penelitian observasional peneliti biasanya tidak menentukan siapa yang mengalami paparan. Peneliti mengamati kondisi yang sudah terjadi dalam kehidupan sehari-hari.',
+        'Paparan tidak selalu berbahaya. Kebiasaan mengonsumsi sayuran, berjalan kaki, atau tidur cukup juga dapat menjadi paparan yang diteliti.',
+      ],
+      points: [
+        'Kebiasaan mengonsumsi makanan tinggi gula.',
+        'Durasi tidur setiap malam.',
+        'Paparan polusi udara.',
+        'Jumlah waktu merawat anggota keluarga.',
+        'Kebiasaan mengonsumsi buah dan sayuran.',
+        'Pertanyaan sederhana: Faktor apa yang dialami seseorang?',
+      ],
+    },
+    {
+      title: '5. Perbedaan Intervention dan Exposure',
+      paragraphs: [
+        'Cara mudah membedakannya adalah dengan melihat apakah suatu tindakan sengaja diberikan sebagai bagian dari penelitian atau hanya diamati.',
+        'Misalnya, seorang peneliti memberikan program olahraga kepada peserta untuk mengetahui perubahan berat badan. Olahraga tersebut merupakan intervensi.',
+        'Namun, jika peneliti hanya mencatat kebiasaan olahraga peserta yang sudah berlangsung dalam kehidupan sehari-hari, kebiasaan olahraga tersebut merupakan paparan.',
+      ],
+      points: [
+        'Intervention: peneliti memberikan program olahraga.',
+        'Exposure: peneliti mengamati kebiasaan olahraga.',
+        'Intervention: peserta diberikan program diet tertentu.',
+        'Exposure: peneliti mencatat pola makan sehari-hari peserta.',
+        'Faktor yang sama dapat menjadi intervensi atau paparan, tergantung cara penelitian dilakukan.',
+      ],
+    },
+    {
+      title: '6. C — Comparison (Pembanding)',
+      paragraphs: [
+        'Comparison adalah kelompok atau kondisi yang digunakan sebagai pembanding. Pembanding membantu peneliti memahami apakah terdapat perbedaan hasil antara kelompok yang diteliti.',
+        'Bayangkan kamu mendapatkan nilai 80 setelah menggunakan metode belajar baru. Apakah metode tersebut efektif? Sulit menjawabnya tanpa informasi pembanding, misalnya nilai kelompok siswa yang menggunakan metode belajar biasa.',
+        'Namun, adanya kelompok pembanding saja belum menjamin bahwa perbandingan tersebut adil. Peneliti juga perlu mempertimbangkan perbedaan karakteristik antar kelompok.',
+      ],
+      points: [
+        'Kelompok yang menerima program baru dibandingkan program biasa.',
+        'Konsumsi protein rendah dibandingkan konsumsi protein lebih tinggi.',
+        'Durasi tidur pendek dibandingkan durasi tidur cukup.',
+        'Aktivitas fisik rendah dibandingkan aktivitas fisik tinggi.',
+        'Pertanyaan sederhana: Dibandingkan dengan siapa atau kondisi apa?',
+      ],
+    },
+    {
+      title: '7. O — Outcome (Hasil)',
+      paragraphs: [
+        'Outcome adalah hasil yang ingin diketahui atau diukur dalam penelitian. Outcome harus didefinisikan dengan jelas agar peneliti mengetahui data apa yang perlu dikumpulkan.',
+        'Misalnya, mengatakan bahwa olahraga membuat seseorang lebih sehat masih terlalu umum. Peneliti perlu menentukan apakah kesehatan yang dimaksud adalah tekanan darah, berat badan, kekuatan otot, kualitas tidur, atau kondisi lainnya.',
+      ],
+      points: [
+        'Tekanan darah dalam mmHg.',
+        'Berat badan dalam kilogram.',
+        'Durasi aktivitas fisik dalam menit per hari.',
+        'Kekuatan genggaman tangan dalam kilogram.',
+        'Skor kualitas tidur.',
+        'Pertanyaan sederhana: Apa yang ingin kita ketahui atau ukur?',
+      ],
+    },
+    {
+      title: '8. T — Time (Waktu)',
+      paragraphs: [
+        'T adalah unsur tambahan yang menunjukkan waktu pengamatan, periode pengukuran, atau durasi tindak lanjut penelitian. Ketika T ditambahkan, PICO menjadi PICOT dan PECO menjadi PECOT.',
+        'Waktu penting karena beberapa perubahan kesehatan membutuhkan waktu untuk terjadi. Misalnya, perubahan kekuatan otot setelah mengikuti program olahraga mungkin baru terlihat setelah beberapa minggu.',
+        'Tidak semua penelitian harus mencantumkan T secara eksplisit dalam pertanyaan, tetapi periode pengukuran tetap perlu dijelaskan dalam metode penelitian.',
+      ],
+      points: [
+        'Setelah mengikuti program olahraga selama 12 minggu.',
+        'Kebiasaan makan selama satu bulan terakhir.',
+        'Durasi tidur selama tujuh hari terakhir.',
+        'Perubahan tekanan darah setelah enam bulan.',
+        'Pertanyaan sederhana: Kapan atau berapa lama?',
+      ],
+    },
+    {
+      title: '9. Contoh PICO dalam penelitian gizi',
+      paragraphs: [
+        'Seorang peneliti ingin mengetahui apakah program edukasi gizi dapat meningkatkan konsumsi sayuran pada siswa SMP. Karena peneliti membahas program yang sengaja diberikan, kerangka PICO sesuai digunakan.',
+        'Pertanyaan penelitian: Pada siswa SMP, apakah program edukasi gizi dibandingkan edukasi biasa meningkatkan konsumsi sayuran setelah delapan minggu?',
+      ],
+      points: [
+        'P: Siswa SMP.',
+        'I: Program edukasi gizi.',
+        'C: Edukasi biasa.',
+        'O: Konsumsi sayuran dalam gram per hari.',
+        'T: Delapan minggu.',
+      ],
+    },
+    {
+      title: '10. Contoh PECO dalam penelitian gizi',
+      paragraphs: [
+        'Seorang peneliti ingin mengetahui hubungan antara waktu merawat anggota keluarga dan aktivitas fisik pada wanita lanjut usia. Peneliti tidak menentukan berapa lama peserta harus merawat keluarganya, tetapi mengamati kebiasaan mereka.',
+        'Pertanyaan penelitian: Pada wanita lanjut usia, apakah durasi merawat anggota keluarga yang lebih panjang dibandingkan durasi yang lebih pendek berkaitan dengan tingkat aktivitas fisik yang lebih rendah?',
+      ],
+      points: [
+        'P: Wanita berusia 60 tahun ke atas.',
+        'E: Durasi merawat anggota keluarga yang lebih panjang.',
+        'C: Durasi merawat anggota keluarga yang lebih pendek.',
+        'O: Durasi aktivitas fisik dalam menit per minggu.',
+        'Hasil penelitian dapat menunjukkan hubungan, tetapi tidak otomatis membuktikan sebab-akibat.',
+      ],
+    },
+    {
+      title: '11. Mengubah topik menjadi pertanyaan penelitian',
+      paragraphs: [
+        'Topik penelitian biasanya masih bersifat umum. Dengan PICO atau PECO, topik tersebut dapat diubah menjadi pertanyaan yang lebih spesifik dan dapat diteliti.',
+        'Sebagai contoh, topik awalnya adalah protein dan kesehatan lansia. Kita dapat mempersempitnya dengan menentukan populasi, paparan, pembanding, dan hasil yang ingin diukur.',
+      ],
+      points: [
+        'Topik: Protein dan kesehatan lansia.',
+        'P: Wanita berusia 60 tahun ke atas.',
+        'E: Asupan protein rendah.',
+        'C: Asupan protein lebih tinggi.',
+        'O: Kekuatan otot yang diukur melalui kekuatan genggaman tangan.',
+        'Pertanyaan akhir: Apakah asupan protein yang lebih rendah berkaitan dengan kekuatan otot yang lebih rendah pada wanita lanjut usia?',
+      ],
+    },
+    {
+      title: '12. Manfaat dan keterbatasan PICO/PECO',
+      paragraphs: [
+        'PICO dan PECO membantu peneliti menentukan fokus penelitian, mencari artikel ilmiah, memilih variabel, serta merencanakan pengumpulan data.',
+        'Namun, kerangka ini bukan metode analisis statistik dan tidak dapat membuktikan bahwa suatu faktor menyebabkan perubahan kesehatan. Peneliti tetap perlu memilih desain penelitian, metode pengukuran, dan analisis yang sesuai.',
+        'Tidak semua pertanyaan penelitian harus menggunakan PICO atau PECO. Penelitian yang bertujuan menggambarkan prevalensi atau memahami pengalaman seseorang mungkin membutuhkan kerangka lain.',
+      ],
+      points: [
+        'Membuat pertanyaan penelitian lebih jelas.',
+        'Membantu menentukan variabel penelitian.',
+        'Mempermudah pencarian literatur ilmiah.',
+        'Membantu merencanakan pengumpulan data.',
+        'Tidak menggantikan desain penelitian dan analisis statistik.',
+        'Tidak perlu memaksakan unsur yang tidak relevan.',
+      ],
+    },
+  ],
+
+  example:
+    'Bayangkan seorang peneliti ingin mempelajari hubungan antara waktu merawat anggota keluarga, pola makan, dan aktivitas fisik pada wanita lanjut usia. Peneliti dapat menggunakan PECO karena tidak memberikan perlakuan tertentu. P adalah wanita lanjut usia, E adalah durasi merawat anggota keluarga yang lebih panjang, C adalah durasi merawat yang lebih pendek, dan O adalah pola makan atau aktivitas fisik. Agar penelitian lebih terarah, peneliti dapat membuat dua pertanyaan terpisah: pertama mengenai hubungan waktu merawat dengan pola makan, dan kedua mengenai hubungan waktu merawat dengan aktivitas fisik. Peneliti kemudian menentukan cara mengukur setiap variabel dan mempertimbangkan faktor lain seperti usia, kondisi kesehatan, serta status ekonomi.',
+
+  takeaways: [
+    'PICO dan PECO membantu menyusun pertanyaan penelitian secara sistematis.',
+    'Population menjelaskan siapa yang menjadi fokus penelitian.',
+    'Intervention adalah tindakan atau perlakuan yang diberikan.',
+    'Exposure adalah faktor atau kondisi yang dialami dan diamati.',
+    'Comparison membantu membandingkan kelompok atau kondisi.',
+    'Outcome adalah hasil yang ingin diketahui atau diukur.',
+    'Time menjelaskan periode pengukuran atau pengamatan.',
+    'PICO umumnya digunakan untuk pertanyaan intervensi.',
+    'PECO umumnya digunakan untuk pertanyaan paparan.',
+    'Pertanyaan yang jelas membantu peneliti merencanakan penelitian, tetapi tidak membuktikan hubungan sebab-akibat dengan sendirinya.',
+  ],
+
+  quiz: {
+    question:
+      'Seorang peneliti ingin mengetahui hubungan antara kebiasaan mengonsumsi makanan tinggi gula dan berat badan pada siswa SMP. Peneliti hanya mengamati kebiasaan makan siswa tanpa memberikan perlakuan. Kerangka apa yang paling sesuai?',
+    options: [
+      'PICO, karena penelitian membahas makanan.',
+      'PECO, karena peneliti mengamati paparan tanpa memberikan intervensi.',
+      'PICO, karena semua penelitian kesehatan harus menggunakan PICO.',
+      'Tidak perlu menentukan populasi dan hasil penelitian.',
     ],
-  }
+    answer:
+      'PECO, karena peneliti mengamati paparan tanpa memberikan intervensi.',
+    explanation:
+      'Kebiasaan mengonsumsi makanan tinggi gula merupakan Exposure atau paparan karena peneliti tidak sengaja memberikan makanan tersebut. Populasinya adalah siswa SMP, pembandingnya dapat berupa siswa dengan konsumsi gula lebih rendah, dan outcome-nya adalah berat badan. Oleh karena itu, PECO merupakan kerangka yang lebih sesuai.',
+  },
+
+  glossary: [
+    {
+      term: 'PICO',
+      definition:
+        'Kerangka pertanyaan penelitian yang terdiri dari Population, Intervention, Comparison, dan Outcome.',
+    },
+    {
+      term: 'PECO',
+      definition:
+        'Kerangka pertanyaan penelitian yang terdiri dari Population, Exposure, Comparison, dan Outcome.',
+    },
+    {
+      term: 'Population (Populasi)',
+      definition:
+        'Kelompok orang atau objek yang menjadi fokus penelitian.',
+    },
+    {
+      term: 'Intervention (Intervensi)',
+      definition:
+        'Tindakan atau perlakuan yang diberikan atau ditetapkan sebagai bagian dari penelitian.',
+    },
+    {
+      term: 'Exposure (Paparan)',
+      definition:
+        'Faktor, kebiasaan, atau kondisi yang dialami seseorang dan ingin dipelajari hubungannya dengan suatu hasil.',
+    },
+    {
+      term: 'Comparison (Pembanding)',
+      definition:
+        'Kelompok atau kondisi yang digunakan sebagai dasar perbandingan dalam penelitian.',
+    },
+    {
+      term: 'Outcome (Hasil)',
+      definition:
+        'Hasil atau kondisi yang diukur untuk menjawab pertanyaan penelitian.',
+    },
+    {
+      term: 'Time (Waktu)',
+      definition:
+        'Periode pengukuran, pengamatan, atau tindak lanjut dalam penelitian.',
+    },
+    {
+      term: 'PICOT',
+      definition:
+        'Kerangka PICO dengan tambahan unsur waktu.',
+    },
+    {
+      term: 'PECOT',
+      definition:
+        'Kerangka PECO dengan tambahan unsur waktu.',
+    },
+    {
+      term: 'Observational Study',
+      definition:
+        'Penelitian yang mengamati kondisi atau paparan tanpa menetapkan perlakuan kepada peserta.',
+    },
+    {
+      term: 'Research Question',
+      definition:
+        'Pertanyaan utama yang ingin dijawab melalui suatu penelitian.',
+    },
+  ],
+}
 
 export default lesson
