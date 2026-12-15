@@ -2,17 +2,24 @@ import { useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
+  ChartNoAxesCombined,
   Check,
   Clock3,
+  Code2,
+  FlaskConical,
+  Layers,
   Lightbulb,
+  Play,
   RotateCcw,
   ShieldCheck,
   Sparkles,
   Target,
+  Terminal,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import SASPlayground from '@/components/sas/SASPlayground'
 import type { StudyLesson } from './lessons/lessonTypes'
 
 type StudyTopicLessonProps = {
@@ -66,6 +73,9 @@ export default function StudyTopicLesson({ lesson, subject, tone }: StudyTopicLe
   const selectedAnswer = answerState?.topic === lesson.topic ? answerState.answer : null
   const objectivesId = `study-objectives-${lesson.topic.replace(/[^a-z0-9]+/gi, '-')}`
   const quizId = `study-quiz-${lesson.topic.replace(/[^a-z0-9]+/gi, '-')}`
+  const sasLabId = `${objectivesId}-sas-lab`
+  const sasLabs = lesson.sasLab ?? []
+  const hasSASLab = sasLabs.length > 0
 
   return (
     <article aria-labelledby={`${objectivesId}-title`} className="text-foreground">
@@ -93,6 +103,11 @@ export default function StudyTopicLesson({ lesson, subject, tone }: StudyTopicLe
               {section.title}
             </a>
           ))}
+          {hasSASLab && (
+            <a className={`inline-flex items-center gap-1.5 rounded-full border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors ${colors.hover}`} href={`#${sasLabId}`}>
+              <Code2 size={14} /> SAS Playground
+            </a>
+          )}
           <a className={`rounded-full border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors ${colors.hover}`} href={`#${quizId}`}>Uji pemahaman</a>
         </nav>
       </header>
@@ -194,6 +209,274 @@ export default function StudyTopicLesson({ lesson, subject, tone }: StudyTopicLe
             <CardContent className="p-4 sm:p-5"><p>{lesson.example}</p></CardContent>
           </Card>
         </section>
+
+        
+        {hasSASLab && (
+          <section
+            id={sasLabId}
+            aria-labelledby={`${sasLabId}-heading`}
+            className="scroll-mt-6 border-t py-8"
+          >
+            {/* Laboratory Header */}
+            <div
+              className={`
+                relative isolate mb-8 overflow-hidden
+                rounded-2xl border p-5 sm:p-6
+                ${colors.border} ${colors.panel}
+              `}
+            >
+              {/* Decorative Background */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-current opacity-[0.025]"
+              />
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 -right-4 size-40 rounded-full bg-current opacity-[0.025]"
+              />
+
+              <div className="relative">
+                <div className="flex items-start gap-4">
+                  {/* Laboratory Icon */}
+                  <div
+                    className={`
+                      flex size-12 shrink-0 items-center
+                      justify-center rounded-2xl
+                      sm:size-14
+                      ${colors.light}
+                    `}
+                  >
+                    <FlaskConical className="size-6 sm:size-7" />
+                  </div>
+
+                  {/* Title */}
+                  <div className="min-w-0 flex-1">
+                    <span
+                      className={`
+                        text-[10px] font-bold
+                        tracking-[0.16em]
+                        ${colors.icon}
+                      `}
+                    >
+                      HANDS-ON LEARNING
+                    </span>
+
+                    <h3
+                      id={`${sasLabId}-heading`}
+                      className="mt-1 !text-2xl sm:!text-3xl"
+                    >
+                      SAS Interactive Laboratory
+                    </h3>
+
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Learn by coding, understand by doing.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  Praktikkan konsep yang telah dipelajari dengan
+                  menulis kode SAS, menjalankan analisis, dan
+                  mengamati bagaimana perubahan data memengaruhi
+                  hasil penelitian secara langsung.
+                </p>
+
+                {/* Laboratory Information */}
+                <div
+                  className={`
+                    mt-5 flex flex-wrap items-center
+                    gap-x-5 gap-y-3 border-t pt-4
+                    ${colors.border}
+                  `}
+                >
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                    <Layers
+                      size={15}
+                      className={colors.icon}
+                    />
+
+                    {sasLabs.length} Praktikum
+                  </span>
+
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                    <Code2
+                      size={15}
+                      className={colors.icon}
+                    />
+
+                    Editable Code
+                  </span>
+
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                    <ChartNoAxesCombined
+                      size={15}
+                      className={colors.icon}
+                    />
+
+                    Dynamic Results
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Practical Instructions */}
+            <div className="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {[
+                {
+                  icon: Code2,
+                  title: 'Edit Code',
+                  description: 'Pelajari dan ubah kode SAS.',
+                },
+                {
+                  icon: Play,
+                  title: 'Run Analysis',
+                  description: 'Jalankan program analisis.',
+                },
+                {
+                  icon: ChartNoAxesCombined,
+                  title: 'Explore Results',
+                  description: 'Amati tabel dan grafik hasil.',
+                },
+              ].map((step, index) => (
+                <div
+                  key={step.title}
+                  className="flex items-start gap-3 rounded-xl border bg-background p-3 transition-colors hover:bg-muted/30"
+                >
+                  <span
+                    className={`
+                      flex size-9 shrink-0 items-center
+                      justify-center rounded-lg
+                      ${colors.light}
+                    `}
+                  >
+                    <step.icon size={17} />
+                  </span>
+
+                  <div className="min-w-0">
+                    <span className="font-mono text-[10px] text-muted-foreground">
+                      STEP {String(index + 1).padStart(2, '0')}
+                    </span>
+
+                    <p className="mt-0.5 text-xs font-semibold leading-tight text-foreground">
+                      {step.title}
+                    </p>
+
+                    <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Laboratory List */}
+            <div className="space-y-8">
+              {sasLabs.map((lab, index) => (
+                <div
+                  key={`${lesson.topic}-${lab.id}`}
+                  className="min-w-0"
+                >
+                  {/* Lab Section Header */}
+                  <div className="mb-3 flex items-center gap-3">
+                    <span
+                      className={`
+                        flex size-8 shrink-0 items-center
+                        justify-center rounded-lg
+                        font-mono text-xs font-semibold
+                        ${colors.light}
+                      `}
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+
+                    <span className="shrink-0 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">
+                      PRAKTIKUM {index + 1}
+                    </span>
+
+                    <div className="h-px flex-1 bg-border" />
+
+                    <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                      {String(index + 1).padStart(2, '0')}
+                      {' / '}
+                      {String(sasLabs.length).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  {/* Laboratory Card */}
+                  <div
+                    className={`
+                      group relative min-w-0 overflow-hidden
+                      rounded-2xl border bg-background
+                      shadow-sm transition-shadow duration-300
+                      hover:shadow-md
+                      ${colors.border}
+                    `}
+                  >
+                    {/* Top Accent */}
+                    <div
+                      className={`
+                        h-1 w-full
+                        ${colors.light}
+                      `}
+                    />
+
+                    {/* Workspace Header */}
+                    <div className="flex items-center justify-between gap-3 border-b bg-muted/20 px-4 py-3">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <Terminal
+                          size={16}
+                          className={`shrink-0 ${colors.icon}`}
+                        />
+
+                        <span className="truncate text-xs font-semibold text-foreground">
+                          SAS Workspace
+                        </span>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-2 rounded-full border bg-background px-2.5 py-1">
+                        <span className="size-1.5 rounded-full bg-emerald-500" />
+
+                        <span className="text-[10px] font-medium text-muted-foreground">
+                          Local Engine
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Interactive Playground */}
+                    <div className="min-w-0 leading-normal">
+                      <SASPlayground config={lab} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Laboratory Footer */}
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-dashed bg-muted/20 p-4">
+              <ShieldCheck
+                size={18}
+                className={`mt-0.5 shrink-0 ${colors.icon}`}
+              />
+
+              <div>
+                <p className="text-xs font-semibold text-foreground">
+                  Learning Environment
+                </p>
+
+                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                  Seluruh kode dijalankan secara lokal di browser
+                  menggunakan SAS Learning Simulator. Lingkungan
+                  ini dirancang untuk pembelajaran dan eksperimen,
+                  bukan sebagai pengganti perangkat lunak SAS
+                  untuk penelitian resmi.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
 
         <section aria-labelledby={`${quizId}-heading`} className="border-t py-6" id={quizId}>
           <div className="mb-4 flex items-start gap-3">

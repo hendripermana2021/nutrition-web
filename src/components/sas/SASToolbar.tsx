@@ -1,0 +1,1 @@
+export default function SASToolbar({run,stop,reset,running}:{run:()=>void,stop:()=>void,reset:()=>void,running:boolean}){return <div className="sas-toolbar"><button onClick={run} disabled={running}>▶ Run</button><button onClick={stop} disabled={!running}>Stop</button><button onClick={reset}>Reset</button><span>{running?'Running…':'SAS learning simulator'}</span></div>}

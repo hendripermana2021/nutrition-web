@@ -13,6 +13,27 @@ export type LessonSection = {
   image?: LessonImage
 }
 
+export interface sasLabs {
+  id: string
+  title: string
+  description: string
+  initialCode: string
+
+  codeExplanations?: {
+    code: string
+    explanation: string
+  }[]
+
+  interpretation?: string[]
+
+  exercises?: {
+    title: string
+    instruction: string
+    hint?: string
+    expectedResult?: string
+  }[]
+}
+
 export type CoreLesson = {
   topic: string
   title?: string
@@ -34,6 +55,8 @@ export type CoreLesson = {
   }[]
   difficulty?: 'beginner' | 'intermediate' | 'advanced'
   estimatedDuration?: number
+
+  sasLab?: sasLabs[]
 }
 
 

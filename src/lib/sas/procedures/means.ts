@@ -1,0 +1,2 @@
+import {mean,ss,type Context} from '../runtime/context'
+export function execute(c:Context){const {statement,numeric,table}=c;const cols=statement(/^var\s+([\w ]+)$/)[1].split(/\s+/);table('The MEANS Procedure',['Variable','N','Mean','Std Dev','Minimum','Maximum'],cols.map(c=>{const a=numeric(c);return [c,a.length,a.length?mean(a):null,a.length>1?Math.sqrt(ss(a)/(a.length-1)):null,a.length?Math.min(...a):null,a.length?Math.max(...a):null]}));}
