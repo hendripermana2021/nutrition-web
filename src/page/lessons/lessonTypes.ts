@@ -56,7 +56,7 @@ export type CoreLesson = {
   difficulty?: 'beginner' | 'intermediate' | 'advanced'
   estimatedDuration?: number
 
-  sasLab?: sasLabs[]
+  sasLabs?: sasLabs[]
 }
 
 

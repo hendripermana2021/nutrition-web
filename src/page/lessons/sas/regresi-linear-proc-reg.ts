@@ -206,7 +206,7 @@ quit;`,
   example:
     'Seorang peneliti ingin mengetahui hubungan antara waktu caregiving dan aktivitas fisik perempuan lansia. Hasil regresi menunjukkan koefisien caregiving sebesar −8. Artinya, setiap tambahan satu jam caregiving per hari berhubungan dengan aktivitas fisik yang diprediksi delapan menit lebih rendah per hari. Namun, usia, kondisi kesehatan, dan faktor sosial mungkin turut memengaruhi hubungan tersebut. Oleh karena itu, hasil regresi sederhana belum cukup untuk menyimpulkan hubungan sebab-akibat.',
 
-  sasLab: [
+  sasLabs: [
     {
       id: 'proc-reg-simple',
 

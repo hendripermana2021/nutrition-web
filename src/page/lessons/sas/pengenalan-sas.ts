@@ -244,140 +244,184 @@ run;`,
   example:
     'Seorang peneliti mengumpulkan data enam perempuan lanjut usia mengenai usia dan waktu yang digunakan untuk merawat anggota keluarga setiap hari. DATA step digunakan untuk membuat dataset, PROC PRINT menampilkan data, PROC MEANS menghitung rata-rata waktu caregiving, dan PROC SGPLOT membuat grafik. Dari data latihan tersebut, diperoleh rata-rata caregiving sebesar 3,5 jam per hari.',
 
-  sasLab: {
-    title: 'SAS Mini Lab: Program SAS Pertama',
+ 
+  sasLabs: [
+    {
+      id: 'sas-introduction',
 
-    description:
-      'Pelajari bagaimana SAS membuat dataset, menampilkan data, menghitung rata-rata, dan menghasilkan grafik menggunakan data fiktif perempuan lanjut usia.',
+      title: 'SAS Mini Lab: Program SAS Pertama',
 
-    engine: 'simulation',
+      description:
+        'Pelajari cara membuat dataset, menampilkan data, menghitung statistik sederhana, dan membuat grafik menggunakan data fiktif perempuan lanjut usia.',
 
-    supportedProcedures: [
-      'PRINT',
-      'MEANS',
-      'SGPLOT',
-    ],
+      initialCode: `/* 1. Membuat dataset penelitian */
+  data elderly;
+    input id age care_hours;
+    datalines;
+  1 65 4
+  2 68 2
+  3 70 6
+  4 72 3
+  5 75 5
+  6 78 1
+  ;
+  run;
 
-    code: `/* Membuat dataset penelitian */
-data elderly;
-  input id age care_hours;
-  datalines;
-1 65 4
-2 68 2
-3 70 6
-4 72 3
-5 75 5
-6 78 1
-;
-run;
+  /* 2. Menampilkan dataset */
+  proc print data=elderly;
+  run;
 
-/* Menampilkan dataset */
-proc print data=elderly;
-run;
+  /* 3. Menghitung statistik deskriptif */
+  proc means data=elderly;
+    var care_hours;
+  run;
 
-/* Menghitung rata-rata caregiving */
-proc means data=elderly mean;
-  var care_hours;
-run;
+  /* 4. Membuat grafik */
+  proc sgplot data=elderly;
+    scatter x=id y=care_hours;
+  run;`,
 
-/* Membuat grafik caregiving */
-proc sgplot data=elderly;
-  vbar id / response=care_hours;
-run;`,
+      codeExplanations: [
+        {
+          code: 'data elderly;',
+          explanation:
+            'Membuat dataset baru bernama elderly. Bayangkan seperti membuat lembar kerja baru di Excel.',
+        },
+        {
+          code: 'input id age care_hours;',
+          explanation:
+            'Menentukan tiga kolom data, yaitu nomor responden, usia, dan waktu caregiving dalam jam per hari.',
+        },
+        {
+          code: 'datalines;',
+          explanation:
+            'Memberi tahu SAS bahwa data akan ditulis langsung pada baris-baris berikutnya.',
+        },
+        {
+          code: '1 65 4',
+          explanation:
+            'Responden nomor 1 berusia 65 tahun dan melakukan caregiving selama 4 jam per hari.',
+        },
+        {
+          code: 'run;',
+          explanation:
+            'Menandai akhir suatu langkah dan meminta SAS menjalankannya.',
+        },
+        {
+          code: 'proc print data=elderly;',
+          explanation:
+            'Menampilkan isi dataset elderly dalam bentuk tabel.',
+        },
+        {
+          code: 'proc means data=elderly;',
+          explanation:
+            'Menghitung statistik deskriptif seperti jumlah observasi, rata-rata, simpangan baku, nilai minimum, dan maksimum.',
+        },
+        {
+          code: 'var care_hours;',
+          explanation:
+            'Menentukan bahwa statistik dihitung untuk variabel care_hours.',
+        },
+        {
+          code: 'proc sgplot data=elderly;',
+          explanation:
+            'Memanggil prosedur SAS untuk membuat grafik.',
+        },
+        {
+          code: 'scatter x=id y=care_hours;',
+          explanation:
+            'Membuat grafik titik dengan nomor responden pada sumbu X dan waktu caregiving pada sumbu Y. Setiap titik mewakili satu responden.',
+        },
+      ],
 
-    codeExplanations: [
-      {
-        code: 'data elderly;',
-        explanation:
-          'Membuat dataset baru bernama elderly.',
-      },
-      {
-        code: 'input id age care_hours;',
-        explanation:
-          'Menentukan tiga variabel, yaitu nomor responden, usia, dan waktu caregiving.',
-      },
-      {
-        code: 'datalines;',
-        explanation:
-          'Memberitahu SAS bahwa data akan dimasukkan langsung melalui baris berikutnya.',
-      },
-      {
-        code: '1 65 4',
-        explanation:
-          'Responden nomor 1 berusia 65 tahun dan melakukan caregiving selama 4 jam per hari.',
-      },
-      {
-        code: 'run;',
-        explanation:
-          'Mengakhiri dan menjalankan langkah program.',
-      },
-      {
-        code: 'proc print data=elderly;',
-        explanation:
-          'Menampilkan seluruh observasi dalam dataset elderly.',
-      },
-      {
-        code: 'proc means data=elderly mean;',
-        explanation:
-          'Meminta SAS menghitung nilai rata-rata.',
-      },
-      {
-        code: 'var care_hours;',
-        explanation:
-          'Menentukan bahwa variabel yang akan dihitung adalah care_hours.',
-      },
-      {
-        code: 'proc sgplot data=elderly;',
-        explanation:
-          'Memanggil prosedur untuk membuat grafik.',
-      },
-      {
-        code: 'vbar id / response=care_hours;',
-        explanation:
-          'Membuat grafik batang berdasarkan ID responden dengan tinggi batang berupa jumlah care_hours untuk setiap ID.',
-      },
-    ],
+      interpretation: [
+        'Dataset memiliki 6 observasi dan 3 variabel.',
+        'Total waktu caregiving seluruh responden adalah 21 jam per hari.',
+        'Rata-rata waktu caregiving adalah 3,5 jam per hari.',
+        'Simpangan baku waktu caregiving sekitar 1,87 jam.',
+        'Responden nomor 3 memiliki waktu caregiving tertinggi, yaitu 6 jam.',
+        'Responden nomor 6 memiliki waktu caregiving terendah, yaitu 1 jam.',
+        'Grafik membantu melihat perbedaan waktu caregiving antarresponden.',
+        'Data ini bersifat fiktif dan tidak dapat digunakan untuk menyimpulkan kondisi seluruh populasi.',
+      ],
 
-    interpretation: [
-      'Dataset memiliki 6 observasi dan 3 variabel.',
-      'Total waktu caregiving seluruh responden adalah 21 jam per hari.',
-      'Rata-rata waktu caregiving adalah 3,5 jam per hari.',
-      'Responden nomor 3 memiliki waktu caregiving tertinggi, yaitu 6 jam.',
-      'Responden nomor 6 memiliki waktu caregiving terendah, yaitu 1 jam.',
-      'Grafik membantu kita melihat perbedaan waktu caregiving antarresponden.',
-      'Data ini hanya menggambarkan enam responden fiktif dan tidak dapat digunakan untuk menyimpulkan kondisi seluruh populasi.',
-    ],
+      exercises: [
+        {
+          title: 'Menjalankan Program SAS Pertama',
 
-    exercises: [
-      {
-        instruction:
-          'Jalankan program dan perhatikan jumlah observasi dalam dataset.',
-        hint: 'Buka bagian Data atau Log.',
-        expectedResult: '6 observasi dan 3 variabel.',
-      },
-      {
-        instruction:
-          'Ubah waktu caregiving responden pertama dari 4 menjadi 8 jam.',
-        hint: 'Ubah baris 1 65 4 menjadi 1 65 8.',
-        expectedResult:
-          'Rata-rata caregiving meningkat menjadi sekitar 4,17 jam.',
-      },
-      {
-        instruction:
-          'Kembalikan data awal, kemudian tambahkan satu responden baru.',
-        hint: 'Tambahkan baris 7 80 7 sebelum titik koma.',
-        expectedResult:
-          'Dataset memiliki 7 observasi dengan rata-rata caregiving 4 jam.',
-      },
-      {
-        instruction:
-          'Hapus titik koma setelah perintah data elderly dan jalankan kembali.',
-        hint: 'Perhatikan bagian Log.',
-        expectedResult:
-          'Program mendeteksi kesalahan sintaks.',
-      },
-    ],
-  },
+          instruction:
+            'Jalankan program dan perhatikan jumlah observasi serta variabel dalam dataset.',
+
+          hint:
+            'Buka bagian Data atau Results setelah menekan tombol Run.',
+
+          expectedResult:
+            'Dataset memiliki 6 observasi dan 3 variabel.',
+        },
+        {
+          title: 'Mengubah Nilai Data',
+
+          instruction:
+            'Ubah waktu caregiving responden pertama dari 4 menjadi 8 jam, kemudian jalankan kembali program.',
+
+          hint:
+            'Ubah baris 1 65 4 menjadi 1 65 8.',
+
+          expectedResult:
+            'Rata-rata caregiving meningkat dari 3,5 menjadi sekitar 4,17 jam. Posisi titik responden pertama pada grafik juga berubah.',
+        },
+        {
+          title: 'Menambahkan Responden Baru',
+
+          instruction:
+            'Kembalikan data awal, kemudian tambahkan satu responden baru dan jalankan program.',
+
+          hint:
+            'Tambahkan baris 7 80 7 sebelum titik koma penutup DATALINES.',
+
+          expectedResult:
+            'Dataset memiliki 7 observasi, rata-rata caregiving menjadi 4 jam, dan grafik memiliki satu titik tambahan.',
+        },
+        {
+          title: 'Menganalisis Variabel Lain',
+
+          instruction:
+            'Hitung rata-rata usia responden sebagai pengganti rata-rata waktu caregiving.',
+
+          hint:
+            'Ubah var care_hours; menjadi var age; pada PROC MEANS.',
+
+          expectedResult:
+            'Rata-rata usia responden adalah sekitar 71,33 tahun.',
+        },
+        {
+          title: 'Mengubah Variabel Grafik',
+
+          instruction:
+            'Buat grafik hubungan antara usia dan waktu caregiving.',
+
+          hint:
+            'Ubah scatter x=id y=care_hours; menjadi scatter x=age y=care_hours;.',
+
+          expectedResult:
+            'Sumbu X menampilkan usia responden, sedangkan sumbu Y tetap menampilkan waktu caregiving.',
+        },
+        {
+          title: 'Mengenali Kesalahan Sintaks',
+
+          instruction:
+            'Hapus titik koma setelah perintah data elderly, kemudian jalankan kembali program.',
+
+          hint:
+            'Perhatikan pesan kesalahan pada bagian Log.',
+
+          expectedResult:
+            'Program menampilkan pesan kesalahan karena sintaks DATA STEP tidak valid.',
+        },
+      ],
+    },
+  ],
+
 
   takeaways: [
     'SAS membantu peneliti mengubah data mentah menjadi informasi.',

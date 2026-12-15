@@ -74,7 +74,7 @@ export default function StudyTopicLesson({ lesson, subject, tone }: StudyTopicLe
   const objectivesId = `study-objectives-${lesson.topic.replace(/[^a-z0-9]+/gi, '-')}`
   const quizId = `study-quiz-${lesson.topic.replace(/[^a-z0-9]+/gi, '-')}`
   const sasLabId = `${objectivesId}-sas-lab`
-  const sasLabs = lesson.sasLab ?? []
+  const sasLabs = lesson.sasLabs ?? []
   const hasSASLab = sasLabs.length > 0
 
   return (
