@@ -1,1 +1,85 @@
-.sas-lab{border:1px solid #94a3b866;border-radius:12px;padding:16px;margin:16px 0}.sas-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sas-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.sas-toolbar button{border:1px solid #94a3b8;border-radius:6px;padding:6px 12px;cursor:pointer}.sas-toolbar button[aria-pressed=true]{background:#0d9488;color:white}.sas-toolbar button:disabled{opacity:.5;cursor:default}.sas-output{min-width:0;max-height:420px;overflow:auto}.sas-scroll{overflow:auto}.sas-lab table{border-collapse:collapse;width:100%;font-size:13px}.sas-lab th,.sas-lab td{border:1px solid #94a3b866;padding:6px;text-align:left}.sas-lab pre{white-space:pre-wrap;overflow-wrap:anywhere}.sas-lab details{margin:8px 0}@media(max-width:760px){.sas-grid{grid-template-columns:1fr}.sas-output{max-height:none}}
+
+/* =========================================
+   SAS RESPONSIVE EDITOR
+========================================= */
+
+.sas-lab {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.sas-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sas-editor-container {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #1e1e1e;
+}
+
+.sas-editor-container .monaco-editor {
+  max-width: 100%;
+}
+
+.sas-output {
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.sas-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .sas-lab {
+    padding: 10px;
+    margin: 8px 0;
+  }
+
+  .sas-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sas-editor-container {
+    border-radius: 8px;
+  }
+
+  .sas-output {
+    max-height: none;
+  }
+
+  .sas-toolbar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sas-toolbar button {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
