@@ -1,1 +1,72 @@
-.sas-lab{border:1px solid #94a3b866;border-radius:12px;padding:16px;margin:16px 0}.sas-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sas-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.sas-toolbar button{border:1px solid #94a3b8;border-radius:6px;padding:6px 12px;cursor:pointer}.sas-toolbar button[aria-pressed=true]{background:#0d9488;color:white}.sas-toolbar button:disabled{opacity:.5;cursor:default}.sas-output{min-width:0;max-height:420px;overflow:auto}.sas-scroll{overflow:auto}.sas-lab table{border-collapse:collapse;width:100%;font-size:13px}.sas-lab th,.sas-lab td{border:1px solid #94a3b866;padding:6px;text-align:left}.sas-lab pre{white-space:pre-wrap;overflow-wrap:anywhere}.sas-lab details{margin:8px 0}@media(max-width:760px){.sas-grid{grid-template-columns:1fr}.sas-output{max-height:none}}
+/* SAS Laboratory — scoped styles */
+.sas-lab {
+  --sas-bg: #fff;
+  --sas-panel: #f8fafc;
+  --sas-text: #1e293b;
+  --sas-muted: #64748b;
+  --sas-border: #e2e8f0;
+  --sas-accent: #047857;
+  --sas-hover: #ecfdf5;
+  width: 100%; min-width: 0; max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px; color: var(--sas-text);
+  background: var(--sas-bg); border-radius: 12px;
+  font-size: 14px; line-height: 1.6;
+}
+.dark .sas-lab, .sas-lab.dark {
+  --sas-bg: #0f172a; --sas-panel: #1e293b;
+  --sas-text: #e2e8f0; --sas-muted: #94a3b8;
+  --sas-border: #334155; --sas-hover: #12352e;
+}
+.sas-lab > h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; color: var(--sas-text); }
+.sas-lab > p { margin: 10px 0; color: var(--sas-muted); overflow-wrap: anywhere; }
+.sas-lab .sas-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; width: 100%; min-width: 0; margin: 12px 0 20px; }
+.sas-lab .sas-grid > * { min-width: 0; max-width: 100%; }
+.sas-lab .sas-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.sas-lab .sas-toolbar button { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 7px 14px; border: 1px solid var(--sas-border); border-radius: 8px; background: var(--sas-bg); color: var(--sas-text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s; }
+.sas-lab .sas-toolbar button:hover:not(:disabled) { background: var(--sas-hover); border-color: #10b981; }
+.sas-lab > .sas-toolbar > button:first-child, .sas-lab .sas-toolbar button[aria-pressed="true"] { background: var(--sas-accent); color: #fff; border-color: var(--sas-accent); }
+.sas-lab > .sas-toolbar > button:first-child:hover:not(:disabled), .sas-lab .sas-toolbar button[aria-pressed="true"]:hover:not(:disabled) { background: #065f46; }
+.sas-lab .sas-toolbar button:disabled { opacity: .45; cursor: not-allowed; }
+.sas-lab .sas-toolbar button:focus-visible, .sas-lab summary:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+.sas-lab .sas-toolbar > span { margin-left: auto; font-size: 11px; color: var(--sas-muted); }
+.sas-lab .sas-editor-container { position: relative; width: 100%; min-width: 0; max-width: 100%; overflow: hidden; border: 1px solid #334155; border-radius: 10px; background: #1e1e1e; }
+.sas-lab .sas-editor-container .monaco-editor { max-width: 100%; }
+.sas-lab .sas-output { min-width: 0; max-width: 100%; max-height: 420px; overflow: auto; border: 1px solid var(--sas-border); border-radius: 10px; padding: 12px; background: var(--sas-panel); }
+.sas-lab .sas-output > .sas-toolbar { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--sas-border); }
+.sas-lab .sas-output > .sas-toolbar button { flex: 1; min-width: 0; padding-inline: 8px; }
+.sas-lab .sas-output > div:not(.sas-toolbar) { min-width: 0; margin: 0 0 14px; padding: 12px; border: 1px solid var(--sas-border); border-radius: 10px; background: var(--sas-bg); }
+.sas-lab .sas-output h4 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--sas-text); overflow-wrap: anywhere; }
+.sas-lab .sas-output > p { margin: 12px 0; color: var(--sas-muted); font-size: 13px; }
+.sas-lab .sas-scroll { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--sas-border); border-radius: 8px; }
+.sas-lab table { width: 100%; min-width: max-content; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.sas-lab th, .sas-lab td { padding: 9px 12px; border-bottom: 1px solid var(--sas-border); border-right: 1px solid var(--sas-border); text-align: left; white-space: nowrap; }
+.sas-lab th:last-child, .sas-lab td:last-child { border-right: 0; }
+.sas-lab tbody tr:last-child td { border-bottom: 0; }
+.sas-lab th { background: var(--sas-panel); color: var(--sas-text); font-weight: 700; }
+.sas-lab tbody tr:nth-child(even) { background: var(--sas-panel); }
+.sas-lab tbody tr:hover { background: var(--sas-hover); }
+.sas-lab .recharts-responsive-container { min-width: 0; max-width: 100%; font-size: 11px; }
+.sas-lab .recharts-cartesian-grid line { stroke: var(--sas-border); }
+.sas-lab .recharts-cartesian-axis-tick-value { fill: var(--sas-muted); font-size: 11px; }
+.sas-lab .recharts-cartesian-axis-line, .sas-lab .recharts-cartesian-axis-tick-line { stroke: var(--sas-border); }
+.sas-lab .recharts-default-tooltip { background: var(--sas-bg) !important; border: 1px solid var(--sas-border) !important; border-radius: 8px; color: var(--sas-text); box-shadow: 0 4px 16px #00000012; }
+.sas-lab .recharts-tooltip-label { color: var(--sas-text); font-weight: 600; }
+.sas-lab .recharts-tooltip-item { color: var(--sas-text) !important; }
+.sas-lab .sas-output pre { margin: 0; padding: 14px; border-radius: 8px; background: #111827; color: #a7f3d0; font: 12px/1.7 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sas-lab > p > code { padding: 2px 5px; border-radius: 4px; background: var(--sas-panel); color: var(--sas-text); font-size: 12px; overflow-wrap: anywhere; }
+.sas-lab details { margin: 10px 0; border: 1px solid var(--sas-border); border-radius: 10px; background: var(--sas-panel); }
+.sas-lab summary { display: list-item; list-style: disclosure-closed inside; padding: 12px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.sas-lab details[open] > summary { list-style-type: disclosure-open; border-bottom: 1px solid var(--sas-border); }
+.sas-lab details > p { padding: 0 12px; margin: 10px 0; font-size: 13px; color: var(--sas-muted); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .sas-lab { padding: 10px; }
+  .sas-lab > h3 { font-size: 17px; }
+  .sas-lab .sas-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .sas-lab .sas-output { max-height: none; padding: 8px; }
+  .sas-lab .sas-output > div:not(.sas-toolbar) { padding: 8px; }
+  .sas-lab .sas-toolbar { gap: 6px; }
+  .sas-lab .sas-toolbar button { min-height: 40px; padding: 8px 12px; }
+  .sas-lab .sas-toolbar > span { flex-basis: 100%; margin-left: 0; }
+  .sas-lab th, .sas-lab td { padding: 8px 10px; }
+}
