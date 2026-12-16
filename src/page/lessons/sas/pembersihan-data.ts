@@ -1,65 +1,792 @@
+
 import type { StudyLesson } from '../lessonTypes'
 
 const lesson: StudyLesson = {
   topic: 'Pembersihan Data',
+  title: 'Membersihkan dan Memvalidasi Data Penelitian',
   englishTitle: 'Data Cleaning',
+
   introduction:
-    'Pembersihan data adalah proses menemukan dan menangani ketidakkonsistenan, nilai tidak mungkin, duplikasi, format yang keliru, dan masalah lain sebelum analisis. Tujuannya bukan membuat data terlihat rapi dengan menghapus hal yang tidak disukai, tetapi memastikan data sesuai sumber dan definisi penelitian.',
+    'Data Cleaning adalah proses menemukan, memeriksa, dan menangani masalah pada data sebelum melakukan analisis. Masalah tersebut dapat berupa kesalahan pengetikan, nilai hilang, duplikasi, perbedaan satuan, atau kategori yang tidak konsisten. Data yang salah dapat menghasilkan kesimpulan penelitian yang salah, meskipun metode statistik yang digunakan sudah benar.',
+
   objectives: [
-    'Menyusun pemeriksaan mutu data secara sistematis.',
-    'Mendeteksi nilai di luar rentang, duplikasi, dan inkonsistensi.',
-    'Mencatat setiap perubahan dan menjaga data mentah.',
+    'Memahami tujuan pembersihan data.',
+    'Mendeteksi nilai yang tidak masuk akal dan nilai hilang.',
+    'Membedakan duplikasi dan pengukuran berulang.',
+    'Memeriksa konsistensi kategori dan antarvariabel.',
+    'Memperbaiki data berdasarkan bukti dari sumber.',
+    'Menjaga data mentah dan mendokumentasikan perubahan.',
   ],
+
   analogy:
-    'Pembersihan data seperti memeriksa bahan sebelum memasak. Sayuran yang kotor dicuci, tetapi catatan asal bahan tidak dibuang; tindakan setiap bahan dapat ditelusuri agar resep bisa diulang.',
-  map: ['Pertahankan data mentah', 'Jalankan validasi', 'Tinjau anomali', 'Buat data bersih terdokumentasi'],
-  formula: `/* Contoh pemeriksaan nilai di luar rentang */
-proc means data=work.data n nmiss min max;
-  var usia tekanan_darah;
+    'Bayangkan seorang guru sedang memeriksa daftar nilai siswa. Ada siswa yang mendapat nilai 800, nama yang tercatat dua kali, dan beberapa nilai yang kosong. Sebelum menghitung rata-rata kelas, guru harus memeriksa apakah nilai tersebut benar, salah ketik, atau memang belum tersedia. Data Cleaning bekerja dengan cara yang sama.',
+
+  map: [
+    'Simpan data mentah',
+    'Tentukan aturan validasi',
+    'Deteksi masalah',
+    'Verifikasi sumber',
+    'Perbaiki data',
+    'Validasi ulang',
+    'Dokumentasikan perubahan',
+  ],
+
+  formula: `/* Memeriksa struktur */
+proc contents data=raw_data;
 run;
 
-proc freq data=work.data;
-  tables jenis_kelamin status;
+/* Memeriksa nilai numerik */
+proc means data=raw_data n nmiss min max;
+  var age protein energy;
+run;
+
+/* Memeriksa kategori */
+proc freq data=raw_data;
+  tables activity / missing;
+run;
+
+/* Menemukan nilai mencurigakan */
+data suspicious;
+  set raw_data;
+  if age < 0 or age > 120;
+run;
+
+proc print data=suspicious;
 run;`,
+
   sections: [
     {
-      title: 'Mulai dengan aturan yang ditentukan',
+      title: 'Mengapa Data Cleaning Penting?',
+
       paragraphs: [
-        'Buat kamus data yang menjelaskan nama variabel, tipe, satuan, rentang yang mungkin, kode kategori, dan arti nilai hilang. Pemeriksaan otomatis seperti batas usia atau tanggal dapat mengidentifikasi baris untuk ditinjau.',
-        'Rentang tidak selalu universal: nilai ekstrem dapat benar pada kondisi tertentu. Tandai anomali untuk verifikasi sumber, jangan langsung menghapusnya.',
+        'Komputer akan menghitung berdasarkan data yang diberikan. Komputer tidak selalu mengetahui apakah sebuah angka benar atau merupakan kesalahan pengetikan.',
+        'Jika asupan protein 60 gram salah dimasukkan menjadi 600 gram, nilai tersebut dapat meningkatkan rata-rata dan memengaruhi hasil regresi. Prinsip ini sering disebut Garbage In, Garbage Out (GIGO).',
+      ],
+
+      points: [
+        'Mengurangi kesalahan dalam hasil analisis.',
+        'Meningkatkan konsistensi data.',
+        'Menemukan masalah sebelum pengujian statistik.',
+        'Meningkatkan kepercayaan terhadap hasil penelitian.',
+        'Memudahkan penelitian untuk diperiksa dan diulang.',
       ],
     },
+
     {
-      title: 'Periksa duplikasi dan konsistensi',
+      title: 'Kamus Data dan Aturan Validasi',
+
       paragraphs: [
-        'Tentukan kunci yang seharusnya unik sesuai unit data—misalnya id peserta atau kombinasi id dan tanggal kunjungan. Baris dengan ID berulang mungkin duplikat, tetapi bisa juga kunjungan yang valid.',
-        'Periksa konsistensi lintas variabel, tanggal, kategori, dan format. Contoh: tanggal tindak lanjut tidak seharusnya mendahului tanggal masuk bila definisi studi tidak memungkinkan.',
+        'Sebelum membersihkan data, peneliti perlu menentukan arti setiap variabel melalui kamus data atau Data Dictionary.',
+        'Kamus data membantu membedakan nilai yang valid, nilai yang hilang, dan nilai yang perlu diperiksa. Aturan harus mengikuti definisi penelitian, bukan dibuat hanya berdasarkan hasil yang diinginkan.',
+      ],
+
+      points: [
+        'id: kode identitas unik responden.',
+        'age: usia dalam satuan tahun.',
+        'protein: asupan protein dalam gram per hari.',
+        'energy: asupan energi dalam kcal per hari.',
+        'care_hours: waktu caregiving dalam jam per hari.',
+        'activity: kategori aktivitas fisik yang telah ditentukan.',
+        'Missing value: kode khusus untuk nilai yang tidak tersedia.',
       ],
     },
+
     {
-      title: 'Dokumentasi dan jejak perubahan',
+      title: 'Jenis Masalah dalam Data',
+
       paragraphs: [
-        'Simpan data sumber sebagai read-only dan tulis hasil pembersihan pada dataset/file baru. Catat aturan, jumlah baris terdampak, alasan keputusan, dan siapa yang menyetujui perubahan penting.',
-        'Bangun proses yang dapat dijalankan ulang dan gunakan log pemeriksaan. Perubahan yang tidak terdokumentasi dapat membuat hasil sulit direproduksi dan menyulitkan audit.',
+        'Masalah data dapat muncul saat pengumpulan, pengetikan, pengukuran, maupun proses impor file.',
+        'Setiap jenis masalah membutuhkan penanganan yang berbeda. Nilai hilang tidak boleh diperlakukan sama dengan nilai nol, dan nilai ekstrem tidak selalu merupakan kesalahan.',
+      ],
+
+      points: [
+        'Missing Value: data yang tidak tersedia.',
+        'Invalid Value: nilai yang tidak mungkin atau melanggar definisi variabel.',
+        'Outlier: nilai yang sangat berbeda dari sebagian besar data.',
+        'Duplicate: observasi yang tercatat berulang menurut definisi kunci.',
+        'Inconsistent Category: kategori yang tidak konsisten, seperti Active dan active.',
+        'Wrong Data Type: angka tersimpan sebagai karakter.',
+        'Wrong Unit: satuan yang berbeda, seperti kilogram dan gram.',
+        'Logical Error: nilai antarvariabel yang saling bertentangan.',
+      ],
+    },
+
+    {
+      title: 'Mendeteksi Masalah Menggunakan SAS',
+
+      paragraphs: [
+        'SAS menyediakan berbagai prosedur untuk membantu peneliti menemukan masalah. Pemeriksaan sebaiknya dilakukan secara sistematis, bukan hanya membaca beberapa baris secara acak.',
+      ],
+
+      points: [
+        'PROC CONTENTS: memeriksa struktur dan tipe variabel.',
+        'PROC PRINT: melihat nilai setiap observasi.',
+        'PROC MEANS: memeriksa N, NMISS, minimum, maksimum, dan rata-rata.',
+        'PROC FREQ: memeriksa kategori dan frekuensi.',
+        'PROC SORT: mengurutkan data agar lebih mudah diperiksa.',
+        'DATA Step dan IF: menandai observasi yang melanggar aturan.',
+        'PROC SGPLOT: melihat pola dan nilai ekstrem melalui grafik.',
+      ],
+    },
+
+    {
+      title: 'Menangani Data Bermasalah',
+
+      paragraphs: [
+        'Menemukan masalah tidak berarti data harus langsung dihapus. Peneliti perlu memeriksa formulir, catatan pengukuran, atau sumber asli sebelum menentukan tindakan.',
+        'Jika nilai asli tidak dapat dipastikan, gunakan aturan penanganan missing value yang telah ditentukan dalam protokol penelitian.',
+      ],
+
+      points: [
+        'Correction: memperbaiki kesalahan berdasarkan bukti.',
+        'Standardization: menyeragamkan kategori atau satuan.',
+        'Flagging: memberikan penanda pada nilai mencurigakan.',
+        'Missing Conversion: mengubah kode khusus menjadi missing value sesuai kamus data.',
+        'Imputation: memperkirakan nilai hilang menggunakan metode yang sesuai.',
+        'Exclusion: mengeluarkan observasi berdasarkan kriteria yang dapat dipertanggungjawabkan.',
+        'Jangan mengubah nilai hanya agar hasil penelitian menjadi signifikan.',
+      ],
+    },
+
+    {
+      title: 'Menjaga Data Mentah dan Audit Trail',
+
+      paragraphs: [
+        'Data mentah atau Raw Data adalah catatan asli penelitian. Dataset tersebut sebaiknya tidak ditimpa ketika melakukan pembersihan.',
+        'Buat dataset baru menggunakan kode yang dapat dijalankan ulang. Catat nilai sebelum dan sesudah perubahan, alasan perubahan, serta sumber bukti yang digunakan.',
+      ],
+
+      points: [
+        'Raw Data: dataset asli yang belum diubah.',
+        'Flagged Data: dataset dengan penanda masalah.',
+        'Clean Data: dataset hasil pembersihan.',
+        'Analysis Data: dataset yang disiapkan untuk analisis.',
+        'Audit Trail: catatan riwayat perubahan.',
+        'Reproducibility: kemampuan mengulang proses dengan aturan yang sama.',
+        'Clean Data tidak berarti seluruh missing value harus dihilangkan.',
       ],
     },
   ],
+
   example:
-    'Jika usia tercatat 240 tahun, tandai sebagai anomali, bandingkan dengan formulir sumber, lalu koreksi hanya bila ada bukti salah ketik. Bila tidak dapat dipastikan, ikuti protokol data hilang dan dokumentasikan keputusan.',
-  takeaways: [
-    'Pembersihan menguji kesesuaian data, bukan menghapus nilai yang tidak nyaman.',
-    'Definisikan kunci, rentang, satuan, dan kode sebelum memeriksa.',
-    'Jaga data mentah dan dokumentasikan perubahan agar dapat ditelusuri.',
+    'Dalam penelitian tentang caregiving dan asupan gizi perempuan lansia, ditemukan responden dengan usia 240 tahun, protein 650 gram, serta waktu caregiving 30 jam per hari. Peneliti menandai ketiga nilai tersebut dan memeriksa formulir sumber. Jika ditemukan bukti bahwa usia sebenarnya 74 tahun dan protein sebenarnya 65 gram, nilai dapat diperbaiki. Jika waktu caregiving tidak dapat dipastikan, nilai tersebut ditangani sesuai protokol missing data.',
+
+  sasLabs: [
+    {
+      id: 'data-cleaning-detection',
+
+      title: 'Lab 1 — Mendeteksi Masalah Data',
+
+      description:
+        'Gunakan beberapa prosedur SAS untuk menemukan missing value, nilai ekstrem, kategori tidak konsisten, dan nilai yang tidak masuk akal.',
+
+      initialCode: `/* Raw research data */
+data raw_data;
+  length activity $ 12;
+
+  input id age protein care_hours activity $;
+
+  datalines;
+1 65 60 2 Active
+2 68 55 4 Inactive
+3 240 70 1 Active
+4 72 650 5 active
+5 75 .A 3 Inactive
+6 78 65 30 Active
+7 80 75 6 Inactive
+8 70 50 2 Actve
+;
+run;
+
+/* Inspect structure */
+proc contents data=raw_data varnum;
+run;
+
+/* Inspect observations */
+proc print data=raw_data;
+run;
+
+/* Detect numeric problems */
+proc means data=raw_data n nmiss mean min max;
+  var age protein care_hours;
+run;
+
+/* Detect inconsistent categories */
+proc freq data=raw_data;
+  tables activity / missing;
+run;
+
+/* Flag suspicious observations */
+data suspicious;
+  set raw_data;
+
+  if age < 0 or age > 120
+     or protein > 300
+     or care_hours < 0
+     or care_hours > 24;
+run;
+
+proc print data=suspicious;
+run;
+
+/* Find missing protein values */
+data missing_data;
+  set raw_data;
+  if missing(protein);
+run;
+
+proc print data=missing_data;
+run;
+
+/* Visual inspection */
+proc sgplot data=raw_data;
+  scatter x=id y=protein;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'proc means data=raw_data n nmiss mean min max;',
+          explanation:
+            'Memeriksa jumlah nilai tersedia, nilai hilang, rata-rata, minimum, dan maksimum.',
+        },
+        {
+          code: 'tables activity / missing;',
+          explanation:
+            'Memeriksa seluruh kategori aktivitas termasuk nilai hilang.',
+        },
+        {
+          code: 'if age < 0 or age > 120;',
+          explanation:
+            'Contoh aturan untuk menandai usia yang perlu diperiksa.',
+        },
+        {
+          code: 'protein > 300',
+          explanation:
+            'Contoh batas pemeriksaan protein, bukan batas biologis universal.',
+        },
+        {
+          code: 'care_hours > 24',
+          explanation:
+            'Menandai waktu caregiving harian yang melebihi jumlah jam dalam satu hari.',
+        },
+        {
+          code: 'missing(protein)',
+          explanation:
+            'Memeriksa apakah nilai protein tidak tersedia.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset memiliki 8 observasi dan 5 variabel.',
+        'ID 3 memiliki usia 240 tahun.',
+        'ID 4 memiliki protein 650 gram.',
+        'ID 5 memiliki missing value .A.',
+        'ID 6 memiliki waktu caregiving 30 jam per hari.',
+        'Activity memiliki empat kategori: Active, Inactive, active, dan Actve.',
+        'Dataset suspicious memiliki 3 observasi.',
+        'Dataset missing_data memiliki 1 observasi.',
+        'Rata-rata protein sekitar 146,43 gram karena terdapat nilai ekstrem.',
+        'Dataset raw_data tetap tidak berubah.',
+      ],
+
+      exercises: [
+        {
+          title: 'Menemukan Kesalahan Usia',
+
+          instruction:
+            'Periksa hasil PROC MEANS untuk variabel age.',
+
+          expectedResult:
+            'Nilai maksimum usia adalah 240 tahun.',
+        },
+        {
+          title: 'Memeriksa Kategori',
+
+          instruction:
+            'Periksa hasil PROC FREQ untuk activity.',
+
+          expectedResult:
+            'Terdapat empat kategori karena perbedaan penulisan.',
+        },
+        {
+          title: 'Menambahkan Aturan Validasi',
+
+          instruction:
+            'Tambahkan kondisi protein < 0 pada pemeriksaan suspicious, tetapi pastikan missing value tidak dianggap sebagai angka negatif.',
+
+          hint:
+            'Gunakan (not missing(protein) and protein < 0).',
+
+          expectedResult:
+            'Nilai protein negatif dapat ditandai tanpa memasukkan missing value.',
+        },
+        {
+          title: 'Memeriksa Missing Value',
+
+          instruction:
+            'Ubah protein responden nomor 2 menjadi .B.',
+
+          expectedResult:
+            'NMISS protein menjadi 2.',
+        },
+      ],
+    },
+
+    {
+      id: 'data-cleaning-correction',
+
+      title: 'Lab 2 — Memperbaiki dan Mendokumentasikan Data',
+
+      description:
+        'Buat dataset bersih berdasarkan hasil verifikasi sumber tanpa mengubah dataset mentah.',
+
+      initialCode: `/* Original dataset */
+data raw_data;
+  length activity $ 12;
+
+  input id age protein care_hours activity $;
+
+  datalines;
+1 65 60 2 Active
+2 68 55 4 Inactive
+3 240 70 1 Active
+4 72 650 5 active
+5 75 .A 3 Inactive
+6 78 65 30 Active
+7 80 75 6 Inactive
+8 70 50 2 Actve
+;
+run;
+
+/*
+Verified source records:
+
+ID 3: age should be 74
+ID 4: protein should be 65
+ID 4: activity should be Active
+ID 8: activity should be Active
+ID 6: caregiving hours cannot be verified
+*/
+
+/* Create cleaned dataset */
+data clean_data;
+  set raw_data;
+
+  /* Preserve original values */
+  original_age = age;
+  original_protein = protein;
+  original_care = care_hours;
+  original_activity = activity;
+
+  /* Apply verified corrections */
+  if id = 3 then age = 74;
+  if id = 4 then protein = 65;
+
+  if activity = 'active' then activity = 'Active';
+  if id = 8 then activity = 'Active';
+
+  /* Unverified value becomes missing */
+  if id = 6 then care_hours = .;
+
+  /* Record whether a value changed */
+  changed = 0;
+
+  if age ^= original_age
+     or protein ^= original_protein
+     or care_hours ^= original_care
+     or activity ^= original_activity
+  then changed = 1;
+run;
+
+/* Compare raw and cleaned statistics */
+proc means data=raw_data n nmiss mean min max;
+  var age protein care_hours;
+run;
+
+proc means data=clean_data n nmiss mean min max;
+  var age protein care_hours;
+run;
+
+/* Inspect corrected categories */
+proc freq data=clean_data;
+  tables activity changed;
+run;
+
+/* Create a simple audit dataset */
+data audit_data;
+  set clean_data;
+
+  if changed = 1;
+
+  keep id original_age age
+       original_protein protein
+       original_care care_hours
+       original_activity activity;
+run;
+
+proc print data=audit_data;
+run;
+
+/* Inspect final dataset */
+proc print data=clean_data;
+  var id age protein care_hours activity changed;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'set raw_data;',
+          explanation:
+            'Membaca dataset mentah untuk membuat dataset baru.',
+        },
+        {
+          code: 'original_age = age;',
+          explanation:
+            'Menyimpan nilai usia asli sebelum dilakukan perubahan.',
+        },
+        {
+          code: 'if id = 3 then age = 74;',
+          explanation:
+            'Memperbaiki usia berdasarkan catatan sumber yang telah diverifikasi.',
+        },
+        {
+          code: 'if activity = "active" then activity = "Active";',
+          explanation:
+            'Menyeragamkan penulisan kategori berdasarkan kamus data.',
+        },
+        {
+          code: 'if id = 6 then care_hours = .;',
+          explanation:
+            'Mengubah nilai yang tidak dapat diverifikasi menjadi missing sesuai aturan latihan.',
+        },
+        {
+          code: '^=',
+          explanation:
+            'Operator perbandingan yang berarti tidak sama dengan.',
+        },
+        {
+          code: 'changed = 1;',
+          explanation:
+            'Menandai observasi yang mengalami perubahan.',
+        },
+        {
+          code: 'keep id original_age age;',
+          explanation:
+            'Contoh pemilihan variabel untuk menyusun catatan perubahan.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset raw_data tetap memiliki 8 observasi.',
+        'Dataset clean_data juga memiliki 8 observasi.',
+        'Usia ID 3 diperbaiki dari 240 menjadi 74.',
+        'Protein ID 4 diperbaiki dari 650 menjadi 65 gram.',
+        'Caregiving ID 6 menjadi missing karena nilai asli tidak dapat diverifikasi.',
+        'Kategori aktivitas menjadi konsisten.',
+        'Empat observasi mengalami perubahan, yaitu ID 3, 4, 6, dan 8.',
+        'Rata-rata protein sebelum pembersihan sekitar 146,43 gram.',
+        'Rata-rata protein setelah pembersihan sekitar 62,86 gram.',
+        'Dataset audit_data memiliki 4 observasi.',
+        'Missing value protein ID 5 tetap dipertahankan.',
+      ],
+
+      exercises: [
+        {
+          title: 'Membandingkan Rata-rata',
+
+          instruction:
+            'Bandingkan hasil PROC MEANS sebelum dan sesudah pembersihan.',
+
+          expectedResult:
+            'Rata-rata protein turun dari sekitar 146,43 menjadi 62,86 gram.',
+        },
+        {
+          title: 'Memeriksa Audit Trail',
+
+          instruction:
+            'Periksa dataset audit_data pada tab Data.',
+
+          expectedResult:
+            'Nilai asli dan nilai hasil koreksi dapat dibandingkan.',
+        },
+        {
+          title: 'Mengubah Hasil Verifikasi',
+
+          instruction:
+            'Anggap sumber menunjukkan protein ID 4 sebenarnya 75 gram. Ubah aturan koreksi menjadi 75.',
+
+          expectedResult:
+            'Rata-rata protein bersih menjadi sekitar 64,29 gram.',
+        },
+        {
+          title: 'Memeriksa Data Mentah',
+
+          instruction:
+            'Tambahkan PROC PRINT untuk raw_data pada akhir program.',
+
+          expectedResult:
+            'Nilai protein ID 4 pada raw_data tetap 650 gram.',
+        },
+      ],
+    },
+
+    {
+      id: 'data-cleaning-consistency',
+
+      title: 'Lab 3 — Duplikasi dan Konsistensi Antarvariabel',
+
+      description:
+        'Pelajari cara menemukan pengukuran berulang, kunci duplikat, dan nilai antarvariabel yang tidak konsisten.',
+
+      initialCode: `/* Repeated participant measurements */
+data visits;
+  input id visit start_day followup_day
+        care_hours sleep_hours protein;
+
+  datalines;
+1 1 1 30 4 8 60
+1 2 1 60 5 7 65
+2 1 5 35 3 8 55
+2 1 5 35 3 8 55
+3 1 10 5 4 7 70
+4 1 1 30 18 9 65
+5 1 1 30 2 8 75
+;
+run;
+
+/* Inspect participant IDs */
+proc sort data=visits;
+  by id;
+run;
+
+proc print data=visits;
+run;
+
+/* Count repeated participant IDs */
+proc freq data=visits;
+  tables id;
+run;
+
+/* Check duplicate composite keys */
+proc freq data=visits;
+  tables id*visit;
+run;
+
+/* Check logical consistency */
+data flagged;
+  set visits;
+
+  date_error = 0;
+  time_error = 0;
+
+  if followup_day < start_day
+  then date_error = 1;
+
+  total_hours = care_hours + sleep_hours;
+
+  if total_hours > 24
+  then time_error = 1;
+
+  problem = 0;
+
+  if date_error = 1 or time_error = 1
+  then problem = 1;
+run;
+
+/* Inspect all validation flags */
+proc print data=flagged;
+  var id visit date_error time_error problem;
+run;
+
+/* Extract problematic observations */
+data suspicious;
+  set flagged;
+  if problem = 1;
+run;
+
+proc print data=suspicious;
+run;
+
+/* Summarize validation results */
+proc freq data=flagged;
+  tables problem;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'tables id;',
+          explanation:
+            'Menghitung jumlah observasi untuk setiap responden.',
+        },
+        {
+          code: 'tables id*visit;',
+          explanation:
+            'Memeriksa frekuensi kombinasi ID dan nomor kunjungan.',
+        },
+        {
+          code: 'if followup_day < start_day',
+          explanation:
+            'Menemukan tindak lanjut yang terjadi sebelum tanggal awal penelitian.',
+        },
+        {
+          code: 'total_hours = care_hours + sleep_hours;',
+          explanation:
+            'Menghitung total waktu dua aktivitas yang diasumsikan tidak tumpang tindih.',
+        },
+        {
+          code: 'if total_hours > 24',
+          explanation:
+            'Memeriksa apakah jumlah waktu melebihi 24 jam per hari.',
+        },
+        {
+          code: 'problem = 1;',
+          explanation:
+            'Memberikan penanda bahwa observasi membutuhkan pemeriksaan.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset memiliki 7 observasi dari 5 responden.',
+        'ID 1 memiliki dua kunjungan yang berbeda dan valid.',
+        'ID 2 memiliki kombinasi ID dan visit yang tercatat dua kali.',
+        'ID 3 memiliki followup_day yang lebih kecil daripada start_day.',
+        'ID 4 memiliki total caregiving dan tidur sebesar 27 jam.',
+        'Dataset suspicious memiliki 2 observasi berdasarkan aturan tanggal dan waktu.',
+        'Duplikasi diperiksa secara terpisah melalui PROC FREQ.',
+        'Tidak ada observasi yang otomatis dihapus.',
+        'Pemeriksaan total waktu mengasumsikan caregiving dan tidur tidak tumpang tindih.',
+      ],
+
+      exercises: [
+        {
+          title: 'Membedakan Duplikasi dan Kunjungan',
+
+          instruction:
+            'Bandingkan frekuensi ID 1 dan ID 2 menggunakan tabel id*visit.',
+
+          expectedResult:
+            'ID 1 memiliki dua kunjungan berbeda, sedangkan ID 2 memiliki kunci kunjungan berulang.',
+        },
+        {
+          title: 'Memperbaiki Urutan Waktu',
+
+          instruction:
+            'Setelah verifikasi sumber, ubah followup_day ID 3 dari 5 menjadi 40.',
+
+          expectedResult:
+            'Date_error ID 3 berubah menjadi 0.',
+        },
+        {
+          title: 'Memperbaiki Total Waktu',
+
+          instruction:
+            'Anggap caregiving ID 4 sebenarnya 12 jam. Ubah nilai tersebut.',
+
+          expectedResult:
+            'Total_hours menjadi 21 dan time_error menjadi 0.',
+        },
+        {
+          title: 'Memeriksa Duplikasi Baru',
+
+          instruction:
+            'Tambahkan salinan observasi ID 5 pada DATALINES.',
+
+          expectedResult:
+            'Frekuensi kombinasi ID 5 dan visit 1 menjadi 2.',
+        },
+      ],
+    },
   ],
+
+  takeaways: [
+    'Data Cleaning membantu mencegah kesalahan dalam analisis.',
+    'Aturan validasi harus mengikuti definisi penelitian.',
+    'Outlier tidak selalu merupakan kesalahan.',
+    'Missing value berbeda dengan angka nol.',
+    'ID berulang belum tentu merupakan duplikasi.',
+    'Periksa sumber sebelum memperbaiki nilai.',
+    'Pertahankan dataset mentah dan buat dataset baru.',
+    'Dokumentasikan perubahan agar dapat diperiksa dan diulang.',
+  ],
+
   quiz: {
-    question: 'Apa tindakan yang tepat saat menemukan nilai ekstrem yang tidak masuk akal?',
-    options: ['Tandai dan verifikasi terhadap sumber sebelum memutuskan', 'Hapus langsung tanpa catatan', 'Ganti semua nilai ekstrem dengan rata-rata'],
-    answer: 'Tandai dan verifikasi terhadap sumber sebelum memutuskan',
-    explanation: 'Nilai ekstrem dapat berupa kesalahan atau data valid; keputusan harus didukung sumber dan aturan yang terdokumentasi.',
+    question:
+      'Seorang peneliti menemukan asupan protein sebesar 650 gram per hari. Apa tindakan pertama yang paling tepat?',
+
+    options: [
+      'Memeriksa nilai tersebut terhadap sumber data',
+      'Langsung menghapus responden',
+      'Mengganti nilai dengan rata-rata',
+      'Mengabaikan nilai tersebut',
+    ],
+
+    answer:
+      'Memeriksa nilai tersebut terhadap sumber data',
+
+    explanation:
+      'Nilai ekstrem dapat merupakan kesalahan pengetikan atau pengukuran yang benar. Peneliti harus memeriksa sumber sebelum menentukan tindakan.',
   },
+
   glossary: [
-    { term: 'Kamus data', definition: 'Dokumen definisi variabel, tipe, satuan, kode, dan aturan nilai hilang.' },
-    { term: 'Audit trail', definition: 'Catatan yang memungkinkan perubahan dan keputusan data ditelusuri.' },
+    {
+      term: 'Data Cleaning',
+      definition:
+        'Proses menemukan dan menangani masalah kualitas data.',
+    },
+    {
+      term: 'Raw Data',
+      definition:
+        'Data asli yang belum mengalami perubahan.',
+    },
+    {
+      term: 'Clean Data',
+      definition:
+        'Data yang telah diperiksa dan ditangani sesuai aturan validasi.',
+    },
+    {
+      term: 'Data Dictionary',
+      definition:
+        'Dokumen yang menjelaskan nama, tipe, satuan, dan aturan setiap variabel.',
+    },
+    {
+      term: 'Outlier',
+      definition:
+        'Nilai yang sangat berbeda dari sebagian besar observasi.',
+    },
+    {
+      term: 'Invalid Value',
+      definition:
+        'Nilai yang melanggar definisi atau aturan validasi variabel.',
+    },
+    {
+      term: 'Duplicate',
+      definition:
+        'Observasi yang tercatat berulang berdasarkan definisi kunci tertentu.',
+    },
+    {
+      term: 'Flagging',
+      definition:
+        'Memberikan penanda pada observasi yang membutuhkan pemeriksaan.',
+    },
+    {
+      term: 'Standardization',
+      definition:
+        'Menyeragamkan format, kategori, atau satuan data.',
+    },
+    {
+      term: 'Audit Trail',
+      definition:
+        'Catatan yang menjelaskan riwayat perubahan data.',
+    },
+    {
+      term: 'Reproducibility',
+      definition:
+        'Kemampuan mengulang proses penelitian menggunakan data dan aturan yang sama.',
+    },
+    {
+      term: 'Garbage In, Garbage Out',
+      definition:
+        'Prinsip bahwa masukan yang salah dapat menghasilkan keluaran yang salah.',
+    },
   ],
 }
 

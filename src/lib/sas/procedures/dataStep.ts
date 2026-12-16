@@ -1,10 +1,10 @@
-import {metadata,attributes,readValue} from './metadata'
+import {metadata,attributes,readValue} from '../runtime/metadata'
 import type {VariableMetadata} from '../types'
 import type {Step} from '../parser/ast'
 import type {Result,Value,Row,Dataset} from '../types'
-import type {Workspace} from './workspace'
-import {isMissing} from './missing'
-import {expression,truth,compare} from './expression'
+import type {Workspace} from '../runtime/workspace'
+import {isMissing} from '../runtime/missing'
+import {expression,truth,compare} from '../runtime/expression'
 export function dataStep(step:Extract<Step,{kind:'data'}>,work:Workspace,r:Result){
  let columns=step.columns.map(c=>c.name);let rows:Row[];let declared:VariableMetadata[]=step.columns.map(c=>({name:c.name,type:c.character?"Character":"Numeric",length:8}));
  if(!step.statements){attributes(declared,step.attributes??[]);rows=step.lines.map((line,i)=>{const tokens=line.trim().split(/\s+/);if(tokens.length!==declared.length)throw Error(`Invalid data row ${i+1}`);return Object.fromEntries(declared.map((c,j)=>[c.name,readValue(tokens[j],c)]))})}

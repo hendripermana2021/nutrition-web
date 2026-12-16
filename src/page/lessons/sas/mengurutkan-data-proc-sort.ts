@@ -1,60 +1,610 @@
+
 import type { StudyLesson } from '../lessonTypes'
 
 const lesson: StudyLesson = {
   topic: 'Mengurutkan Data (PROC SORT)',
+  title: 'Mengurutkan Data dan Memeriksa Duplikasi',
   englishTitle: 'PROC SORT',
+
   introduction:
-    'PROC SORT menyusun observasi berdasarkan satu atau lebih variabel. Pengurutan membantu membaca data, menemukan duplikasi, dan menyiapkan langkah lain seperti penggabungan dataset. Urutan baris bukan perubahan nilai, tetapi dapat memengaruhi prosedur yang bergantung pada urutan.',
+    'PROC SORT adalah prosedur SAS untuk mengurutkan observasi berdasarkan satu atau beberapa variabel. Pengurutan membantu peneliti membaca data, menemukan nilai ekstrem, memeriksa duplikasi, dan menyiapkan dataset sebelum penggabungan. PROC SORT mengubah urutan baris, bukan nilai yang tersimpan di dalamnya, kecuali jika menggunakan opsi penghapusan duplikasi.',
+
   objectives: [
-    'Mengurutkan dataset dengan satu atau lebih kunci.',
-    'Memahami urutan naik/turun dan opsi penghapusan duplikasi.',
-    'Memeriksa bahwa pengurutan sesuai tujuan analisis.',
+    'Memahami fungsi PROC SORT.',
+    'Mengurutkan data berdasarkan variabel tertentu.',
+    'Membedakan Ascending dan Descending.',
+    'Memahami pengurutan berdasarkan beberapa variabel.',
+    'Membedakan duplikasi dan pengukuran berulang.',
+    'Menyiapkan dataset sebelum MERGE.',
   ],
+
   analogy:
-    'Mengurutkan data seperti menyusun kartu pasien menurut nomor identitas. Isi kartu tidak berubah, tetapi kartu menjadi lebih mudah dicari dan dibandingkan.',
-  map: ['Pilih dataset', 'Tentukan kunci', 'Atur urutan', 'Periksa output dan duplikasi'],
-  formula: `proc sort data=work.survei out=work.survei_urut;
-  by id tanggal;
+    'Bayangkan sebuah perpustakaan memiliki ratusan buku yang tersusun secara acak. Petugas kemudian menyusun buku berdasarkan nama penulis, lalu tahun terbit. Isi setiap buku tidak berubah, tetapi buku menjadi lebih mudah ditemukan dan dibandingkan. PROC SORT bekerja dengan cara yang sama terhadap baris dataset.',
+
+  map: [
+    'Pilih dataset',
+    'Tentukan variabel BY',
+    'Tentukan arah pengurutan',
+    'Urutkan observasi',
+    'Periksa hasil dan duplikasi',
+    'Gunakan dataset untuk analisis',
+  ],
+
+  formula: `/* Ascending order */
+proc sort data=elderly;
+  by age;
+run;
+
+/* Descending order */
+proc sort data=elderly;
+  by descending protein;
+run;
+
+/* Multiple sorting keys */
+proc sort data=elderly out=sorted_data;
+  by id visit;
+run;
+
+/* Remove duplicate keys */
+proc sort data=elderly out=unique_data nodupkey;
+  by id visit;
 run;`,
+
   sections: [
     {
-      title: 'Urut berdasarkan satu atau beberapa variabel',
+      title: 'Dasar Penggunaan PROC SORT',
+
       paragraphs: [
-        'Pernyataan BY menentukan kunci pengurutan. Dengan lebih dari satu variabel, pengurutan mengikuti prioritas dari kiri ke kanan; contoh BY id tanggal mengurutkan menurut id, lalu tanggal di dalam setiap id.',
-        'Secara umum urutan default adalah menaik. Opsi descending dapat digunakan untuk variabel tertentu. Nilai hilang dapat memiliki posisi urut khusus, jadi periksa hasil jika urutan nilai hilang penting.',
+        'PROC SORT mengatur kembali posisi observasi berdasarkan nilai variabel yang ditentukan pada statement BY. Secara default, SAS mengurutkan nilai dari kecil ke besar.',
+        'Pengurutan tidak mengubah hubungan antarvariabel dalam satu observasi. Ketika sebuah baris dipindahkan, seluruh nilai pada baris tersebut ikut berpindah.',
+      ],
+
+      points: [
+        'DATA=: menentukan dataset sumber.',
+        'BY: menentukan variabel pengurutan.',
+        'Ascending: urutan dari kecil ke besar.',
+        'Descending: urutan dari besar ke kecil.',
+        'Variabel karakter umumnya diurutkan berdasarkan aturan kolasi yang digunakan.',
+        'Tanpa OUT=, PROC SORT dapat mengganti dataset sumber dengan hasil pengurutan.',
       ],
     },
+
     {
-      title: 'Gunakan dataset keluaran dan penghapusan duplikasi',
+      title: 'Ascending dan Descending',
+
       paragraphs: [
-        'OUT menulis hasil ke dataset baru, sehingga sumber tetap tersedia. Opsi NODUPKEY menyimpan satu observasi untuk setiap kombinasi kunci BY; opsi ini tidak boleh digunakan sebelum definisi “duplikat” dipastikan.',
-        'Jika beberapa baris memiliki ID sama karena kunjungan berulang, menghapus duplikat hanya berdasarkan ID dapat membuang data yang valid. Tentukan kunci unik berdasarkan unit analisis dan aturan protokol.',
+        'Ascending digunakan untuk melihat nilai dari yang terkecil hingga terbesar. Descending digunakan untuk melihat nilai dari yang terbesar hingga terkecil.',
+        'Dalam penelitian gizi, pengurutan dapat membantu menemukan responden dengan asupan protein paling rendah atau paling tinggi untuk pemeriksaan lebih lanjut.',
+      ],
+
+      points: [
+        'BY age; mengurutkan usia dari termuda ke tertua.',
+        'BY protein; mengurutkan protein dari terendah ke tertinggi.',
+        'BY DESCENDING protein; mengurutkan protein dari tertinggi ke terendah.',
+        'Numeric missing value berada sebelum angka biasa dalam urutan menaik SAS.',
+        'Nilai tertinggi atau terendah belum tentu merupakan kesalahan.',
       ],
     },
+
     {
-      title: 'Kapan urutan diperlukan?',
+      title: 'Pengurutan Berdasarkan Beberapa Variabel',
+
       paragraphs: [
-        'Pengurutan dapat diperlukan sebelum MERGE berdasarkan BY, sebelum analisis berurutan, atau untuk memeriksa catatan per individu. Prosedur tertentu mengurutkan data secara internal, tetapi jangan mengandalkan hal tersebut tanpa memeriksa dokumentasi.',
-        'Urutan dataset tidak menjamin pemilihan baris yang “benar” saat ada tie atau duplikasi. Tentukan aturan prioritas, seperti tanggal terbaru atau sumber dengan kualitas lebih tinggi, lalu dokumentasikan.',
+        'PROC SORT dapat menggunakan lebih dari satu variabel sebagai kunci pengurutan. Variabel pertama menjadi prioritas utama, sedangkan variabel berikutnya digunakan ketika nilai sebelumnya sama.',
+        'Misalnya, BY id visit; mengelompokkan observasi berdasarkan ID, kemudian mengurutkan nomor kunjungan untuk setiap responden.',
+      ],
+
+      points: [
+        'BY id visit; mengurutkan ID terlebih dahulu, kemudian kunjungan.',
+        'BY id DESCENDING visit; menampilkan kunjungan terbaru terlebih dahulu dalam setiap ID jika nomor kunjungan mengikuti waktu.',
+        'Urutan variabel BY menentukan prioritas pengurutan.',
+        'Jika seluruh kunci sama, diperlukan aturan tambahan untuk menentukan prioritas observasi.',
+      ],
+    },
+
+    {
+      title: 'Menyimpan Hasil dengan OUT=',
+
+      paragraphs: [
+        'Opsi OUT= digunakan untuk menyimpan hasil pengurutan sebagai dataset baru. Dengan demikian, dataset sumber tetap tersedia dalam kondisi sebelumnya.',
+        'Menjaga dataset sumber penting dalam penelitian karena peneliti perlu mengetahui bagaimana data berubah selama proses pengolahan.',
+      ],
+
+      points: [
+        'DATA=elderly: dataset sumber.',
+        'OUT=sorted_data: dataset hasil pengurutan.',
+        'Dataset sumber tetap tersedia jika nama OUT berbeda.',
+        'Simpan data mentah sebelum melakukan transformasi.',
+        'Gunakan nama dataset yang menjelaskan tujuan pengolahan.',
+      ],
+    },
+
+    {
+      title: 'Duplikasi dan NODUPKEY',
+
+      paragraphs: [
+        'Duplikasi terjadi ketika beberapa observasi memiliki kunci yang sama menurut definisi penelitian. Namun, ID yang muncul lebih dari sekali belum tentu merupakan kesalahan.',
+        'NODUPKEY mempertahankan satu observasi untuk setiap kombinasi variabel BY. Penggunaan kunci yang salah dapat menyebabkan observasi yang sebenarnya valid ikut terhapus.',
+      ],
+
+      points: [
+        'NODUPKEY: menghapus observasi dengan kombinasi kunci BY yang berulang.',
+        'BY id; mempertahankan satu observasi untuk setiap ID.',
+        'BY id visit; mempertahankan satu observasi untuk setiap kombinasi ID dan kunjungan.',
+        'DUPOUT=: menyimpan observasi yang dibuang oleh NODUPKEY.',
+        'Pengukuran berulang bukan otomatis duplikasi.',
+        'Periksa aturan pemilihan observasi sebelum menghapus data.',
+      ],
+    },
+
+    {
+      title: 'Menyiapkan Dataset Sebelum MERGE',
+
+      paragraphs: [
+        'MERGE dengan statement BY membutuhkan dataset yang telah diurutkan atau memiliki indeks yang sesuai dengan kunci penggabungan.',
+        'Jika informasi demografi dan informasi gizi berada dalam dataset terpisah, keduanya dapat diurutkan berdasarkan ID sebelum digabungkan.',
+      ],
+
+      points: [
+        'Urutkan dataset pertama berdasarkan ID.',
+        'Urutkan dataset kedua berdasarkan ID.',
+        'Pastikan tipe variabel ID sesuai.',
+        'Periksa apakah ID memiliki duplikasi.',
+        'Gabungkan dataset menggunakan MERGE dan BY.',
+        'Periksa jumlah observasi setelah penggabungan.',
       ],
     },
   ],
+
   example:
-    'Untuk menyusun kunjungan pasien, urutkan menurut id lalu tanggal. Jika beberapa kunjungan terjadi pada tanggal sama, tambahkan penanda waktu atau aturan pemecah seri; jangan menghapus baris hanya karena urutannya berdekatan.',
-  takeaways: [
-    'PROC SORT menyusun observasi menurut kunci BY tanpa mengubah isi nilai.',
-    'NODUPKEY dapat membuang observasi dan memerlukan definisi kunci yang benar.',
-    'Urutan penting untuk beberapa prosedur dan harus diperiksa.',
+    'Seorang peneliti memiliki data asupan protein perempuan lansia yang dikumpulkan pada beberapa kunjungan. Dengan mengurutkan data berdasarkan ID dan nomor kunjungan, peneliti dapat melihat perubahan asupan protein setiap responden. Menghapus duplikasi hanya berdasarkan ID akan menyebabkan kunjungan lain yang valid ikut terhapus.',
+
+  sasLabs: [
+    {
+      id: 'proc-sort-basic',
+
+      title: 'Lab 1 — Mengurutkan Data Penelitian',
+
+      description:
+        'Pelajari bagaimana PROC SORT mengubah urutan observasi berdasarkan usia, protein, dan waktu caregiving tanpa mengubah nilai asli.',
+
+      initialCode: `/* Create unsorted dataset */
+data elderly;
+  input id age protein care_hours;
+  datalines;
+4 72 50 5
+1 65 70 2
+6 78 55 6
+3 70 80 1
+2 68 60 4
+5 75 65 3
+;
+run;
+
+/* Original observations */
+proc print data=elderly;
+run;
+
+/* Sort by age */
+proc sort data=elderly;
+  by age;
+run;
+
+proc print data=elderly;
+run;
+
+/* Sort by protein */
+proc sort data=elderly;
+  by protein;
+run;
+
+proc print data=elderly;
+run;
+
+/* Inspect sorting metadata */
+proc contents data=elderly;
+run;
+
+/* Verify numeric statistics */
+proc means data=elderly;
+  var protein;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'proc sort data=elderly;',
+          explanation:
+            'Menjalankan prosedur pengurutan pada dataset elderly.',
+        },
+        {
+          code: 'by age;',
+          explanation:
+            'Mengurutkan observasi berdasarkan usia dari terkecil ke terbesar.',
+        },
+        {
+          code: 'by protein;',
+          explanation:
+            'Mengurutkan observasi berdasarkan asupan protein.',
+        },
+        {
+          code: 'proc contents data=elderly;',
+          explanation:
+            'Memeriksa metadata, termasuk informasi pengurutan terakhir.',
+        },
+        {
+          code: 'proc means data=elderly;',
+          explanation:
+            'Memastikan statistik numerik tidak berubah hanya karena pengurutan.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset memiliki 6 observasi dan 4 variabel.',
+        'Pengurutan pertama menyusun usia dari 65 hingga 78 tahun.',
+        'Pengurutan kedua menyusun protein dari 50 hingga 80 gram.',
+        'Sorted By terakhir adalah protein.',
+        'Rata-rata protein tetap 63,33 gram.',
+        'Tidak ada observasi yang dihapus.',
+        'Seluruh nilai dalam satu baris berpindah bersama-sama.',
+      ],
+
+      exercises: [
+        {
+          title: 'Mengurutkan Berdasarkan ID',
+
+          instruction:
+            'Ubah statement BY pertama menjadi by id;.',
+
+          expectedResult:
+            'Observasi diurutkan dari ID 1 hingga 6.',
+        },
+        {
+          title: 'Mengurutkan Waktu Caregiving',
+
+          instruction:
+            'Ubah statement by protein; menjadi by care_hours;.',
+
+          expectedResult:
+            'Observasi diurutkan berdasarkan waktu caregiving dari 1 hingga 6 jam.',
+        },
+        {
+          title: 'Memeriksa Metadata',
+
+          instruction:
+            'Periksa hasil PROC CONTENTS setelah mengubah variabel pengurutan.',
+
+          expectedResult:
+            'Sorted By menunjukkan variabel pengurutan terakhir.',
+        },
+        {
+          title: 'Memeriksa Statistik',
+
+          instruction:
+            'Bandingkan rata-rata protein setelah menggunakan beberapa variabel pengurutan yang berbeda.',
+
+          expectedResult:
+            'Rata-rata protein tetap sekitar 63,33 gram.',
+        },
+      ],
+    },
+
+    {
+      id: 'proc-sort-repeated-measurements',
+
+      title: 'Lab 2 — Memeriksa Pengukuran Berulang',
+
+      description:
+        'Pelajari mengapa ID yang sama tidak selalu menunjukkan data duplikat, khususnya pada penelitian dengan beberapa kunjungan.',
+
+      initialCode: `/* Repeated dietary measurements */
+data visits;
+  input id visit protein;
+  datalines;
+2 2 65
+1 3 75
+3 1 55
+1 1 60
+2 1 50
+1 2 70
+3 2 65
+;
+run;
+
+/* Inspect original observations */
+proc print data=visits;
+run;
+
+/* Group observations by ID */
+proc sort data=visits;
+  by id;
+run;
+
+proc print data=visits;
+run;
+
+/* Count measurements per participant */
+proc freq data=visits;
+  tables id;
+run;
+
+/* Check participant and visit combinations */
+proc freq data=visits;
+  tables id*visit;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'input id visit protein;',
+          explanation:
+            'Membuat dataset yang memiliki ID responden, nomor kunjungan, dan asupan protein.',
+        },
+        {
+          code: 'by id;',
+          explanation:
+            'Mengelompokkan observasi berdasarkan ID melalui pengurutan.',
+        },
+        {
+          code: 'tables id;',
+          explanation:
+            'Menghitung jumlah observasi untuk setiap responden.',
+        },
+        {
+          code: 'tables id*visit;',
+          explanation:
+            'Memeriksa frekuensi setiap kombinasi ID dan nomor kunjungan.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset memiliki 7 observasi dari 3 responden.',
+        'Responden 1 memiliki 3 kunjungan.',
+        'Responden 2 memiliki 2 kunjungan.',
+        'Responden 3 memiliki 2 kunjungan.',
+        'ID yang berulang merupakan pengukuran berulang yang valid.',
+        'Setiap kombinasi ID dan kunjungan hanya muncul satu kali.',
+        'Menghapus duplikasi berdasarkan ID saja akan membuang empat observasi yang valid.',
+        'Pengurutan berdasarkan ID saja belum menjamin urutan nomor kunjungan.',
+      ],
+
+      exercises: [
+        {
+          title: 'Menghitung Jumlah Kunjungan',
+
+          instruction:
+            'Periksa hasil PROC FREQ untuk variabel id.',
+
+          expectedResult:
+            'Frekuensi ID 1 adalah 3, sedangkan ID 2 dan 3 masing-masing 2.',
+        },
+        {
+          title: 'Menambahkan Duplikasi',
+
+          instruction:
+            'Tambahkan baris 1 2 70 pada DATALINES.',
+
+          expectedResult:
+            'Dataset memiliki 8 observasi dan kombinasi ID 1 dengan visit 2 muncul dua kali.',
+        },
+        {
+          title: 'Menambahkan Kunjungan Valid',
+
+          instruction:
+            'Reset kode dan tambahkan baris 3 3 70.',
+
+          expectedResult:
+            'Dataset memiliki 8 observasi tanpa kombinasi ID dan visit yang berulang.',
+        },
+      ],
+    },
+
+    {
+      id: 'proc-sort-before-merge',
+
+      title: 'Lab 3 — Menyiapkan Dataset Sebelum MERGE',
+
+      description:
+        'Urutkan dataset demografi dan asupan gizi sebelum menggabungkannya berdasarkan ID responden.',
+
+      initialCode: `/* Demographic dataset */
+data demographic;
+  input id age care_hours;
+  datalines;
+3 70 5
+1 65 2
+4 72 6
+2 68 3
+;
+run;
+
+/* Nutrition dataset */
+data nutrition;
+  input id protein energy;
+  datalines;
+2 60 1800
+4 50 1600
+1 70 2000
+3 55 1700
+;
+run;
+
+/* Sort both datasets */
+proc sort data=demographic;
+  by id;
+run;
+
+proc sort data=nutrition;
+  by id;
+run;
+
+/* Merge sorted datasets */
+data combined;
+  merge demographic nutrition;
+  by id;
+run;
+
+/* Inspect merged dataset */
+proc print data=combined;
+run;
+
+proc contents data=combined;
+run;
+
+/* Analyze combined variables */
+proc means data=combined;
+  var age care_hours protein energy;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'proc sort data=demographic;',
+          explanation:
+            'Menyiapkan dataset demografi untuk penggabungan berdasarkan ID.',
+        },
+        {
+          code: 'proc sort data=nutrition;',
+          explanation:
+            'Mengurutkan dataset gizi menggunakan kunci yang sama.',
+        },
+        {
+          code: 'merge demographic nutrition;',
+          explanation:
+            'Menggabungkan informasi dari kedua dataset.',
+        },
+        {
+          code: 'by id;',
+          explanation:
+            'Mencocokkan observasi berdasarkan ID responden.',
+        },
+        {
+          code: 'proc print data=combined;',
+          explanation:
+            'Memeriksa apakah informasi setiap responden telah digabungkan dengan benar.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset demographic memiliki 4 observasi dan 3 variabel.',
+        'Dataset nutrition memiliki 4 observasi dan 3 variabel.',
+        'Kedua dataset diurutkan berdasarkan ID.',
+        'Dataset combined memiliki 4 observasi dan 5 variabel.',
+        'ID digunakan sebagai kunci penggabungan.',
+        'Rata-rata protein adalah 58,75 gram.',
+        'Rata-rata waktu caregiving adalah 4 jam.',
+        'Informasi demografi dan gizi sekarang berada dalam satu dataset.',
+      ],
+
+      exercises: [
+        {
+          title: 'Menguji Dataset Tidak Terurut',
+
+          instruction:
+            'Hapus PROC SORT untuk dataset nutrition, kemudian jalankan kembali.',
+
+          expectedResult:
+            'Engine menampilkan error karena dataset belum diurutkan berdasarkan ID.',
+        },
+        {
+          title: 'Menambahkan Responden Baru',
+
+          instruction:
+            'Reset kode dan tambahkan baris 5 75 2100 pada dataset nutrition.',
+
+          expectedResult:
+            'Dataset combined memiliki 5 observasi. Age dan care_hours untuk ID 5 menjadi missing.',
+        },
+        {
+          title: 'Memeriksa ID Duplikat',
+
+          instruction:
+            'Reset kode dan tambahkan baris 1 80 2200 pada dataset nutrition.',
+
+          expectedResult:
+            'Simulator menolak MERGE karena implementasi saat ini membutuhkan kunci unik.',
+        },
+      ],
+    },
   ],
+
+  takeaways: [
+    'PROC SORT mengubah urutan observasi tanpa mengubah nilai asli.',
+    'BY menentukan variabel pengurutan.',
+    'Ascending mengurutkan dari kecil ke besar.',
+    'Descending mengurutkan dari besar ke kecil.',
+    'OUT= dapat mempertahankan dataset sumber.',
+    'NODUPKEY harus digunakan dengan definisi kunci yang benar.',
+    'ID yang berulang belum tentu merupakan duplikasi.',
+    'Pengurutan penting sebelum MERGE berdasarkan BY.',
+  ],
+
   quiz: {
-    question: 'Apa risiko memakai NODUPKEY hanya berdasarkan ID pada data kunjungan?',
-    options: ['Kunjungan berulang yang valid dapat terhapus', 'Data otomatis menjadi lebih akurat', 'Nilai variabel berubah menjadi karakter'],
-    answer: 'Kunjungan berulang yang valid dapat terhapus',
-    explanation: 'Jika satu orang memiliki beberapa kunjungan sah, ID saja bukan kunci unik untuk setiap baris.',
+    question:
+      'Seorang responden memiliki tiga kunjungan penelitian dengan ID yang sama. Apa risiko menggunakan NODUPKEY dengan BY id;?',
+
+    options: [
+      'Dua kunjungan yang valid dapat terhapus',
+      'Seluruh kunjungan otomatis menjadi lebih akurat',
+      'Nilai protein berubah menjadi Character',
+      'Jumlah variabel bertambah',
+    ],
+
+    answer:
+      'Dua kunjungan yang valid dapat terhapus',
+
+    explanation:
+      'NODUPKEY mempertahankan satu observasi untuk setiap kombinasi kunci BY. Jika hanya menggunakan ID, kunjungan lain dari responden yang sama dapat dianggap sebagai duplikasi.',
   },
+
   glossary: [
-    { term: 'BY variable', definition: 'Variabel kunci yang menentukan urutan atau pengelompokan observasi.' },
-    { term: 'Duplikasi', definition: 'Baris yang sama menurut definisi kunci tertentu; perlu dibedakan dari pengukuran berulang yang valid.' },
+    {
+      term: 'PROC SORT',
+      definition:
+        'Prosedur SAS untuk mengurutkan observasi berdasarkan variabel tertentu.',
+    },
+    {
+      term: 'BY Variable',
+      definition:
+        'Variabel yang digunakan sebagai kunci pengurutan.',
+    },
+    {
+      term: 'Ascending',
+      definition:
+        'Urutan dari nilai terkecil ke terbesar.',
+    },
+    {
+      term: 'Descending',
+      definition:
+        'Urutan dari nilai terbesar ke terkecil.',
+    },
+    {
+      term: 'OUT=',
+      definition:
+        'Opsi untuk menentukan dataset hasil pengurutan.',
+    },
+    {
+      term: 'NODUPKEY',
+      definition:
+        'Opsi untuk mempertahankan satu observasi per kombinasi kunci BY.',
+    },
+    {
+      term: 'DUPOUT=',
+      definition:
+        'Opsi untuk menyimpan observasi yang dibuang oleh NODUPKEY.',
+    },
+    {
+      term: 'Composite Key',
+      definition:
+        'Kunci yang dibentuk dari kombinasi beberapa variabel.',
+    },
+    {
+      term: 'Repeated Measurement',
+      definition:
+        'Pengukuran yang dilakukan beberapa kali terhadap responden yang sama.',
+    },
+    {
+      term: 'Sorted Information',
+      definition:
+        'Metadata yang menjelaskan pengurutan suatu dataset.',
+    },
   ],
 }
 
