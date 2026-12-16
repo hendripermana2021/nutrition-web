@@ -1,0 +1,3 @@
+import {mean,type Context} from '../runtime/context'
+import {isMissing} from '../runtime/missing'
+export function execute(c:Context){const m=/^out=(\w+)\s+method=(mean|median)\s+reponly$/.exec(c.step.options??'');if(!m)throw Error('Use OUT=name METHOD=MEAN|MEDIAN REPONLY');const cols=c.statement(/^var\s+([\w ]+)$/)[1].split(/\s+/);const rows=c.d.rows.map(r=>({...r}));for(const k of cols){const a=c.numeric(k).sort((x,y)=>x-y);if(!a.length)throw Error('No observed values: '+k);const v=m[2]==='mean'?mean(a):(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2;let n=0;for(const r of rows)if(isMissing(r[k])){r[k]=v;n++}c.table('Imputation: '+k,['Method','Replaced','Value'],[[m[2],n,v]])}c.work.set(m[1],{name:m[1],columns:[...c.d.columns],rows})}

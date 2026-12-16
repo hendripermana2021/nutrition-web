@@ -1,60 +1,591 @@
+
 import type { StudyLesson } from '../lessonTypes'
 
 const lesson: StudyLesson = {
   topic: 'Frekuensi dan Tabel Silang (PROC FREQ)',
-  englishTitle: 'PROC FREQ',
+  title: 'Memahami Distribusi dan Hubungan Antar Kategori',
+  englishTitle: 'Frequency and Cross-tabulation (PROC FREQ)',
+
   introduction:
-    'PROC FREQ merangkum hitungan dan persentase kategori, serta dapat membentuk tabel silang antarvariabel kategorik. Prosedur ini berguna untuk memahami komposisi data, memeriksa kode, dan menguji asosiasi dengan pilihan statistik yang sesuai.',
+    'PROC FREQ adalah prosedur SAS untuk menghitung jumlah dan persentase setiap kategori dalam dataset. Prosedur ini juga dapat digunakan untuk membandingkan dua variabel kategorik melalui tabel silang (cross-tabulation). Dalam penelitian gizi, PROC FREQ membantu memahami karakteristik responden, distribusi status gizi, kebiasaan makan, dan hubungan antarvariabel kategorik.',
+
   objectives: [
-    'Menghasilkan tabel frekuensi satu variabel dan tabel silang.',
+    'Memahami pengertian frekuensi dan persentase.',
+    'Menggunakan PROC FREQ untuk merangkum data kategorik.',
+    'Memahami tabel frekuensi dan tabel silang.',
     'Membedakan persentase baris, kolom, dan total.',
-    'Memeriksa nilai hilang dan jumlah kategori.',
+    'Memahami dasar pengujian Chi-square.',
+    'Mengidentifikasi kategori yang salah dan data hilang.',
   ],
+
   analogy:
-    'PROC FREQ seperti menghitung isi kotak sortir: berapa barang di setiap kategori dan bagaimana komposisinya jika dua cara pengelompokan disilangkan.',
-  map: ['Pilih variabel kategorik', 'Hitung frekuensi', 'Tentukan denominator', 'Interpretasikan tabel silang'],
-  formula: `proc freq data=work.survei;
-  tables jenis_kelamin*status_merokok / chisq;
+    'Bayangkan kamu memiliki sekotak permen berwarna merah, hijau, dan biru. PROC FREQ membantu menghitung jumlah permen setiap warna dan persentasenya. Jika permen juga memiliki ukuran kecil dan besar, tabel silang membantu mengetahui berapa banyak permen merah yang kecil, merah yang besar, dan seterusnya.',
+
+  map: [
+    'Pilih variabel kategorik',
+    'Identifikasi setiap kategori',
+    'Hitung jumlah dan persentase',
+    'Buat tabel frekuensi',
+    'Buat tabel silang jika diperlukan',
+    'Periksa hubungan antarvariabel',
+    'Interpretasikan hasil',
+  ],
+
+  formula: `/* Rumus dasar */
+
+Frequency = Jumlah observasi dalam kategori
+
+Percentage = (Frequency / Total) × 100%
+
+Row Percentage = (Cell Frequency / Row Total) × 100%
+
+Column Percentage = (Cell Frequency / Column Total) × 100%
+
+/* Tabel frekuensi satu variabel */
+
+proc freq data=elderly;
+  tables care_group;
+run;
+
+/* Tabel silang dan uji Chi-square */
+
+proc freq data=elderly;
+  tables care_group*activity / chisq;
 run;`,
+
   sections: [
     {
-      title: 'Tabel frekuensi satu variabel',
+      title: 'Apa itu PROC FREQ?',
+
       paragraphs: [
-        'Tabel satu variabel menunjukkan hitungan tiap kategori dan dapat menampilkan persentase. Ini membantu menemukan kode tak terduga, kategori yang sangat jarang, nilai hilang, atau salah ketik yang membentuk kategori baru.',
-        'Tentukan apakah nilai hilang disertakan atau dikeluarkan. Penyebut persentase dapat berubah tergantung pengaturan, sehingga laporan harus menjelaskan populasi yang dihitung.',
+        'PROC FREQ berasal dari kata frequency, yang berarti frekuensi atau jumlah kemunculan suatu nilai. Prosedur ini sangat berguna untuk menganalisis variabel kategorik.',
+        'Berbeda dengan PROC MEANS yang umumnya digunakan untuk menghitung rata-rata data numerik, PROC FREQ menghitung berapa banyak observasi yang termasuk dalam setiap kategori.',
+      ],
+
+      points: [
+        'Status merokok: Yes atau No.',
+        'Aktivitas fisik: Active atau Inactive.',
+        'Tingkat caregiving: Low, Medium, atau High.',
+        'Status gizi: Underweight, Normal, atau Overweight.',
+        'Kebiasaan sarapan: Regular atau Irregular.',
       ],
     },
+
     {
-      title: 'Tabel silang dua variabel',
+      title: 'Frekuensi dan Persentase',
+
       paragraphs: [
-        'TABLES A*B membentuk tabulasi silang. Persentase baris menjawab komposisi B dalam tiap kategori A; persentase kolom menjawab komposisi A dalam tiap kategori B; persentase total menggunakan seluruh observasi.',
-        'Pilih arah persentase sesuai pertanyaan. Menukar urutan variabel dapat mengubah cara persentase ditampilkan, tetapi tidak mengubah hitungan dasar dalam tabel.',
+        'Frekuensi menunjukkan jumlah observasi dalam suatu kategori. Persentase menunjukkan seberapa besar bagian kategori tersebut dibandingkan jumlah keseluruhan observasi yang dihitung.',
+        'Misalnya, dari 100 perempuan lansia, terdapat 30 orang dengan caregiving tinggi. Frekuensinya adalah 30 dan persentasenya adalah 30%.',
+      ],
+
+      points: [
+        'Frequency: jumlah observasi dalam kategori.',
+        'Percent: persentase setiap kategori.',
+        'Cumulative Frequency: jumlah frekuensi secara bertahap.',
+        'Cumulative Percent: jumlah persentase secara bertahap.',
+        'Persentase kumulatif bergantung pada urutan kategori dan lebih mudah dimaknai untuk kategori berurutan.',
       ],
     },
+
     {
-      title: 'Uji asosiasi dan keterbatasan',
+      title: 'Tabel Frekuensi Satu Variabel',
+
       paragraphs: [
-        'Opsi seperti CHISQ dapat menghasilkan uji chi-kuadrat. Periksa frekuensi harapan dan independensi observasi; tabel jarang mungkin memerlukan metode eksak atau pendekatan lain.',
-        'Nilai-p menguji hipotesis statistik tertentu, bukan besar atau sebab hubungan. Sajikan hitungan, persentase dengan penyebut, dan ukuran efek yang relevan.',
+        'Tabel frekuensi satu variabel (one-way frequency table) digunakan untuk melihat distribusi kategori pada satu variabel.',
+        'Sebagai contoh, peneliti ingin mengetahui berapa banyak responden yang memiliki waktu caregiving rendah, sedang, dan tinggi.',
+      ],
+
+      points: [
+        'PROC FREQ DATA=elderly; — menentukan dataset.',
+        'TABLES care_group; — menentukan variabel kategorik.',
+        'RUN; — menjalankan prosedur.',
+        'Periksa apakah seluruh kategori sesuai dengan kamus data.',
+        'Kategori yang tidak diharapkan dapat menunjukkan kesalahan pencatatan.',
+      ],
+    },
+
+    {
+      title: 'Tabel Silang (Cross-tabulation)',
+
+      paragraphs: [
+        'Tabel silang digunakan untuk melihat distribusi dua variabel kategorik secara bersamaan. Tabel ini juga disebut contingency table.',
+        'Misalnya, peneliti ingin mengetahui apakah perempuan lansia dengan caregiving tinggi lebih sering memiliki aktivitas fisik rendah dibandingkan kelompok caregiving rendah.',
+      ],
+
+      points: [
+        'TABLES care_group*activity;',
+        'care_group menjadi variabel baris.',
+        'activity menjadi variabel kolom.',
+        'Setiap sel menunjukkan jumlah responden dengan kombinasi kategori tertentu.',
+        'Total baris dan kolom menunjukkan jumlah observasi pada masing-masing kelompok.',
+      ],
+    },
+
+    {
+      title: 'Persentase Baris, Kolom, dan Total',
+
+      paragraphs: [
+        'Satu sel dalam tabel silang dapat memiliki beberapa persentase yang berbeda karena menggunakan penyebut atau denominator yang berbeda.',
+        'Misalnya, dari 100 responden terdapat 40 orang dengan caregiving tinggi. Sebanyak 30 dari 40 orang tersebut tidak aktif secara fisik. Secara keseluruhan terdapat 50 responden yang tidak aktif.',
+      ],
+
+      points: [
+        'Row Percent = 30 / 40 × 100% = 75%.',
+        'Column Percent = 30 / 50 × 100% = 60%.',
+        'Total Percent = 30 / 100 × 100% = 30%.',
+        'Persentase baris menjawab: berapa persen kelompok caregiving tinggi yang tidak aktif?',
+        'Persentase kolom menjawab: berapa persen responden tidak aktif yang memiliki caregiving tinggi?',
+        'Persentase total menjawab: berapa persen seluruh responden memiliki kedua karakteristik tersebut?',
+      ],
+    },
+
+    {
+      title: 'Memahami Uji Chi-square',
+
+      paragraphs: [
+        'Chi-square adalah uji statistik yang digunakan untuk memeriksa apakah dua variabel kategorik memiliki hubungan atau asosiasi.',
+        'Uji ini membandingkan jumlah observasi yang benar-benar ditemukan (observed frequency) dengan jumlah yang diharapkan apabila kedua variabel tidak berhubungan (expected frequency).',
+      ],
+
+      points: [
+        'H0: kedua variabel tidak memiliki asosiasi.',
+        'H1: terdapat asosiasi antara kedua variabel.',
+        'TABLES care_group*activity / CHISQ;',
+        'Jika p-value < 0,05, terdapat bukti terhadap hipotesis nol pada tingkat signifikansi 5%.',
+        'Jika p-value >= 0,05, bukti belum cukup untuk menolak hipotesis nol.',
+        'Periksa independensi observasi dan kecukupan expected frequency.',
+        'Fisher Exact Test dapat dipertimbangkan untuk tabel kecil atau jarang.',
+        'Asosiasi tidak otomatis menunjukkan hubungan sebab-akibat.',
+      ],
+    },
+
+    {
+      title: 'Data Hilang dan Kesalahan Kategori',
+
+      paragraphs: [
+        'PROC FREQ juga berguna untuk memeriksa kualitas data. Kesalahan penulisan kategori dapat menyebabkan SAS menganggapnya sebagai kategori yang berbeda.',
+        'Sebagai contoh, Active, active, dan Actve dapat terbaca sebagai tiga kategori berbeda. Nilai hilang juga perlu diperhatikan karena dapat mengubah denominator persentase.',
+      ],
+
+      points: [
+        'TABLES activity / MISSING; — menyertakan kategori missing.',
+        'Secara default, PROC FREQ mengecualikan missing dari perhitungan persentase tabel.',
+        'Periksa kategori yang tidak sesuai kamus data.',
+        'Periksa kategori dengan jumlah observasi sangat kecil.',
+        'Jangan menggabungkan kategori tanpa alasan yang jelas.',
+        'Laporkan bagaimana data hilang ditangani.',
       ],
     },
   ],
+
   example:
-    'Tabel jenis kelamin menurut status merokok dapat menampilkan persentase baris untuk melihat proporsi status merokok di tiap kelompok. Sertakan frekuensi mentah agar pembaca tahu ukuran kelompok, dan jelaskan bagaimana data hilang diperlakukan.',
-  takeaways: [
-    'PROC FREQ merangkum kategori dan menghasilkan tabel silang.',
-    'Persentase baris/kolom/total menjawab pertanyaan berbeda.',
-    'Periksa kategori langka, nilai hilang, dan asumsi uji.',
+    'Seorang peneliti mengamati 100 perempuan lansia. Dari 60 responden dengan caregiving rendah, 40 aktif secara fisik dan 20 tidak aktif. Dari 40 responden dengan caregiving tinggi, 10 aktif dan 30 tidak aktif. Persentase tidak aktif pada kelompok rendah adalah 33,33%, sedangkan pada kelompok tinggi adalah 75%. PROC FREQ dapat membantu menampilkan perbedaan tersebut melalui tabel silang dan menguji asosiasinya menggunakan Chi-square. Namun, hasil ini belum membuktikan bahwa caregiving menyebabkan penurunan aktivitas fisik.',
+
+  sasLabs: [
+    {
+      id: 'proc-freq-basic',
+
+      title: 'Lab 1 — Menghitung Frekuensi dan Persentase',
+
+      description:
+        'Pelajari cara menghitung jumlah dan persentase responden berdasarkan tingkat caregiving menggunakan PROC FREQ.',
+
+      initialCode: `/* Dataset penelitian */
+data elderly;
+  input id age care_group $;
+  datalines;
+1 65 Low
+2 68 Medium
+3 70 High
+4 72 Low
+5 75 High
+6 78 Medium
+7 66 High
+8 69 Low
+9 73 High
+10 76 Medium
+;
+run;
+
+/* Menampilkan dataset */
+proc print data=elderly;
+run;
+
+/* Menghitung frekuensi kategori */
+proc freq data=elderly;
+  tables care_group;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'input id age care_group $;',
+          explanation:
+            'Membuat variabel ID, usia, dan kelompok caregiving. Tanda $ menunjukkan bahwa care_group merupakan variabel karakter.',
+        },
+        {
+          code: 'proc freq data=elderly;',
+          explanation:
+            'Menjalankan prosedur frekuensi menggunakan dataset elderly.',
+        },
+        {
+          code: 'tables care_group;',
+          explanation:
+            'Menghitung jumlah dan persentase setiap kategori caregiving.',
+        },
+        {
+          code: 'run;',
+          explanation:
+            'Menjalankan prosedur SAS.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset memiliki 10 responden.',
+        'Kelompok Low memiliki 3 responden atau 30%.',
+        'Kelompok Medium memiliki 3 responden atau 30%.',
+        'Kelompok High memiliki 4 responden atau 40%.',
+        'High merupakan kategori dengan frekuensi tertinggi.',
+        'Total persentase seluruh kategori adalah 100%.',
+      ],
+
+      exercises: [
+        {
+          title: 'Membaca Tabel Frekuensi',
+
+          instruction:
+            'Jalankan program dan identifikasi kategori dengan jumlah responden tertinggi.',
+
+          expectedResult:
+            'Kategori High memiliki 4 responden atau 40%.',
+        },
+        {
+          title: 'Mengubah Kategori Responden',
+
+          instruction:
+            'Ubah kategori responden pertama dari Low menjadi High.',
+
+          hint:
+            'Ubah baris 1 65 Low menjadi 1 65 High.',
+
+          expectedResult:
+            'Low menjadi 20%, Medium tetap 30%, dan High meningkat menjadi 50%.',
+        },
+        {
+          title: 'Menambahkan Responden',
+
+          instruction:
+            'Reset kode, kemudian tambahkan satu responden dengan caregiving tinggi.',
+
+          hint:
+            'Tambahkan baris 11 80 High sebelum titik koma.',
+
+          expectedResult:
+            'Jumlah responden menjadi 11 dan persentase High meningkat menjadi sekitar 45,45%.',
+        },
+      ],
+    },
+
+    {
+      id: 'proc-freq-cross-tabulation',
+
+      title: 'Lab 2 — Memahami Dasar Tabel Silang',
+
+      description:
+        'Bandingkan distribusi aktivitas fisik pada kelompok caregiving rendah dan tinggi. Kedua kelompok dibuat sebagai dataset terpisah agar dapat dianalisis menggunakan PROC FREQ yang tersedia pada simulator.',
+
+      initialCode: `/* Kelompok caregiving rendah */
+data low_group;
+  input id activity $;
+  datalines;
+1 Active
+2 Active
+3 Active
+4 Active
+5 Inactive
+6 Inactive
+;
+run;
+
+/* Kelompok caregiving tinggi */
+data high_group;
+  input id activity $;
+  datalines;
+7 Active
+8 Inactive
+9 Inactive
+10 Inactive
+;
+run;
+
+/* Distribusi aktivitas kelompok rendah */
+proc freq data=low_group;
+  tables activity;
+run;
+
+/* Distribusi aktivitas kelompok tinggi */
+proc freq data=high_group;
+  tables activity;
+run;`,
+
+      codeExplanations: [
+        {
+          code: 'data low_group;',
+          explanation:
+            'Membuat dataset responden dengan caregiving rendah.',
+        },
+        {
+          code: 'data high_group;',
+          explanation:
+            'Membuat dataset responden dengan caregiving tinggi.',
+        },
+        {
+          code: 'tables activity;',
+          explanation:
+            'Menghitung frekuensi dan persentase aktivitas fisik dalam masing-masing kelompok.',
+        },
+        {
+          code: 'tables care_group*activity;',
+          explanation:
+            'Pada SAS asli, sintaks ini membuat tabel silang langsung dari satu dataset yang memiliki kedua variabel. Sintaks tersebut belum digunakan dalam simulator lab ini.',
+        },
+      ],
+
+      interpretation: [
+        'Kelompok Low memiliki 6 responden.',
+        'Sebanyak 4 responden Low aktif secara fisik atau 66,67%.',
+        'Sebanyak 2 responden Low tidak aktif atau 33,33%.',
+        'Kelompok High memiliki 4 responden.',
+        'Sebanyak 1 responden High aktif secara fisik atau 25%.',
+        'Sebanyak 3 responden High tidak aktif atau 75%.',
+        'Persentase dari masing-masing dataset setara dengan persentase baris pada tabel silang.',
+        'Perbedaan tersebut masih bersifat deskriptif dan belum diuji secara statistik.',
+      ],
+
+      exercises: [
+        {
+          title: 'Membandingkan Aktivitas Fisik',
+
+          instruction:
+            'Jalankan program dan bandingkan persentase Inactive pada kedua kelompok.',
+
+          expectedResult:
+            'Kelompok Low memiliki 33,33% responden tidak aktif, sedangkan High memiliki 75%.',
+        },
+        {
+          title: 'Mengubah Distribusi Aktivitas',
+
+          instruction:
+            'Ubah aktivitas responden nomor 8 menjadi Active.',
+
+          expectedResult:
+            'Persentase Active pada kelompok High meningkat menjadi 50%.',
+        },
+        {
+          title: 'Membuat Persentase Kelompok Sama',
+
+          instruction:
+            'Reset kode, kemudian ubah distribusi aktivitas sehingga setiap kelompok memiliki 50% responden aktif.',
+
+          hint:
+            'Buat 3 Active dan 3 Inactive pada Low, serta 2 Active dan 2 Inactive pada High.',
+
+          expectedResult:
+            'Kedua kelompok memiliki proporsi aktivitas fisik yang sama.',
+        },
+      ],
+    },
+
+    {
+      id: 'proc-freq-data-quality',
+
+      title: 'Lab 3 — Memeriksa Kesalahan Kategori',
+
+      description:
+        'Gunakan PROC FREQ untuk menemukan kesalahan penulisan kategori yang dapat mengganggu hasil penelitian.',
+
+      initialCode: `/* Dataset dengan kesalahan kategori */
+data elderly;
+  input id activity $;
+  datalines;
+1 Active
+2 Active
+3 Inactive
+4 active
+5 Inactive
+6 Actve
+7 Active
+8 Inactive
+9 Unknown
+10 Active
+;
+run;
+
+/* Memeriksa isi dataset */
+proc print data=elderly;
+run;
+
+/* Memeriksa distribusi kategori */
+proc freq data=elderly;
+  tables activity;
+run;`,
+
+      codeExplanations: [
+        {
+          code: '4 active',
+          explanation:
+            'Penulisan huruf kecil dapat menyebabkan kategori ini dianggap berbeda dari Active.',
+        },
+        {
+          code: '6 Actve',
+          explanation:
+            'Kesalahan pengetikan menghasilkan kategori yang tidak sesuai dengan definisi penelitian.',
+        },
+        {
+          code: '9 Unknown',
+          explanation:
+            'Kategori Unknown menunjukkan status yang tidak diketahui. SAS tidak otomatis menganggap teks Unknown sebagai missing.',
+        },
+        {
+          code: 'tables activity;',
+          explanation:
+            'Menampilkan distribusi seluruh kategori sehingga kesalahan pencatatan lebih mudah ditemukan.',
+        },
+      ],
+
+      interpretation: [
+        'Dataset memiliki 10 responden.',
+        'Active memiliki frekuensi 4 atau 40%.',
+        'Inactive memiliki frekuensi 3 atau 30%.',
+        'active, Actve, dan Unknown masing-masing memiliki frekuensi 1 atau 10%.',
+        'Kesalahan penulisan dapat memecah satu kategori menjadi beberapa kategori berbeda.',
+        'Unknown harus ditangani berdasarkan kamus data penelitian.',
+      ],
+
+      exercises: [
+        {
+          title: 'Menemukan Kesalahan Penulisan',
+
+          instruction:
+            'Jalankan program dan identifikasi kategori yang tidak sesuai.',
+
+          expectedResult:
+            'Kategori active dan Actve perlu diperiksa.',
+        },
+        {
+          title: 'Membersihkan Kategori',
+
+          instruction:
+            'Setelah memastikan keduanya memang merujuk pada kategori Active, ubah active dan Actve menjadi Active.',
+
+          expectedResult:
+            'Active menjadi 60%, Inactive 30%, dan Unknown 10%.',
+        },
+        {
+          title: 'Meninjau Data Tidak Diketahui',
+
+          instruction:
+            'Setelah membersihkan kategori, hitung secara manual persentase Active jika Unknown dikeluarkan dari denominator.',
+
+          hint:
+            'Gunakan 6 responden Active dibagi 9 responden dengan status yang diketahui.',
+
+          expectedResult:
+            'Persentase Active menjadi sekitar 66,67%.',
+        },
+      ],
+    },
   ],
+
+  takeaways: [
+    'PROC FREQ menghitung jumlah dan persentase kategori.',
+    'Tabel frekuensi satu variabel menggambarkan distribusi kategori.',
+    'Tabel silang menggambarkan distribusi dua variabel kategorik.',
+    'Persentase baris, kolom, dan total menggunakan denominator berbeda.',
+    'Chi-square menguji asosiasi antarvariabel kategorik.',
+    'Asosiasi statistik tidak otomatis menunjukkan sebab-akibat.',
+    'PROC FREQ membantu menemukan kesalahan kategori dan masalah kualitas data.',
+    'Periksa bagaimana missing data memengaruhi denominator.',
+  ],
+
   quiz: {
-    question: 'Persentase baris pada tabel silang menjawab pertanyaan...',
-    options: ['Bagaimana komposisi kategori kolom di dalam tiap baris', 'Berapa persen seluruh dataset yang hilang', 'Berapa mean variabel numerik'],
-    answer: 'Bagaimana komposisi kategori kolom di dalam tiap baris',
-    explanation: 'Persentase baris menggunakan total setiap baris sebagai penyebut.',
+    question:
+      'Dari 100 perempuan lansia, terdapat 40 responden dengan caregiving tinggi. Sebanyak 30 dari 40 responden tersebut tidak aktif secara fisik. Berapakah persentase tidak aktif dalam kelompok caregiving tinggi?',
+
+    options: [
+      '75%',
+      '30%',
+      '40%',
+      '70%',
+    ],
+
+    answer: '75%',
+
+    explanation:
+      'Persentase baris menggunakan jumlah observasi dalam kelompok tersebut sebagai denominator. Perhitungannya adalah 30 / 40 × 100% = 75%, bukan 30 / 100.',
   },
+
   glossary: [
-    { term: 'Tabel silang', definition: 'Tabel hitungan yang menyilangkan kategori dua atau lebih variabel.' },
-    { term: 'Denominator', definition: 'Jumlah dasar yang digunakan untuk menghitung proporsi atau persentase.' },
+    {
+      term: 'PROC FREQ',
+      definition:
+        'Prosedur SAS untuk menghitung frekuensi, persentase, dan tabel silang.',
+    },
+    {
+      term: 'Frequency',
+      definition:
+        'Jumlah observasi yang termasuk dalam suatu kategori.',
+    },
+    {
+      term: 'Percentage',
+      definition:
+        'Proporsi suatu kategori yang dinyatakan dalam persen.',
+    },
+    {
+      term: 'Categorical Variable',
+      definition:
+        'Variabel yang membagi observasi menjadi beberapa kategori.',
+    },
+    {
+      term: 'Cross-tabulation',
+      definition:
+        'Tabel yang menunjukkan distribusi dua atau lebih variabel kategorik secara bersamaan.',
+    },
+    {
+      term: 'Denominator',
+      definition:
+        'Jumlah yang digunakan sebagai penyebut dalam perhitungan persentase.',
+    },
+    {
+      term: 'Row Percentage',
+      definition:
+        'Persentase yang dihitung berdasarkan total setiap baris.',
+    },
+    {
+      term: 'Column Percentage',
+      definition:
+        'Persentase yang dihitung berdasarkan total setiap kolom.',
+    },
+    {
+      term: 'Chi-square Test',
+      definition:
+        'Uji statistik untuk memeriksa asosiasi antara variabel kategorik.',
+    },
+    {
+      term: 'Observed Frequency',
+      definition:
+        'Jumlah observasi yang benar-benar ditemukan dalam data.',
+    },
+    {
+      term: 'Expected Frequency',
+      definition:
+        'Jumlah observasi yang diharapkan berdasarkan hipotesis nol.',
+    },
+    {
+      term: 'Fisher Exact Test',
+      definition:
+        'Uji eksak untuk menguji asosiasi dalam tabel silang, terutama ketika jumlah observasi kecil.',
+    },
   ],
 }
 
