@@ -1,3 +1,7 @@
+import {execute as summary} from '../procedures/summary'
+import {execute as mi} from '../procedures/mi'
+import {execute as mianalyze} from '../procedures/mianalyze'
+import {execute as stdize} from '../procedures/stdize'
 import {execute as print} from '../procedures/print'
 import {execute as means} from '../procedures/means'
 import {execute as freq} from '../procedures/freq'
@@ -10,5 +14,5 @@ import {execute as logistic} from '../procedures/logistic'
 import {execute as ttest} from '../procedures/ttest'
 import {execute as anova} from '../procedures/anova'
 import {context,type Context} from './context'
-const registry:Record<string,(c:Context)=>void>={PRINT:print,MEANS:means,FREQ:freq,SORT:sort,CONTENTS:contents,SGPLOT:sgplot,CORR:corr,REG:reg,LOGISTIC:logistic,TTEST:ttest,ANOVA:anova}
-export function procStep(...args:Parameters<typeof context>){const c=context(...args);const fn=registry[c.step.name];if(!fn)throw Error('Unsupported procedure: '+c.step.name);fn(c);c.r.logs.push('NOTE: PROC '+c.step.name+' completed (simulation).')}
+const registry:Record<string,(c:Context)=>void>={MI:mi,MIANALYZE:mianalyze,STDIZE:stdize,PRINT:print,MEANS:means,SUMMARY:summary,FREQ:freq,SORT:sort,CONTENTS:contents,SGPLOT:sgplot,CORR:corr,REG:reg,LOGISTIC:logistic,TTEST:ttest,ANOVA:anova}
+export function procStep(...args:Parameters<typeof context>){const c=context(...args);const fn=registry[c.step.name];if(!fn)throw Error('Unsupported procedure: '+c.step.name);if(c.step.options&&! ['MI','MIANALYZE','STDIZE','MEANS','SUMMARY','CONTENTS','LOGISTIC'].includes(c.step.name))throw Error('Unsupported procedure options');fn(c);c.r.logs.push('NOTE: PROC '+c.step.name+' completed (simulation).')}
