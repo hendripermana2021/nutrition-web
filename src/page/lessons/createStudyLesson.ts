@@ -4,20 +4,20 @@ type StudyLessonContent = {
   topic: string
   englishTitle: string
   introduction: string
-  objectives: [string, string, string]
+  objectives: string[]
   analogy: string
-  map: [string, string, string, string]
+  map: string[]
   formula?: string
-  sections: [[string, string, string], [string, string, string], [string, string, string]]
+  sections: any[]
   example: string
   quiz: {
     question: string
-    options: [string, string, string]
+    options: string[]
     answer: string
     explanation: string
   }
-  glossary: [[string, string], [string, string]]
-  takeaways: [string, string, string]
+  glossary: [string, string][]
+  takeaways: string[]
 }
 
 export function createStudyLesson(content: StudyLessonContent): StudyLesson {
