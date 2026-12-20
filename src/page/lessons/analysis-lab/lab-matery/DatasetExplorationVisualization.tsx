@@ -34,7 +34,7 @@ const sd=(a:number[])=>a.length>1?Math.sqrt(a.reduce((s,v)=>s+(v-mean(a))**2,0)/
 const quantile=(a:number[],p:number)=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,l=Math.floor(i);return s[l]+(i-l)*(s[Math.ceil(i)]-s[l])}
 const pct=(n:number,d:number)=>d?100*n/d:NaN
 const isMissing=(v:unknown)=>v===null||v===undefined||v===''
-const isNumKey=(k:Key):k is NumKey=>numKeys.includes(k as NumKey)
+// const isNumKey=(k:Key):k is NumKey=>numKeys.includes(k as NumKey)
 function rng(seed:number){let s=seed>>>0;return()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return (s+.5)/4294967296}}
 function makeDataset(withIssues:boolean):Row[]{
   const r=rng(202601),rows:Row[]=[]
