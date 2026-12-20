@@ -1,13 +1,8 @@
-import { lazy } from 'react'
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import type { StudyLesson } from './lessons/lessonTypes'
 
-/**
- * Registry visualisasi untuk StudyTopicLesson.
- * Simpan file ini di sebelah StudyTopicLesson.tsx.
- * Komponen visualisasi berada di src/components/statistics/.
- * Import statis berbentuk fungsi memungkinkan Vite membuat chunk terpisah.
- * Lazy dipanggil di scope modul agar identitas komponen tetap stabil.
- */
-export const lessonVisualizations = {
+/** Keep the existing analysis components and their original paths. */
+const analysisVisualizations = {
   'analisis-bivariat': lazy(() => import('@/page/lessons/analysis-lab/lab-matery/BivariateAnalysisVisualization')),
   'analisis-data-hilang': lazy(() => import('@/page/lessons/analysis-lab/lab-matery/MissingDataAnalysisVisualization')),
   'analisis-deskriptif': lazy(() => import('@/page/lessons/analysis-lab/lab-matery/DescriptiveAnalysisVisualization')),
@@ -19,9 +14,58 @@ export const lessonVisualizations = {
   'tabel-dan-visualisasi': lazy(() => import('@/page/lessons/analysis-lab/lab-matery/TablesAndFiguresVisualization')),
 } as const
 
-export type VisualizationKey = keyof typeof lessonVisualizations
+/** Names without extension. Optional files do not break the build when absent. */
+const researchFileNames = {
+  'bahasa-inggris-akademik': ['AcademicEnglishVisuals', 'AcademicEnglishVisualization'],
+  'kesenjangan-penelitian': ['ResearchGapVisuals', 'ResearchGapVisualization'],
+  'menulis-abstrak': ['AbstractWritingVisuals', 'AbstractWritingVisualization'],
+  'menulis-diskusi': ['DiscussionWritingVisuals', 'DiscussionWritingVisualization'],
+  'menulis-hasil': ['ResultsWritingVisuals', 'ResultsWritingVisualization'],
+  'pencarian-literatur-ilmiah': ['ScientificLiteratureSearchVisuals', 'ScientificLiteratureSearchVisualization'],
+  'penelusuran-pubmed': ['PubMedResearchVisuals', 'PubMedResearchVisualization'],
+  'struktur-artikel-ilmiah': ['ScientificPaperStructureVisuals', 'ScientificPaperStructureVisualization'],
+  'telaah-kritis': ['CriticalAppraisalVisuals', 'CriticalAppraisalVisualization'],
+  'tinjauan-pustaka': ['LiteratureReviewVisuals', 'LiteratureReviewVisualization'],
+} as const
 
-const englishAliases: Record<string, VisualizationKey> = {
+type ResearchKey = keyof typeof researchFileNames
+export type VisualizationKey = keyof typeof analysisVisualizations | ResearchKey
+type VisualComponent = LazyExoticComponent<ComponentType>
+type VisualModule = { default: ComponentType }
+
+// Vite discovers only files that actually exist. Keep imports lazy.
+// The @ alias is assumed to point at src, as in the original registry.
+const visualModules = import.meta.glob<VisualModule>([
+  '/src/page/lessons/**/*Visuals.tsx',
+  '/src/page/lessons/**/*Visualization.tsx',
+])
+
+const researchVisualizations: Partial<Record<ResearchKey, VisualComponent>> = {}
+
+for (const key of Object.keys(researchFileNames) as ResearchKey[]) {
+  const names: readonly string[] = researchFileNames[key]
+  const matches = Object.keys(visualModules).filter(path => {
+    const basename = path.slice(path.lastIndexOf('/') + 1).replace(/\.tsx$/, '')
+    return names.includes(basename)
+  })
+  // Prefer the existing project convention if duplicate basenames exist.
+  const preferred = matches.find(path =>
+    path.startsWith('/src/page/lessons/analysis-lab/lab-matery/'),
+  )
+  const path = preferred ?? (matches.length === 1 ? matches[0] : undefined)
+  const load = path ? visualModules[path] : undefined
+  if (load) researchVisualizations[key] = lazy(load)
+  else if (matches.length > 1) {
+    console.warn('[lessonVisualizations] Duplicate visual files for', key, matches)
+  }
+}
+
+export const lessonVisualizations = {
+  ...analysisVisualizations,
+  ...researchVisualizations,
+} as const
+
+const aliases: Readonly<Record<string, VisualizationKey>> = {
   'bivariate-analysis': 'analisis-bivariat',
   'missing-data-analysis': 'analisis-data-hilang',
   'descriptive-analysis': 'analisis-deskriptif',
@@ -31,42 +75,65 @@ const englishAliases: Record<string, VisualizationKey> = {
   'statistical-interpretation': 'interpretasi-statistik',
   'data-cleaning': 'pembersihan-data',
   'tables-and-figures': 'tabel-dan-visualisasi',
-  'tables-and-visualizations': 'tabel-dan-visualisasi',
+  'academic-english': 'bahasa-inggris-akademik',
+  'research-gap': 'kesenjangan-penelitian',
+  'abstract-writing': 'menulis-abstrak',
+  'discussion-writing': 'menulis-diskusi',
+  'results-writing': 'menulis-hasil',
+  'scientific-literature-search': 'pencarian-literatur-ilmiah',
+  'pubmed-research': 'penelusuran-pubmed',
+  'scientific-paper-structure': 'struktur-artikel-ilmiah',
+  'critical-appraisal': 'telaah-kritis',
+  'literature-review': 'tinjauan-pustaka',
 }
 
-export function normalizeLessonKey(value: string): string {
-  return value
+function slug(value?: string | null): string {
+  return (value ?? '')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/&/g, ' dan ')
+    .trim()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
 
-function isVisualizationKey(key: string): key is VisualizationKey {
-  return Object.prototype.hasOwnProperty.call(lessonVisualizations, key)
-}
-function resolveName(name?: string): VisualizationKey | undefined {
-  if (!name) return undefined
-  const key = normalizeLessonKey(name)
-  if (isVisualizationKey(key)) return key
-  return Object.prototype.hasOwnProperty.call(englishAliases, key)
-    ? englishAliases[key]
-    : undefined
+function hasOwn(object: object, key: PropertyKey): boolean {
+  return Object.prototype.hasOwnProperty.call(object, key)
 }
 
-/** Optional override: null explicitly disables visualization.
- * No new field on StudyLesson is required.
- */
+/** Resolve both the Indonesian and English titles, even if a file is absent. */
+export function getLessonVisualizationKey(
+  lesson: Pick<StudyLesson, 'topic' | 'englishTitle' | 'title'>,
+  override?: VisualizationKey | null,
+): VisualizationKey | undefined {
+  if (override === null) return undefined // explicitly hidden
+  if (override !== undefined) return override
+
+  for (const value of [lesson.topic, lesson.englishTitle, lesson.title]) {
+    const key = slug(value)
+    if (hasOwn(analysisVisualizations, key) || hasOwn(researchFileNames, key)) {
+      return key as VisualizationKey
+    }
+    if (hasOwn(aliases, key)) return aliases[key]
+  }
+  return undefined
+}
+
 export function resolveLessonVisualization(
-  lesson: { topic: string; title?: string | null; englishTitle?: string | null },
+  lesson: StudyLesson,
   override?: VisualizationKey | null,
 ) {
-  if (override === null) return undefined
-  const key = override
-    ?? resolveName(lesson.topic)
-    ?? resolveName(lesson.englishTitle ?? undefined)
-    ?? resolveName(lesson.title ?? undefined)
-  return key ? { key, Component: lessonVisualizations[key] } : undefined
+  const key = getLessonVisualizationKey(lesson, override)
+  if (!key) return null
+
+  const Component = lessonVisualizations[key]
+  return Component ? { key, Component } : null
+}
+
+/** Useful for showing a precise install hint in the page. */
+export function getExpectedVisualizationFiles(key: VisualizationKey): readonly string[] {
+  if (hasOwn(researchFileNames, key)) {
+    return researchFileNames[key as ResearchKey].map(name => name + '.tsx')
+  }
+  return []
 }

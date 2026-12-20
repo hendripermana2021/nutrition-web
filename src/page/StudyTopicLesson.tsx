@@ -9,7 +9,13 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import SASPlayground from '@/components/sas/SASPlayground'
 import type { StudyLesson } from './lessons/lessonTypes'
-import { resolveLessonVisualization, type VisualizationKey } from './lessonVisualizations'
+import {
+  getExpectedVisualizationFiles,
+  getLessonVisualizationKey,
+  resolveLessonVisualization,
+  type VisualizationKey,
+} from './lessonVisualizations'
+
 
 type StudyTopicLessonProps = {
   lesson: StudyLesson
@@ -18,6 +24,7 @@ type StudyTopicLessonProps = {
   /** Optional: choose a different visual explicitly, or null to hide it. */
   visualizationKey?: VisualizationKey | null
 }
+
 
 const toneClasses = {
   amber: {
@@ -82,6 +89,9 @@ class VisualizationErrorBoundary extends Component<
 > {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(error: Error) {
+    console.error('[StudyTopicLesson] Visualisasi gagal dimuat:', error)
+  }
   render() {
     if (this.state.failed) {
       return (
@@ -117,7 +127,7 @@ function VisualizationLoading() {
 export default function StudyTopicLesson(props: StudyTopicLessonProps) {
   return (
     <StudyTopicLessonBody
-      key={`${props.subject}|${props.lesson.topic}|${props.lesson.englishTitle}|${props.visualizationKey ?? ''}`}
+      key={`${props.subject}|${props.lesson.topic}|${props.lesson.englishTitle}|${props.visualizationKey === null ? 'hidden' : props.visualizationKey ?? 'auto'}`}
       {...props}
     />
   )
@@ -139,7 +149,11 @@ function StudyTopicLessonBody({ lesson, subject, tone, visualizationKey }: Study
   }
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
   const sasLabs = lesson.sasLabs ?? []
+  const visualKey = getLessonVisualizationKey(lesson, visualizationKey)
   const visual = resolveLessonVisualization(lesson, visualizationKey)
+  const VisualComponent = visual?.Component
+  const missingVisual = visualKey !== undefined && visual === null
+  const expectedFiles = visualKey ? getExpectedVisualizationFiles(visualKey) : []
   const hasSASLab = sasLabs.length > 0
   const isCorrect = selectedAnswer !== null && selectedAnswer === lesson.quiz.answer
 
@@ -147,7 +161,7 @@ function StudyTopicLessonBody({ lesson, subject, tone, visualizationKey }: Study
     { href: id.objectives, label: 'Tujuan & peta materi', icon: <Target size={14} /> },
     { href: id.concepts, label: 'Konsep', icon: <BookOpen size={14} /> },
     { href: id.example, label: 'Contoh', icon: <Lightbulb size={14} /> },
-    ...(visual ? [{ href: id.visualization, label: 'Visualisasi interaktif', icon: <ChartNoAxesCombined size={14} /> }] : []),
+    ...((visual || missingVisual) ? [{ href: id.visualization, label: 'Visualisasi interaktif', icon: <ChartNoAxesCombined size={14} /> }] : []),
     ...(hasSASLab ? [{ href: id.sas, label: 'SAS Playground', icon: <Code2 size={14} /> }] : []),
     { href: id.quiz, label: 'Uji pemahaman', icon: <CircleHelp size={14} /> },
     { href: id.takeaways, label: 'Ringkasan', icon: <ListChecks size={14} /> },
@@ -253,7 +267,7 @@ function StudyTopicLessonBody({ lesson, subject, tone, visualizationKey }: Study
 
       {/* Keep the interactive component outside typography-constrained lesson text.
           It receives the full available width and its own internal layout. */}
-      {visual && (
+      {visual && VisualComponent && (
         <section id={id.visualization} aria-label="Visualisasi interaktif" className={`min-w-0 w-full ${sectionStyle}`}>
           <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-foreground">
             <ChartNoAxesCombined aria-hidden="true" size={19} className={colors.icon} />
@@ -261,9 +275,28 @@ function StudyTopicLessonBody({ lesson, subject, tone, visualizationKey }: Study
           </div>
           <VisualizationErrorBoundary key={visual.key}>
             <Suspense fallback={<VisualizationLoading />}>
-              <visual.Component />
+              <VisualComponent />
             </Suspense>
           </VisualizationErrorBoundary>
+        </section>
+      )}
+
+      {missingVisual && (
+        <section id={id.visualization} aria-label="Visualisasi interaktif" className={`min-w-0 w-full ${sectionStyle}`}>
+          <SectionHeading
+            id={`${id.visualization}-heading`}
+            title="Visualisasi interaktif"
+            icon={<ChartNoAxesCombined size={20} />}
+            colors={colors}
+          />
+          <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+            <p className="font-semibold">Komponen visual belum ditemukan.</p>
+            <p className="mt-2">Key materi: <code>{visualKey}</code></p>
+            {expectedFiles.length > 0 && (
+              <p className="mt-2 break-words">Simpan salah satu file berikut di <code>src/page/lessons/analysis-lab/lab-matery/</code>: {expectedFiles.join(' atau ')}.</p>
+            )}
+            <p className="mt-2">Periksa nama file dan default export, lalu jalankan ulang Vite jika perlu.</p>
+          </div>
         </section>
       )}
 
