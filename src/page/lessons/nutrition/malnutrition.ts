@@ -24,15 +24,15 @@ const lesson: CoreLesson = {
     {
       title: '1. Bentuk-bentuk malnutrisi',
       paragraphs: [
-        'Malnutrisi dapat dibagi menjadi tiga kelompok besar: kekurangan gizi (undernutrition), kekurangan mikronutrien, dan kelebihan gizi (overnutrition). Ketiganya dapat terjadi pada usia dan kelompok masyarakat yang berbeda.',
+        'Malnutrisi dapat dibagi menjadi tiga kelompok besar: kekurangan gizi (undernutrition), malnutrisi terkait mikronutrien (kekurangan atau kelebihan), serta berat badan berlebih, obesitas dan penyakit tidak menular terkait pola makan. Ketiganya dapat terjadi pada usia dan kelompok masyarakat yang berbeda.',
         'Kekurangan gizi terjadi ketika tubuh tidak mendapatkan energi atau protein yang cukup. Pada anak, kondisi ini dapat menyebabkan pertumbuhan terhambat atau berat badan tidak sesuai dengan pertumbuhan yang diharapkan. Pada orang dewasa, kondisi ini dapat ditandai dengan penurunan berat badan dan massa otot.',
         'Kekurangan mikronutrien terjadi ketika tubuh tidak memperoleh vitamin atau mineral dalam jumlah yang dibutuhkan. Contohnya adalah kekurangan zat besi yang dapat menyebabkan anemia, kekurangan vitamin A yang dapat mengganggu penglihatan, dan kekurangan yodium yang dapat memengaruhi fungsi tiroid.',
-        'Kelebihan gizi terjadi ketika asupan energi dalam jangka panjang melebihi kebutuhan tubuh. Kondisi ini dapat berkontribusi terhadap berat badan berlebih dan obesitas. Kelebihan berat badan juga dapat terjadi bersamaan dengan kekurangan vitamin atau mineral.',
+        'Berat badan berlebih dan obesitas berkaitan dengan penumpukan lemak tubuh yang dapat dipengaruhi keseimbangan energi jangka panjang serta berbagai faktor biologis, sosial dan lingkungan. Penyakit tidak menular terkait pola makan juga termasuk dalam kelompok ini. Kelebihan berat badan juga dapat terjadi bersamaan dengan kekurangan vitamin atau mineral.',
       ],
       points: [
         'Undernutrition: kekurangan energi dan/atau protein.',
-        'Micronutrient deficiencies: kekurangan vitamin atau mineral.',
-        'Overnutrition: kelebihan asupan energi yang dapat berkontribusi terhadap berat badan berlebih dan obesitas.',
+        'Micronutrient-related malnutrition: kekurangan atau kelebihan vitamin atau mineral.',
+        'Overweight, obesity and diet-related NCDs: berat badan berlebih, obesitas dan penyakit tidak menular terkait pola makan.',
       ],
     },
     {
@@ -80,13 +80,21 @@ const lesson: CoreLesson = {
         'Sesuaikan penanganan dengan penyebab dan kondisi individu.',
       ],
     },
+    {
+      title: "5. Asupan tidak memadai dan malnutrisi bukan indikator yang sama",
+      paragraphs: [
+        "FAO (2018, hlm. 79–80) membedakan pengukuran rata-rata asupan kelompok dari perkiraan proporsi populasi yang berisiko mengalami asupan tidak memadai. Untuk memperkirakan distribusi asupan biasa, dibutuhkan pengukuran ulang dan pengolahan variasi harian.",
+        "Risiko asupan tidak memadai tidak sama dengan prevalensi malnutrisi klinis. Jika ingin menghitung prevalensi suatu kondisi, definisikan kondisi dan populasi yang dinilai terlebih dahulu (WHO, 2006, hlm. 15–22).",
+        "Contoh penelitian: survei asupan dapat mengidentifikasi kelompok yang membutuhkan penilaian lebih lanjut, tetapi hasilnya tidak cukup untuk memastikan diagnosis atau menentukan terapi individu.",
+      ],
+    },
   ],
 
   example:
     'Seorang lansia mengalami penurunan nafsu makan setelah sakit dan berat badannya terus menurun. Masalahnya mungkin bukan hanya karena porsi makan yang sedikit. Ia bisa mengalami nyeri saat mengunyah, efek samping obat, kesulitan berbelanja, atau merasa kesepian ketika makan. Untuk membantunya, tenaga kesehatan perlu mencari penyebab tersebut dan menentukan dukungan yang sesuai, misalnya pemeriksaan kesehatan, perbaikan kondisi gigi, atau bantuan dalam menyediakan makanan bergizi.',
 
   takeaways: [
-    'Malnutrisi mencakup kekurangan gizi, kekurangan mikronutrien, dan kelebihan gizi.',
+    'Malnutrisi mencakup kekurangan gizi, ketidakseimbangan mikronutrien, serta kelebihan gizi.',
     'Seseorang dapat mengalami berat badan berlebih sekaligus kekurangan vitamin atau mineral.',
     'Malnutrisi disebabkan oleh berbagai faktor, termasuk asupan makanan, penyakit, kondisi sosial, dan lingkungan.',
     'Skrining membantu mengenali risiko, sedangkan diagnosis membutuhkan penilaian lebih lanjut.',
@@ -95,7 +103,17 @@ const lesson: CoreLesson = {
 
   references: [
     {
-      title: 'Malnutrition',
+      title: "Dietary Assessment (2018) — Tujuan pengukuran dan risiko asupan tidak memadai, hlm. 79–80",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=97",
+    },
+    {
+      title: "Basic Epidemiology, edisi 2 (2006) — Definisi kondisi dan prevalensi, hlm. 15–22",
+      author: "R. Bonita, R. Beaglehole, T. Kjellström (WHO)",
+      url: "https://iris.who.int/bitstream/handle/10665/43541/9241547073_eng.pdf?sequence=1#page=28",
+    },
+    {
+      title: 'Malnutrition (2024) — definisi dan kelompok malnutrisi',
       author: 'World Health Organization (WHO)',
       url: 'https://www.who.int/news-room/fact-sheets/detail/malnutrition',
     },

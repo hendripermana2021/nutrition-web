@@ -205,6 +205,14 @@ const lesson: CoreLesson = {
         'Jangan membandingkan kebutuhan energi tubuh sendiri dengan orang lain.',
       ],
     },
+    {
+      title: "8. Mengukur asupan energi dalam penelitian",
+      paragraphs: [
+        "FAO (2018, hlm. 68–69) membedakan asupan energi yang dilaporkan dari pengeluaran energi total (Total Energy Expenditure/TEE). Pada kondisi keseimbangan energi dengan berat relatif stabil, asupan dan pengeluaran energi dalam jangka waktu yang sesuai diperkirakan mendekati sama.",
+        "Recall dan catatan makan menghasilkan estimasi asupan, bukan pengukuran langsung pengeluaran energi. Responden dapat lupa menyebut makanan atau salah memperkirakan porsi, sehingga asupan yang dilaporkan dapat lebih rendah maupun lebih tinggi dari asupan sebenarnya.",
+        "Durasi aktivitas seperti berjalan atau merawat anggota keluarga tidak otomatis menghasilkan angka pengeluaran energi yang tepat. Jika aktivitas fisik menjadi variabel penelitian, pengukurannya perlu ditetapkan secara terpisah.",
+      ],
+    },
   ],
 
   example:
@@ -220,6 +228,16 @@ const lesson: CoreLesson = {
   ],
 
   references: [
+    {
+      title: "Dietary Assessment (2018) — Kesalahan pelaporan asupan energi, hlm. 68–69",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=86",
+    },
+    {
+      title: "Basic Epidemiology, edisi 2 (2006) — Pola makan dan aktivitas sebagai faktor risiko populasi, hlm. 103",
+      author: "R. Bonita, R. Beaglehole, T. Kjellström (WHO)",
+      url: "https://iris.who.int/bitstream/handle/10665/43541/9241547073_eng.pdf?sequence=1#page=116",
+    },
     {
       title: 'MedlinePlus - Nutrition',
       author: 'U.S. National Library of Medicine',

@@ -296,6 +296,14 @@ const lesson: CoreLesson = {
         'Kombinasi makanan: memberikan variasi zat gizi dan memungkinkan terjadinya interaksi yang menguntungkan.',
       ],
     },
+    {
+      title: "12. Menilai kecukupan mikronutrien dalam penelitian",
+      paragraphs: [
+        "Asupan zat gizi berbeda dari status zat gizi tubuh. Peneliti dapat memperkirakan asupan vitamin dan mineral dari recall berulang atau catatan makan serta data komposisi pangan yang sesuai. Hasilnya tidak otomatis menunjukkan bahwa seseorang mengalami defisiensi.",
+        "FAO (2018, hlm. 51–56) menjelaskan keberagaman pangan sebagai indikator tidak langsung. MDD-W menilai proporsi perempuan usia 15–49 tahun yang mengonsumsi sedikitnya 5 dari 10 kelompok pangan pada hari sebelumnya. Indikator populasi ini bukan diagnosis individu dan ambangnya tidak boleh langsung diterapkan pada perempuan usia lanjut.",
+        "WHO (2006, hlm. 8–9) menggunakan pencegahan kekurangan yodium melalui iodisasi garam sebagai contoh epidemiologi kesehatan masyarakat. Contoh ini tidak berarti seluruh pembahasan fisiologi vitamin dan mineral bersumber dari buku tersebut.",
+      ],
+    },
   ],
 
   example:
@@ -310,6 +318,19 @@ const lesson: CoreLesson = {
     'Kekurangan mikronutrien dapat terjadi meskipun asupan kalori seseorang sudah mencukupi. Kondisi ini dikenal sebagai hidden hunger.',
     'Kelebihan mikronutrien juga dapat membahayakan kesehatan, khususnya ketika suplemen dosis tinggi digunakan tanpa indikasi.',
     'Keberagaman makanan merupakan salah satu strategi utama untuk membantu memenuhi kebutuhan vitamin dan mineral.',
+  ],
+
+  references: [
+    {
+      title: "Dietary Assessment (2018) — Keberagaman pangan dan kecukupan mikronutrien, hlm. 51–56",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=69",
+    },
+    {
+      title: "Basic Epidemiology, edisi 2 (2006) — Pencegahan kekurangan yodium, hlm. 8–9",
+      author: "R. Bonita, R. Beaglehole, T. Kjellström (WHO)",
+      url: "https://iris.who.int/bitstream/handle/10665/43541/9241547073_eng.pdf?sequence=1#page=21",
+    },
   ],
 }
 

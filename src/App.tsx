@@ -29,6 +29,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { PomodoroTimer } from '@/components/PomodoroTimer'
 import IntroductionToHumanNutrition from './page/IntroductionToHumanNutrition'
 import IntroductionToMacronutrients from './page/MacronutrientsPage'
 import NutritionTopicLesson from './page/NutritionTopicLesson'
@@ -325,6 +326,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-background">
+      <PomodoroTimer />
       {sidebarOpen && (
         <button
           aria-label="Tutup menu"

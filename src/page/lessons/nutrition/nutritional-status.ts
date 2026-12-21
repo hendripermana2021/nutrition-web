@@ -136,6 +136,14 @@ const lesson: CoreLesson = {
         position: 'middle',
       },
     },
+    {
+      title: "7. Perbedaan asupan dan status gizi dalam penelitian",
+      paragraphs: [
+        "FAO (2018, hlm. 3) menempatkan penilaian makanan sebagai satu dari empat pendekatan penilaian status gizi, bersama antropometri, biokimia dan klinis. Keempatnya memberikan jenis informasi berbeda.",
+        "Recall dan FFQ mengukur atau memperkirakan asupan. Hasilnya tidak otomatis mendiagnosis status gizi. Peneliti harus menentukan apakah hasil penelitiannya berupa indikator konsumsi, ukuran tubuh, penanda biokimia, atau penilaian klinis.",
+        "Pada survei populasi, definisi indikator dan prosedur pengukuran perlu ditetapkan sebelum analisis. WHO (2006, hlm. 15–18 dan 51–58) membahas definisi kondisi kesehatan, kesalahan pengukuran dan validitas.",
+      ],
+    },
   ],
 
   example:
@@ -150,6 +158,16 @@ const lesson: CoreLesson = {
   ],
 
   references: [
+    {
+      title: "Dietary Assessment (2018) — Empat pendekatan penilaian gizi, hlm. 3",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=21",
+    },
+    {
+      title: "Basic Epidemiology, edisi 2 (2006) — Definisi indikator kesehatan dan error pengukuran, hlm. 15–18, 51–58",
+      author: "R. Bonita, R. Beaglehole, T. Kjellström (WHO)",
+      url: "https://iris.who.int/bitstream/handle/10665/43541/9241547073_eng.pdf?sequence=1#page=28",
+    },
     {
       title: 'Nutrition Assessment',
       author: 'Food and Agriculture Organization (FAO)',

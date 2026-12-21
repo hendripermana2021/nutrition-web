@@ -30,7 +30,7 @@ const lesson: CoreLesson = {
       paragraphs: [
         'Wawancara ingatan makan 24 jam meminta responden menceritakan semua makanan dan minuman pada hari sebelumnya, sering kali dengan pertanyaan penelusuran tentang waktu, bahan, cara memasak, dan jumlah. Metode ini cukup rinci untuk satu hari, tetapi satu hari belum tentu mewakili kebiasaan jangka panjang.',
         'Catatan makanan meminta seseorang mencatat konsumsi saat atau segera setelah makan selama beberapa hari. Catatan dapat memuat detail, tetapi dapat mengubah perilaku makan dan membebani responden. Kuesioner frekuensi makanan menanyakan seberapa sering kelompok makanan dikonsumsi selama periode tertentu; metode ini berguna untuk pola jangka panjang, tetapi frekuensi dan porsi sering sulit diingat secara tepat.',
-        'Penimbangan makanan atau pengamatan langsung dapat memberikan ukuran lebih terperinci dalam situasi tertentu, tetapi memerlukan sumber daya, dapat mengubah perilaku, dan belum tentu mencerminkan pola keseharian. Metode biokimia mengukur penanda tertentu di tubuh; penanda tersebut dapat melengkapi data, tetapi tidak mengukur seluruh makanan yang dikonsumsi.',
+        'Penimbangan makanan atau pengamatan langsung dapat memberikan ukuran lebih terperinci dalam situasi tertentu, tetapi memerlukan sumber daya, dapat mengubah perilaku, dan belum tentu mencerminkan pola keseharian. Biomarker dapat menjadi pembanding atau pelengkap untuk asupan tertentu, tetapi bukan metode yang mencatat semua makanan yang dikonsumsi.',
       ],
       image: {
         src: 'https://287524.fs1.hubspotusercontent-na1.net/hubfs/287524/01.UNITEC/2024/09/nutricion-s-2.jpg',
@@ -44,7 +44,7 @@ const lesson: CoreLesson = {
       title: 'Bagian penting saat mengumpulkan data',
       paragraphs: [
         'Pencatatan yang baik menguraikan makanan campuran menjadi bahan dan cara pengolahan bila memungkinkan. Pewawancara dapat menggunakan ukuran rumah tangga, foto porsi, alat bantu ukuran, atau contoh wadah agar perkiraan lebih konsisten. Merek, fortifikasi, tambahan gula, minyak, saus, camilan, minuman, dan sisa makanan dapat mengubah estimasi asupan.',
-        'Hari kerja dan akhir pekan mungkin berbeda. Pada banyak tujuan penelitian, pengukuran berulang pada hari yang tidak berurutan lebih informatif daripada satu kali pengukuran. Pemilihan hari perlu mengikuti tujuan dan mempertimbangkan variasi musiman atau hari khusus.',
+        'Wawancara recall dapat memakai beberapa tahap (multiple-pass): mulai dari daftar makanan, tanyakan makanan yang mungkin terlupa, periksa waktu dan rincian porsi, lalu lakukan pemeriksaan akhir. Hari kerja dan akhir pekan mungkin berbeda. Pada banyak tujuan penelitian, pengukuran berulang pada hari yang tidak berurutan lebih informatif daripada satu kali pengukuran. Pemilihan hari perlu mengikuti tujuan dan mempertimbangkan variasi musiman atau hari khusus.',
       ],
       image: {
         src: 'https://www.nutriciologiya.com/upload/webp/52a/6q1rf3h41xld1zlwufkrkrrgkftl1bvq.webp',
@@ -58,7 +58,7 @@ const lesson: CoreLesson = {
       title: 'Sumber kesalahan dan bias',
       paragraphs: [
         'Orang dapat lupa, salah memperkirakan ukuran porsi, tidak melaporkan makanan tertentu, atau mengubah jawaban karena ingin terlihat sesuai harapan sosial. Kesalahan juga dapat muncul dari basis data komposisi pangan yang tidak cocok dengan resep lokal, variasi resep, atau ketidakakuratan alat ukur.',
-        'Kesalahan acak membuat nilai berubah-ubah, sedangkan kesalahan sistematis secara konsisten menggeser hasil ke arah tertentu. Keduanya dapat mengaburkan hubungan antara asupan dan kesehatan. Karena itu, data asupan perlu ditafsirkan bersama konteks, kualitas pengukuran, dan tujuan analisis.',
+        'Kesalahan acak membuat nilai berubah-ubah, sedangkan kesalahan sistematis secara konsisten menggeser hasil ke arah tertentu. Keduanya dapat mengaburkan hubungan antara asupan dan kesehatan. Reproducibility menilai konsistensi saat pengukuran diulang, sedangkan validity menilai sejauh mana instrumen mengukur asupan yang dimaksud. Instrumen yang konsisten belum tentu valid. Karena itu, data asupan perlu ditafsirkan bersama konteks, kualitas pengukuran, dan tujuan analisis.',
       ],
       image: {
         src: 'https://cdn.slism.jp/calorie/foodImages/204348-3.jpg',
@@ -81,6 +81,34 @@ const lesson: CoreLesson = {
         position: 'middle',
       },
     },
+    {
+      title: "5. Metode langsung dan tidak langsung",
+      paragraphs: [
+        "FAO (2018, hlm. 3–10) membedakan metode tidak langsung, seperti neraca pangan nasional (Food Balance Sheets/FBS) dan survei konsumsi serta pengeluaran rumah tangga (HCES), dari metode langsung yang mengumpulkan informasi dari individu. Ketersediaan pangan nasional atau rumah tangga tidak sama dengan asupan orang tertentu.",
+        "Metode langsung retrospektif menanyakan konsumsi yang telah terjadi: FFQ, recall 24 jam dan dietary history. Metode prospektif mencatat konsumsi saat terjadi: estimated food record, weighed food record, serta duplicate meal (mengumpulkan duplikat makanan untuk analisis).",
+      ],
+      points: [
+        "Retrospektif: menanyakan makanan yang sudah dikonsumsi.",
+        "Prospektif: mencatat atau mengambil contoh makanan saat konsumsi.",
+        "Tidak langsung: data ketersediaan atau konsumsi pada tingkat nasional/rumah tangga.",
+      ],
+    },
+    {
+      title: "6. Dari data makanan menjadi asupan zat gizi",
+      paragraphs: [
+        "Data makanan perlu dicocokkan dengan tabel komposisi pangan yang relevan, termasuk satuan porsi dan bagian yang dapat dimakan. Untuk makanan campuran, resep dan jumlah bahan membantu memperkirakan kontribusi masing-masing bahan.",
+        "Langkah sederhana: catat jenis makanan, perkirakan gram yang dikonsumsi, cocokkan komposisinya per 100 gram, lalu jumlahkan estimasi zat gizi setiap makanan. Contoh ini merupakan proses pengolahan data, bukan anjuran jumlah makanan.",
+        "FAO (2018, hlm. 63–76) membahas sumber kesalahan ukuran porsi, komposisi pangan, validitas dan kontrol mutu. Gunakan instrumen yang sesuai populasi, prosedur konsisten, latihan pewawancara dan uji coba.",
+      ],
+    },
+    {
+      title: "7. Penerapan pada penelitian perempuan usia lanjut",
+      paragraphs: [
+        "Contoh rancangan: jika penelitian ingin mempelajari hubungan waktu caregiving dengan kebiasaan makan dan aktivitas fisik, tentukan terlebih dahulu hasil yang akan diukur. FFQ dapat digunakan untuk frekuensi konsumsi dalam periode tertentu; recall berulang dapat membantu memperkirakan asupan. Pilih instrumen yang telah sesuai atau divalidasi untuk populasi penelitian.",
+        "Pengukuran satu kali dapat membantu memperkirakan rata-rata kelompok jika hari pengukuran terwakili dan sampel memadai, tetapi bukan gambaran asupan biasa setiap orang. Estimasi distribusi asupan biasa memerlukan pengukuran ulang dan metode analisis yang sesuai (FAO, 2018, hlm. 79–85).",
+        "Bila menggunakan desain potong lintang, hasil menunjukkan hubungan pada periode pengamatan, bukan bukti bahwa caregiving menyebabkan perubahan pola makan. Pertimbangkan usia, kondisi kesehatan dan faktor sosial sebagai calon perancu berdasarkan kerangka kausal (WHO, 2006, hlm. 44 dan 51–58).",
+      ],
+    },
   ],
 
   example:
@@ -89,7 +117,35 @@ const lesson: CoreLesson = {
   takeaways: [
     'Recall 24 jam, catatan makan, kuesioner frekuensi, penimbangan, dan biomarker menjawab pertanyaan yang berbeda.',
     'Ingatan, perkiraan porsi, perubahan perilaku, dan basis data pangan dapat menimbulkan kesalahan.',
-    'Satu pengukuran jarang cukup untuk mewakili pola makan jangka panjang.',
+    'Satu pengukuran tidak cukup untuk memperkirakan asupan biasa individu; kebutuhan pengulangan bergantung pada tujuan penelitian.',
+  ],
+
+  references: [
+    {
+      title: "Dietary Assessment (2018) — Klasifikasi metode, hlm. 3–10",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=21",
+    },
+    {
+      title: "Dietary Assessment (2018) — FFQ, recall, dietary history, food records dan duplicate meal, hlm. 10–38",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=28",
+    },
+    {
+      title: "Dietary Assessment (2018) — Variasi, porsi, data komposisi, kesalahan dan validitas, hlm. 59–76",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=77",
+    },
+    {
+      title: "Dietary Assessment (2018) — Pemilihan metode dan desain studi, hlm. 79–85; Tabel 14–16",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=97",
+    },
+    {
+      title: "Basic Epidemiology, edisi 2 (2006) — Studi potong lintang, bias, perancu dan validitas, hlm. 44, 51–58",
+      author: "R. Bonita, R. Beaglehole, T. Kjellström (WHO)",
+      url: "https://iris.who.int/bitstream/handle/10665/43541/9241547073_eng.pdf?sequence=1#page=57",
+    },
   ],
 }
 

@@ -84,6 +84,14 @@ const lesson: CoreLesson = {
         'Jangan menyalahkan diri sendiri ketika sesekali gagal.',
       ],
     },
+    {
+      title: "5. Mengubah kebiasaan makan menjadi variabel penelitian",
+      paragraphs: [
+        "Kebiasaan makan (dietary habits) dapat dioperasionalkan sebagai frekuensi sarapan, keteraturan waktu makan atau frekuensi konsumsi kelompok pangan. Tentukan satuan, kategori dan periode rujukan sebelum mengumpulkan data. FFQ menggambarkan frekuensi dalam periode tertentu; recall menggambarkan konsumsi pada hari yang ditanyakan (FAO, 2018, hlm. 10–23).",
+        "Contoh untuk penelitian caregiving: catat jumlah hari sarapan dalam satu minggu dan jam caregiving pada periode yang ditetapkan. Ini adalah contoh variabel, bukan instrumen tervalidasi. Jika ingin memakai skor kualitas diet atau keberagaman pangan, pilih skor yang cocok dengan populasi perempuan usia lanjut.",
+        "FAO (2018, hlm. 59–63) menekankan variasi konsumsi antarhari dan konteks budaya. WHO (2006, hlm. 44 dan 55–58) menjelaskan bahwa asosiasi potong lintang dapat dipengaruhi perancu dan tidak membuktikan sebab-akibat.",
+      ],
+    },
   ],
 
   example:
@@ -95,6 +103,24 @@ const lesson: CoreLesson = {
     'Kebiasaan terbentuk melalui pengulangan dan dapat dipengaruhi oleh pemicu di sekitar kita.',
     'Perubahan kecil yang realistis dapat membantu membangun kebiasaan makan yang lebih sehat.',
     'Memahami keadaan seseorang lebih baik daripada menghakimi pilihan makanannya.',
+  ],
+
+  references: [
+    {
+      title: "Dietary Assessment (2018) — Frekuensi konsumsi dan recall, hlm. 10–23",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=28",
+    },
+    {
+      title: "Dietary Assessment (2018) — Variasi konsumsi dan konteks budaya, hlm. 59–63",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=77",
+    },
+    {
+      title: "Basic Epidemiology, edisi 2 (2006) — Desain penelitian dan perancu, hlm. 44, 55–58",
+      author: "R. Bonita, R. Beaglehole, T. Kjellström (WHO)",
+      url: "https://iris.who.int/bitstream/handle/10665/43541/9241547073_eng.pdf?sequence=1#page=57",
+    },
   ],
 }
 

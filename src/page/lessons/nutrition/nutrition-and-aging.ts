@@ -91,6 +91,15 @@ const lesson: CoreLesson = {
         position: 'middle',
       },
     },
+    {
+      title: "5. Penilaian asupan pada perempuan usia lanjut",
+      paragraphs: [
+        "Peneliti perlu mempertimbangkan daya ingat, kemampuan melihat atau membaca kuesioner, makanan setempat dan kenyamanan responden. FAO (2018, hlm. 18–23) menyebut bantuan pelapor pengganti pada kondisi tertentu, termasuk penurunan kognitif; pelapor pengganti juga dapat menambah kesalahan, terutama bila ada beberapa pengasuh.",
+        "Untuk penelitian hubungan waktu caregiving dengan kebiasaan makan dan aktivitas fisik, bedakan perempuan lanjut usia yang menjadi responden pengasuh dari orang yang mereka rawat. Tentukan bagaimana waktu caregiving, pola makan, dan aktivitas fisik diukur, serta selaraskan periode rujukannya.",
+        "MDD-W dalam panduan FAO 2018 ditujukan untuk perempuan usia 15–49 tahun sebagai indikator tingkat populasi; jangan langsung menggunakannya untuk perempuan lanjut usia tanpa dasar validasi. Pilih instrumen yang sesuai dengan kelompok usia dan budaya yang diteliti.",
+        "WHO (2006, hlm. 44, 51–58) menjelaskan batasan studi potong lintang dan perancu. Hubungan waktu caregiving dan kebiasaan makan pada satu waktu pengamatan tidak memastikan hubungan sebab-akibat.",
+      ],
+    },
   ],
 
   example:
@@ -105,6 +114,21 @@ const lesson: CoreLesson = {
   ],
 
   references: [
+    {
+      title: "Dietary Assessment (2018) — Recall dan pertimbangan khusus pada lansia, hlm. 18–23",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=36",
+    },
+    {
+      title: "Dietary Assessment (2018) — Populasi sasaran MDD-W, hlm. 51–56",
+      author: "FAO",
+      url: "https://www.fao.org/3/i9940en/I9940EN.pdf#page=69",
+    },
+    {
+      title: "Basic Epidemiology, edisi 2 (2006) — Potong lintang, bias dan perancu, hlm. 44, 51–58",
+      author: "R. Bonita, R. Beaglehole, T. Kjellström (WHO)",
+      url: "https://iris.who.int/bitstream/handle/10665/43541/9241547073_eng.pdf?sequence=1#page=57",
+    },
     {
       title: 'Healthy diet',
       author: 'World Health Organization (WHO)',
