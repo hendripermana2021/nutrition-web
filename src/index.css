@@ -98,3 +98,215 @@ button {
 ::selection {
   @apply bg-emerald-100 text-emerald-950;
 }
+
+.flower-garden {
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.garden-horizon {
+  position: absolute;
+  inset: auto -2% 1.35rem;
+  height: 4.1rem;
+  border-radius: 50% 50% 0 0 / 46% 46% 0 0;
+  background:
+    radial-gradient(ellipse at 18% 100%, rgb(175 208 159 / 38%), transparent 58%),
+    radial-gradient(ellipse at 79% 100%, rgb(200 220 171 / 40%), transparent 55%),
+    linear-gradient(180deg, transparent 4%, rgb(226 239 216 / 34%) 72%, rgb(210 228 198 / 48%));
+}
+
+.garden-meadow {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2rem;
+  background: linear-gradient(180deg, rgb(214 232 197 / 66%), rgb(193 218 178 / 78%));
+  clip-path: ellipse(75% 100% at 50% 100%);
+}
+
+.garden-meadow::before,
+.garden-meadow::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.55;
+  background-repeat: repeat-x;
+  background-size: 4.5rem 1.8rem;
+}
+
+.garden-meadow::before {
+  background-image: radial-gradient(ellipse at 50% 100%, #89ad77 0 1px, transparent 1.5px);
+  transform: translateY(-0.25rem);
+}
+
+.garden-meadow::after {
+  background-image: radial-gradient(ellipse at 20% 100%, #f5f0d7 0 1.2px, transparent 1.8px);
+  transform: translateY(-0.55rem);
+}
+
+.flower-garden::before,
+.flower-garden::after {
+  position: absolute;
+  z-index: -1;
+  color: rgb(255 255 255 / 70%);
+  content: "✦";
+  font-size: 0.8rem;
+  opacity: 0.45;
+}
+
+.flower-garden::before {
+  bottom: 6rem;
+  left: 18%;
+}
+
+.flower-garden::after {
+  right: 23%;
+  bottom: 8rem;
+  animation-delay: -4s;
+}
+
+.flower-bed {
+  pointer-events: none;
+}
+
+.flower-place {
+  pointer-events: auto;
+}
+
+.garden-flower {
+  display: block;
+  width: 3.9rem;
+  height: 5.45rem;
+  overflow: visible;
+}
+
+.flower-plant {
+  transform-box: view-box;
+  transform-origin: 50% 95%;
+  animation: flower-breeze 8s ease-in-out infinite;
+}
+
+.flower-place-2 .flower-plant {
+  animation-duration: 9.2s;
+  animation-delay: -3.1s;
+}
+
+.flower-place-3 .flower-plant {
+  animation-duration: 7.4s;
+  animation-delay: -1.8s;
+}
+
+.flower-branches {
+  opacity: 0.9;
+}
+
+.flower-water-button:hover .garden-flower {
+  opacity: 0.94;
+}
+
+.flower-water-button:active .flower-plant {
+  animation: flower-water-bounce 500ms ease-out;
+}
+
+.flower-watered .watering-sparkles {
+  animation: watering-sparkle 1.8s ease-out both;
+}
+
+.flower-watered .flower-plant {
+  animation: flower-refreshed 1.8s ease-out;
+}
+
+.flower-preview {
+  width: 2.2rem;
+  height: 2.5rem;
+  animation: none;
+}
+
+.flower-preview .flower-plant {
+  animation: none;
+}
+
+.flower-message {
+  animation: garden-message-in 220ms ease-out both;
+}
+
+@keyframes flower-breeze {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+
+  50% {
+    transform: rotate(1.15deg);
+  }
+}
+
+@keyframes flower-water-bounce {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  35% {
+    transform: rotate(-4deg) translateY(-2px);
+  }
+
+  70% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes flower-refreshed {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+
+  32% {
+    transform: rotate(-3deg) scale(1.04);
+  }
+
+  66% {
+    transform: rotate(2deg) scale(1.02);
+  }
+
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes watering-sparkle {
+  0% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  25%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes garden-message-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 5px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-garden *,
+  .flower-garden::before,
+  .flower-garden::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
