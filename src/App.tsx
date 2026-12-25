@@ -20,7 +20,6 @@ import {
   Microscope,
   Search,
   Sparkles,
-  Target,
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -31,6 +30,7 @@ import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FlowerGarden } from '@/components/FlowerGarden'
 import { PomodoroTimer } from '@/components/PomodoroTimer'
+import { StudyNotes } from '@/components/StudyNotes'
 import IntroductionToHumanNutrition from './page/IntroductionToHumanNutrition'
 import IntroductionToMacronutrients from './page/MacronutrientsPage'
 import NutritionTopicLesson from './page/NutritionTopicLesson'
@@ -43,6 +43,7 @@ const SasTopicLesson = lazy(() => import('./page/SasTopicLesson'))
 const AnalysisLabTopicLesson = lazy(() => import('./page/AnalysisLabTopicLesson'))
 const ScientificResearchTopicLesson = lazy(() => import('./page/ScientificResearchTopicLesson'))
 const ThesisTopicLesson = lazy(() => import('./page/ThesisTopicLesson'))
+const JournalLibraryPage = lazy(() => import('./page/JournalLibraryPage'))
 
 const formattedDate = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -256,6 +257,17 @@ const modules: LearningModule[] = [
   },
 ]
 
+const journalLibraryModule: LearningModule = {
+  id: 'journal-library',
+  title: 'Perpustakaan Jurnal',
+  subtitle: 'KOLEKSI PRIBADI',
+  description: 'Simpan dan baca jurnal PDF atau gambar langsung di ruang belajar.',
+  icon: Library,
+  tone: 'mint',
+  topics: ['Koleksi Jurnal'],
+  completed: 0,
+}
+
 const moduleToneClasses: Record<string, string> = {
   sage: 'bg-emerald-100 text-emerald-800',
   peach: 'bg-orange-100 text-orange-800',
@@ -276,7 +288,9 @@ function App() {
   const [activeTab, setActiveTab] = useState<'overview' | 'outline' | 'resources'>('overview')
   const [search, setSearch] = useState('')
 
-  const activeModule = modules.find((module) => module.id === selectedModuleId) ?? modules[0]
+  const activeModule = selectedModuleId === journalLibraryModule.id
+    ? journalLibraryModule
+    : modules.find((module) => module.id === selectedModuleId) ?? modules[0]
   const ActiveModuleIcon = activeModule.icon
   const normalizedSearch = search.trim().toLocaleLowerCase()
 
@@ -317,18 +331,31 @@ function App() {
 
   function openLibrary() {
     setSidebarOpen(false)
-    document.getElementById('lesson-content')?.scrollIntoView({ behavior: 'smooth' })
+    setSelectedModuleId(journalLibraryModule.id)
+    setSelectedTopic(journalLibraryModule.topics[0])
+    setActiveTab('overview')
   }
 
-  function scrollToAnalytics() {
+  function openHome() {
     setSidebarOpen(false)
-    document.getElementById('analytics')?.scrollIntoView({ behavior: 'smooth' })
+    setSelectedModuleId(modules[0].id)
+    setSelectedTopic(modules[0].topics[0])
+    setActiveTab('overview')
   }
 
   return (
     <div className="min-h-screen bg-background">
       <PomodoroTimer />
       <FlowerGarden />
+      <StudyNotes
+        activePageKey={`${selectedModuleId}::${selectedTopic}`}
+        onNavigate={(note) => {
+          setSelectedModuleId(note.moduleId)
+          setExpandedModuleId(note.moduleId)
+          setSelectedTopic(note.topic)
+          setActiveTab('overview')
+        }}
+      />
       {sidebarOpen && (
         <button
           aria-label="Tutup menu"
@@ -357,15 +384,14 @@ function App() {
 
         <div className="mb-2 px-2 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">MENU UTAMA</div>
         <nav aria-label="Navigasi utama" className="grid gap-1">
-          <Button className="h-10 justify-start gap-3 bg-emerald-50 px-3 text-emerald-900 hover:bg-emerald-100" onClick={() => setSidebarOpen(false)} variant="ghost">
+          <Button className="h-10 justify-start gap-3 bg-emerald-50 px-3 text-emerald-900 hover:bg-emerald-100" onClick={openHome} variant="ghost">
             <Home /> <span>Beranda</span>
           </Button>
-          <Button className="h-10 justify-start gap-3 px-3 text-muted-foreground" onClick={scrollToAnalytics} variant="ghost">
+          {/* <Button className="h-10 justify-start gap-3 px-3 text-muted-foreground" onClick={scrollToAnalytics} variant="ghost">
             <Target /> <span>Statistik belajar</span>
-          </Button>
+          </Button> */}
           <Button className="h-10 justify-start gap-3 px-3 text-muted-foreground" onClick={openLibrary} variant="ghost">
-            <Library /> <span>Perpustakaan</span>
-            <Badge className="ml-auto rounded-full bg-emerald-100 text-emerald-800" variant="secondary">{modules.length}</Badge>
+            <Library /> <span>Jurnal &amp; PDF</span>
           </Button>
         </nav>
 
@@ -578,8 +604,15 @@ function App() {
                 <p className="mb-1 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">{activeModule.subtitle.toLocaleUpperCase('en')}</p>
                 <h2 className="font-heading text-3xl font-normal text-emerald-950">{activeModule.title}</h2>
               </div>
-              <Badge className="gap-1.5 bg-white px-3 py-1.5 text-muted-foreground" variant="outline"><BookOpen size={14} /> {activeModule.topics.length} topics</Badge>
+              <Badge className="gap-1.5 bg-white px-3 py-1.5 text-muted-foreground" variant="outline">
+                <BookOpen size={14} /> {activeModule.id === journalLibraryModule.id ? 'PDF & gambar' : `${activeModule.topics.length} topics`}
+              </Badge>
             </div>
+            {activeModule.id === journalLibraryModule.id ? (
+              <Suspense fallback={<div className="rounded-xl border bg-white p-8 text-center text-sm text-muted-foreground">Memuat perpustakaan jurnal...</div>}>
+                <JournalLibraryPage />
+              </Suspense>
+            ) : (
             <Card className="overflow-hidden">
               <CardHeader className="flex flex-row items-center gap-3 space-y-0 border-b bg-white px-4 py-4 sm:px-6">
                 <div className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${moduleToneClasses[activeModule.tone]}`}><ActiveModuleIcon size={19} /></div>
@@ -679,6 +712,7 @@ function App() {
                 </Tabs>
               </CardContent>
             </Card>
+            )}
           </section>
 
           <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">

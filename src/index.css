@@ -99,6 +99,31 @@ button {
   @apply bg-emerald-100 text-emerald-950;
 }
 
+.study-note-jump {
+  animation: study-note-jump 1.8s ease-out;
+  border-radius: 0.25rem;
+}
+
+.study-note-anchored {
+  border-radius: 0.25rem;
+  background-color: var(--study-note-highlight, rgb(253 230 138 / 38%));
+  cursor: help;
+  transition: background-color 150ms ease;
+}
+
+.study-note-anchored:hover {
+  outline: 1px solid rgb(15 23 42 / 12%);
+}
+
+@keyframes study-note-jump {
+  0%, 75% {
+    background-color: rgb(253 230 138 / 70%);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
 .flower-garden {
   pointer-events: none;
   isolation: isolate;
