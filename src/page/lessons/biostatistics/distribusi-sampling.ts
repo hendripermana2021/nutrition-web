@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Distribusi Sampling',
   englishTitle: 'Sampling Distribution',
@@ -18,10 +21,11 @@ const lesson: StudyLesson = {
     'Memahami prinsip Central Limit Theorem.',
     'Membedakan presisi estimasi dari bias penelitian.',
     'Memahami hubungan distribusi sampling dengan confidence interval.',
+    "Menghubungkan ketidakpastian dengan jumlah peserta setiap kategori caregiving dan asumsi sampling.",
   ],
 
   analogy:
-    'Bayangkan sebuah sekolah memiliki 1.000 siswa. Kamu ingin mengetahui rata-rata tinggi badan seluruh siswa, tetapi hanya memiliki waktu untuk mengukur 30 siswa. Kamu memilih 30 siswa secara acak dan mendapatkan rata-rata 155 cm. Kemudian kamu mengulangi proses tersebut dengan sampel baru dan mendapatkan rata-rata 157 cm. Pada pengambilan berikutnya, rata-ratanya 154 cm. Jika proses ini diulang ribuan kali, kumpulan rata-rata tersebut akan membentuk suatu distribusi. Distribusi inilah yang disebut distribusi sampling mean. Setiap titik dalam distribusi tersebut mewakili rata-rata satu kelompok siswa, bukan tinggi badan satu siswa.',
+    "Bayangkan berkali-kali mengambil 10 bola dari keranjang yang sama. Rata-rata pengambilan pertama dan kedua bisa berbeda. Kumpulan rata-rata dari banyak pengambilan adalah distribusi sampling, bukan kumpulan bola asli.",
 
   map: [
     'Tentukan populasi penelitian',
@@ -199,6 +203,19 @@ const lesson: StudyLesson = {
         'Jumlah pengulangan simulasi berbeda dari ukuran sampel. Menambah pengulangan tidak memperkecil standard error teoretis jika ukuran setiap sampel tetap sama.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 1 tesis Ivo Yuliana (2026) menunjukkan kelompok total caregiving 460 non-caregiver, 22 caregiver <7 jam/minggu, dan 32 caregiver ≥7 jam/minggu. Pada caregiving orang tua, kelompok <7 jam/minggu hanya 4 orang. Ukuran sampel total 514 tidak menjamin presisi setiap kategori. Mean tersesuaikan dalam Tabel 1–2 bukan distribusi sampling yang teramati langsung.",
+        "Contoh hipotetis: untuk mean aktivitas fisik dengan SD populasi 4 MET·jam/hari, jika sampel acak sederhana independen berukuran 16, SE mean = 4/√16 = 1. Jika n=64, SE = 4/√64 = 0,5. Meningkatkan n menjadi empat kali lipat memperkecil SE menjadi setengah ketika asumsi yang sama berlaku. SD=4 ini bukan SD yang diperoleh dari tesis.",
+        "Pada studi sebenarnya, mean dari ANCOVA memiliki standard error yang ditentukan model, matriks kovarians, desain sampling dan data, bukan dengan langsung membagi SD keseluruhan dengan akar n. Untuk S3 longitudinal, pengukuran orang yang sama berkorelasi; pertimbangkan model dan SE yang sesuai. Bootstrap jika digunakan perlu menghormati unit sampling, misalnya resampling individu, bukan baris pengukuran independen.",
+        "Rujukan: WHO (2006), bab 4, hlm. 68–71 (variabilitas, standard error dan inferensi); tesis, Tabel 1–2. Bootstrap dan struktur longitudinal merupakan pengayaan.",
+      ],
+      points: [
+        "Latihan: bayangkan dua sampel n=16 dan n=64 dengan SD sama. Jelaskan mana yang umumnya memberi distribusi sampling lebih sempit.",
+        "Latihan kritik: apakah n=4 pada satu kategori dapat memiliki estimasi yang tidak presisi walaupun keseluruhan n=514? Ya; perlu lihat SE/CI per kontras.",
+      ],
+    },
   ],
 
   example:
@@ -217,6 +234,7 @@ const lesson: StudyLesson = {
     'Ukuran sampel 30 bukan batas universal untuk pendekatan normal.',
     'Presisi yang tinggi tidak otomatis menjamin estimasi bebas bias.',
     'Distribusi sampling menjadi dasar confidence interval dan hypothesis testing.',
+    "Sampel besar secara keseluruhan tidak menjamin estimasi kelompok kecil presisi.",
   ],
 
   quiz: {

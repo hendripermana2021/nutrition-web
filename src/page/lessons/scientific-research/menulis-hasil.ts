@@ -19,10 +19,11 @@ export default createStudyLesson({
     'Menyajikan tabel dan grafik secara efektif.',
     'Mengubah output SAS menjadi kalimat akademik.',
     'Memeriksa konsistensi hasil dengan data dan tujuan penelitian.',
+    "Menulis Results dalam bahasa Inggris berdasarkan angka yang benar-benar tercantum di Tabel 2 dan 3 dengan konteks denominator dan p tren.",
   ],
 
   analogy:
-    'Results seperti papan skor pertandingan sepak bola. Papan skor menunjukkan jumlah gol, waktu pertandingan, dan statistik permainan. Namun, papan skor tidak menjelaskan mengapa sebuah tim menang, apakah strategi pelatih berhasil, atau mengapa pemain melakukan kesalahan. Penjelasan tersebut merupakan bagian analisis setelah pertandingan. Begitu juga dalam penelitian: Results menunjukkan fakta yang ditemukan, sedangkan Discussion menjelaskan makna dan kemungkinan penyebabnya.',
+    "Results seperti papan skor pertandingan: tulis apa yang terjadi, hasil dan statistiknya. Jangan menebak mengapa skor itu muncul; penjelasan tersebut milik Discussion.",
 
   map: [
     'Laporkan alur peserta',
@@ -35,6 +36,21 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — keterlacakan angka sebelum menulis",
+      "Studi 1, Tabel 2 total caregiving orang tua/pasangan: mean aktivitas tersesuaikan usia 35,4 (non-caregiver), 34,9 (positif <7 jam/minggu), 37,1 (≥7 jam/minggu) MET·jam/hari; p for trend <0,01. Selisih mean yang dibulatkan 1,7 MET·jam/hari bukan estimate contrast resmi, CI atau p pasangan.",
+      "Studi 2, Tabel 3 laki-laki caregiving orang tua: adjusted proportions skipping breakfast 23,3%, 37,0%, 39,2%, 39,9% menurut kategori 0, positif <7, 7–<21, ≥21 jam/minggu; p for trend=0,02. Selisih tertinggi vs non 16,6 poin persentase, bukan OR dari model.",
+      "Metode Studi 2 menyebut 1.168 peserta; jumlah kategori orang tua Tabel 3 = 1.120. Perlu konfirmasi alur pengecualian, denominator dan kovariat; jangan menebak missing. Judul tabel menyebut adjusted age/sex sedangkan metode menyebut age; gunakan adjusted dalam draft dan klarifikasi model asli sebelum final.",
+      "WHO Basic Epidemiology bab 4: laporkan effect estimate, unit, CI tersedia, denominator dan ketidakpastian. Saat CI tidak dilaporkan, jangan membuatnya. FAO Dietary Assessment §3.6–3.9: pelaporan instrumen diet dan kualitas data mendukung interpretasi."
+    ],
+    [
+      "Latihan S3 — dari tabel ke dua kalimat Results",
+      "Studi 1: “In the total caregiving analysis, the age-adjusted mean physical activity levels were 35.4, 34.9, and 37.1 MET-hours/day among non-caregivers, caregivers providing <7 h/week, and those providing ≥7 h/week, respectively (p for trend <0.01).”",
+      "Studi 2: “Among men, the adjusted proportions of skipping breakfast across the four categories of parental caregiving time were 23.3%, 37.0%, 39.2%, and 39.9%, respectively (p for trend = 0.02).” Sebutkan kategori secara jelas di kalimat sebelumnya/tabel; pastikan denominator final sebelum submission.",
+      "Tabel 1 melaporkan tidak adanya asosiasi asupan yang signifikan secara statistik; tulis “No statistically significant associations with dietary intake were detected in Study 1,” bukan “caregiving did not affect diet.” Tetap laporkan hasil primer yang tidak signifikan.",
+      "Latihan: apakah “men with higher caregiving time were 16.6% more likely to skip breakfast” tepat? Tidak: 16,6 adalah selisih poin persentase adjusted, bukan kenaikan relatif, risiko atau OR. Gunakan angka sumber dan p yang benar.",
+      "Periksa dengan STROBE: peserta per tahap dan outcome, estimasi kasar/adjusted beserta presisi jika tersedia, kategori, penyesuaian dan hasil tambahan. Hasil yang belum tersedia ditandai untuk konfirmasi, bukan diisi dengan angka simulasi."
+    ],
     [
       'Apa Itu Results?',
 
@@ -1105,5 +1121,6 @@ Seluruh data dan angka di atas merupakan ilustrasi pembelajaran, bukan hasil pen
     'Laporkan hasil utama yang signifikan maupun tidak signifikan.',
     'Pisahkan fakta hasil dari kemungkinan mekanisme dan implikasi.',
     'Pastikan angka dalam narasi, tabel, grafik, dan output SAS konsisten.',
+    "Results menyajikan temuan terukur, beserta unit, konteks, denominator, presisi dan jenis uji; penjelasan mekanisme ditempatkan di Discussion.",
   ],
 })

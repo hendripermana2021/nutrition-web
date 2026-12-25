@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Mengenali bias relawan, nonrespons, dan kehilangan tindak lanjut.',
     'Membedakan masalah representasi dan bias asosiasi.',
     'Memahami langkah pencegahan dan batas perbaikan statistik.',
+    "Menilai populasi sumber, kriteria inklusi, dan kemungkinan seleksi pada tesis.",
   ],
-  analogy: 'Bayangkan kamu ingin mengetahui rata-rata nilai seluruh kelas, tetapi hanya bertanya pada siswa yang datang ke bimbingan tambahan. Mereka mungkin berbeda dari siswa lain. Jika kehadiran bimbingan berkaitan dengan nilai, hasilnya bisa menyimpang. Analogi ini mengikuti penjelasan WHO mengenai perbedaan karakteristik orang yang masuk atau bertahan dalam penelitian.',
+  analogy: "Ingin tahu kebiasaan membaca seluruh sekolah, tetapi hanya bertanya pada pengunjung perpustakaan? Hasil mungkin tidak mewakili semua siswa. Perhatikan siapa yang masuk survei dan siapa yang tertinggal.",
   map: [
     'Definisikan populasi sasaran',
     'Periksa sumber dan cara rekrutmen',
@@ -77,12 +78,21 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Studi 1 tesis Ivo Yuliana (2026) hanya menganalisis perempuan ≥60 tahun karena jumlah caregiver laki-laki kecil. Ini membatasi populasi yang dapat menjadi sasaran generalisasi; pembatasan itu sendiri tidak otomatis menyebabkan bias asosiasi pada perempuan. Studi 2 merekrut melalui survei daring dan menganalisis peserta sesuai kriteria serta data yang lengkap.",
+        "Pada survei daring, ketersediaan waktu, akses internet, dan kesehatan mungkin memengaruhi partisipasi. Jika proses seleksi berhubungan dengan paparan dan outcome atau penyebabnya, perbandingan dalam sampel dapat terdistorsi. Tidak semua ketidakrepresentatifan membuat estimasi asosiasi bias.",
+        "Pengayaan S3: buat diagram alur partisipasi, periksa perbedaan peserta dan nonpeserta jika tersedia, serta jumlah data lengkap per model. Metode Studi 2 menyebut 1.168 orang, tetapi kategori orang tua Tabel 3 berjumlah 1.120; alasannya perlu dikonfirmasi, bukan ditebak sebagai dropout. Untuk studi longitudinal, rencanakan retensi dan analisis sensitivitas seleksi (WHO, 2006, bab 3).",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 51–54 (kesalahan dan bias seleksi); hlm. 57–58 (validitas).',
         'FAO. Dietary Assessment (2018). Bab 3, hlm. 61–63 dan Bab 4, hlm. 79–82 (konteks populasi dan pemilihan metode).',
         'Collider dan analisis pembobotan adalah pengayaan metodologi modern; bukan pembahasan formal buku WHO 2006.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -92,6 +102,7 @@ const lesson: StudyLesson = {
     'Tidak semua sampel tidak representatif membiaskan semua estimasi.',
     'Catat nonrespons dan kehilangan tindak lanjut.',
     'Sampel besar atau regresi saja tidak menghapus bias.',
+    "Perbedaan sampel dengan target memengaruhi generalisasi; bias asosiasi memerlukan pemeriksaan mekanisme seleksi.",
   ],
   quiz: {
     question: 'Survei aktivitas fisik seluruh kota hanya dilakukan pada anggota klub olahraga. Masalah paling jelas bagi estimasi proporsi populasi adalah?',

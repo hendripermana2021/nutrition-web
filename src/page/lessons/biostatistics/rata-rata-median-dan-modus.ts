@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Rata-rata, Median, dan Modus',
   englishTitle: 'Mean, Median, and Mode',
@@ -22,10 +25,11 @@ const lesson: StudyLesson = {
     'Membandingkan ukuran pusat antara kelompok penelitian.',
     'Menginterpretasikan ukuran pusat dalam penelitian kesehatan dan gizi.',
     'Mengenali kesalahan umum dalam pelaporan statistik deskriptif.',
+    "Memilih mean, median, atau modus untuk jam caregiving dan membedakan median kategori dari batas klinis.",
   ],
 
   analogy:
-    'Bayangkan lima anak memiliki masing-masing 2, 4, 4, 6, dan 9 buah apel. Jika seluruh apel dikumpulkan dan dibagikan secara merata, setiap anak memperoleh 5 apel. Angka ini merupakan mean. Jika anak-anak diurutkan berdasarkan jumlah apel, anak yang berada tepat di tengah memiliki 4 apel. Angka ini merupakan median. Jumlah apel yang paling sering dimiliki adalah 4, sehingga modusnya juga 4. Jika anak terakhir tiba-tiba memiliki 100 apel, mean akan meningkat secara drastis, tetapi median dan modus tetap 4. Ketiga ukuran tersebut memberikan informasi berbeda mengenai kumpulan data yang sama.',
+    "Bayangkan lima uang saku disusun dari kecil ke besar. Mean adalah hasil membagi total uang secara rata, median uang yang berada di tengah, dan modus jumlah uang yang paling sering muncul. Ketiganya menjawab pertanyaan berbeda.",
 
   map: [
     'Identifikasi jenis variabel',
@@ -386,6 +390,19 @@ const lesson: StudyLesson = {
         'Melaporkan ukuran pusat tanpa informasi penyebaran atau jumlah pengamatan.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Assessment of caregiving) menilai rata-rata jam caregiving per minggu untuk orang tua dan pasangan. Studi 1 menggunakan kategori non-caregiver, <7, dan ≥7 jam/minggu dengan batas 7 jam berdasarkan median caregiver. Studi 2 kategori orang tua adalah non-caregiver, <7, 7–<21 dan ≥21 jam/minggu. Batas tersebut merupakan pengelompokan penelitian, bukan ambang diagnostik atau jaminan risiko meningkat pada jam tertentu.",
+        "Contoh simulasi jam/minggu lima peserta: 0, 0, 7, 14, 49. Mean = 70/5=14 jam; median=7 jam; modus=0 jam. Jika melihat hanya tiga caregiver pada contoh tersebut, median caregiver=14 jam. Ini menunjukkan bahwa median semua peserta dan median di antara caregiver dapat berbeda. Angka ini bukan data peserta atau nilai median tesis.",
+        "Mean asupan dan aktivitas fisik yang dilaporkan dalam Tabel 1–2 merupakan estimasi tersesuaikan. Tidak dapat menghitung median, modus, kuartil, atau distribusi individual dari mean kelompok itu saja. Untuk S3 simpan data jam asli, jelaskan nol yang benar dan data hilang, serta laporkan ukuran pemusatan yang sesuai bentuk distribusi dan tujuan.",
+        "Rujukan: WHO (2006), bab 4, hlm. 67–69; FAO (2018), bab 3.1 dan 3.9; tesis, Assessment of caregiving serta Tabel 1–2.",
+      ],
+      points: [
+        "Latihan SAS: hitung mean dan median jam caregiving untuk semua peserta simulasi dan untuk caregiver saja, lalu jelaskan mengapa berbeda.",
+        "Latihan: apakah median dari 0, 0, 7, 14, 49 adalah nilai median tesis? Tidak; ini data buatan.",
+      ],
+    },
   ],
 
   example:
@@ -412,6 +429,7 @@ const lesson: StudyLesson = {
     'Pencilan perlu diperiksa, bukan otomatis dihapus.',
     'Ukuran pusat yang sama tidak menjamin distribusi yang sama.',
     'Pemilihan ukuran pusat harus mengikuti tujuan penelitian.',
+    "Mean, median dan modus tidak dapat dipertukarkan; definisikan kelompok dan satuan sebelum menghitung.",
   ],
 
   quiz: {

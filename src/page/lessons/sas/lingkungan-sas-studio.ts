@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Lingkungan SAS Studio',
   title: 'Mengenal Lingkungan Kerja SAS Studio',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Membaca pesan NOTE, WARNING, dan ERROR.',
     'Memahami penyimpanan dataset sementara dan permanen.',
     'Memperbaiki kesalahan sederhana dalam program SAS.',
+    "Mengelola program, dataset, log, dan hasil analisis caregiving secara reproducible.",
   ],
 
   analogy:
-    'Bayangkan SAS Studio seperti sebuah dapur. Code Editor adalah buku resep, dataset adalah bahan makanan, tombol Run adalah proses memasak, Results adalah makanan yang dihasilkan, dan Log adalah catatan proses memasak. Jika makanan gagal dibuat, kita dapat membaca catatan tersebut untuk mengetahui penyebabnya.',
+    "Bayangkan meja kerja: editor adalah tempat menulis tugas, Log adalah catatan pemeriksaan, Results adalah hasil, dan Library adalah lemari data.",
 
   map: [
     'Buka SAS Studio',
@@ -152,6 +157,15 @@ const lesson: StudyLesson = {
         'Perbaiki satu masalah, kemudian jalankan kembali.',
         'Pertahankan dataset asli sebelum melakukan transformasi.',
         'Gunakan data fiktif atau anonim ketika berlatih dan membagikan hasil.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana menggunakan SAS 9.4, tetapi dokumen tidak menentukan bahwa antarmuka SAS Studio digunakan. SAS Studio adalah lingkungan belajar yang dapat digunakan untuk menulis dan menjalankan program jika tersedia instalasi/akses SAS.",
+        "Gunakan CARE_RAW simulasi untuk membaca Log: jumlah observasi 20, 5 variabel, dan hasil PROC CONTENTS/PRINT. Log yang tidak menampilkan ERROR belum membuktikan data valid; duplikasi, kode 2 pada outcome dan nilai negatif bisa tetap tersimpan sebagai angka numerik.",
+        "Pengembangan S3: simpan script bernomor langkah, versi input, Log dan tabel keluaran; periksa jumlah observasi di setiap tahap. Hindari menimpa raw. Jika memakai data asli, tentukan lokasi penyimpanan yang disetujui dan jangan mempublikasikan data identitas.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
       ],
     },
   ],
@@ -387,6 +401,43 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-studio",
+      "title": "Mini Lab PhD — Baca Log, struktur, dan hasil",
+      "description": "Jalankan satu program mandiri dan periksa keluaran. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\nproc contents data=care_raw varnum;\nrun;\n\nproc print data=care_raw;\n  var id age care_hours_week activity_mets_h_day skip_breakfast;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "input id age care_hours_week activity_mets_h_day skip_breakfast;",
+          "explanation": "Lima kolom data simulasi. Caregiving dicatat per minggu; aktivitas dalam MET·jam/hari; outcome melewatkan sarapan 0/1."
+        },
+        {
+          "code": "proc contents data=care_raw varnum;",
+          "explanation": "Memeriksa metadata dan urutan variabel."
+        },
+        {
+          "code": "var id age care_hours_week activity_mets_h_day skip_breakfast;",
+          "explanation": "Menentukan kolom yang tampil pada Results."
+        }
+      ],
+      "interpretation": [
+        "Log di SAS seharusnya menunjukkan DATA Step membentuk 20 observasi dan 5 variabel, jika eksekusi berhasil.",
+        "Semua kolom numerik, tetapi kode −2 dan 2 tetap memerlukan pemeriksaan nilai.",
+        "Interpreter website dapat berbeda dari SAS Studio nyata; latihan pembacaan Log mengikuti kemampuan yang tersedia."
+      ],
+      "exercises": [
+        {
+          "title": "Debug kolom",
+          "instruction": "Ubah sementara care_hours_week pada VAR menjadi care_hours_typo dan jalankan, lalu pulihkan.",
+          "expectedResult": "Pada SAS, kolom tidak dikenal menghasilkan pesan error terkait variabel; setelah dipulihkan, PROC PRINT dapat berjalan."
+        },
+        {
+          "title": "Audit keluaran",
+          "instruction": "Catat nama dataset, n baris, daftar variabel dan dua nilai tidak valid.",
+          "expectedResult": "CARE_RAW, 20 baris, lima variabel, durasi −2 dan skip_breakfast=2."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -397,6 +448,7 @@ run;`,
     'Log membantu menemukan kesalahan dan memeriksa keberhasilan program.',
     'Library WORK bersifat sementara.',
     'Selalu periksa Log sebelum menggunakan hasil penelitian.',
+    "Log dan Results harus dibaca bersama; tidak ada error bukan berarti tidak ada masalah kualitas data.",
   ],
 
   quiz: {

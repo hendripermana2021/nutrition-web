@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Nilai-p',
   englishTitle: 'p-values',
@@ -23,10 +26,11 @@ const lesson: StudyLesson = {
     'Menghindari kesalahan interpretasi p-value.',
     'Melaporkan hasil pengujian secara ilmiah.',
     'Menerapkan interpretasi p-value dalam penelitian epidemiologi.',
+    "Membaca p tren, p perbandingan, dan hasil tidak signifikan dalam tabel tesis sesuai hipotesis yang diuji.",
   ],
 
   analogy:
-    'Bayangkan sebuah koin yang dianggap adil. Jika koin dilempar sepuluh kali dan menghasilkan lima gambar serta lima angka, hasil tersebut tidak mengejutkan. Namun, jika seluruh lemparan menghasilkan gambar, kita mulai mempertanyakan apakah koin tersebut benar-benar adil. Nilai-p membantu mengukur seberapa tidak biasa hasil tersebut jika asumsi bahwa koin adil memang benar. Nilai-p yang kecil tidak langsung membuktikan bahwa koin curang, tetapi menunjukkan bahwa hasil pengamatan sulit dijelaskan oleh model koin adil.',
+    "Jika koin adil dilempar berkali-kali, hasil yang sangat tidak biasa membuat kita mempertanyakan model koin adil. P-value mengukur seberapa ekstrem hasil menurut model nol, bukan kemungkinan bahwa hipotesis nol benar.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -312,6 +316,19 @@ const lesson: StudyLesson = {
         'Jangan menggunakan p-value sebagai satu-satunya dasar kesimpulan penelitian.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Pada Tabel 2 tesis Ivo Yuliana (2026), kategori total caregiving memiliki mean aktivitas fisik 35,4; 34,9; dan 37,1 MET·jam/hari (p tren <0,01). P tren menguji tren menurut pengodean kategori pada model regresi yang ditetapkan, bukan bahwa setiap kenaikan kategori meningkatkan mean, semua pasangan berbeda, atau probabilitas H0 benar kurang dari 1%. Pengodean tren asli perlu diperiksa melalui program analisis.",
+        "Tabel 1 melaporkan energi pada kategori caregiving total 1869,9; 1973,1; dan 1808,5 kcal/hari dengan p tren 0,43. Tidak adanya signifikansi pada alpha 0,05 berarti bukti terhadap hipotesis nol tren belum cukup menurut model, bukan bukti pola makan semua kelompok identik. Bandingkan ukuran asosiasi, CI, jumlah peserta, dan kesalahan pengukuran.",
+        "Studi 2 membandingkan perilaku menurut kategori caregiving. Tabel 4 menunjukkan proporsi makan malam larut pada laki-laki 32,2% versus 55,3% dengan p=0,01. Ini nilai p perbandingan dua kelompok yang dilaporkan, berbeda dari uji tren pada Tabel 3. Banyak outcome dan analisis strata dapat meningkatkan kemungkinan temuan positif kebetulan. Jangan membandingkan signifikansi antarjenis kelamin untuk membuktikan interaksi.",
+        "Pengembangan S3: tentukan outcome primer, alpha, kontras dan pendekatan multipel sebelum analisis; laporkan estimasi, CI, p-value dan ketidakpastian. Rujukan: WHO (2006), bab 4, hlm. 69–71; tesis, Statistical analysis dan Tabel 1–4.",
+      ],
+      points: [
+        "Latihan: rumuskan H0 pada uji tren dan H0 pada suatu kontras caregiver versus non-caregiver. Keduanya tidak otomatis identik.",
+        "Catatan kritis: p tren <0,01 pada aktivitas fisik tidak membuktikan caregiving menyebabkan peningkatan aktivitas.",
+      ],
+    },
   ],
 
   example:
@@ -331,6 +348,7 @@ const lesson: StudyLesson = {
     'P-hacking dapat menghasilkan bukti yang menyesatkan.',
     'Laporkan effect size, confidence interval, dan p-value secara bersama.',
     'P-value kecil tidak membuktikan hubungan sebab-akibat.',
+    "P-value dinilai terhadap hipotesis dan model yang spesifik, bukan ukuran besar efek atau bukti kausal.",
   ],
 
   quiz: {

@@ -20,10 +20,11 @@ export default createStudyLesson({
     'Melakukan screening dan deduplikasi artikel.',
     'Mendokumentasikan proses pencarian agar dapat direplikasi.',
     'Menggunakan hasil pencarian untuk menemukan research gap.',
+    "Menyusun strategi pencarian reproducible untuk pertanyaan tentang waktu caregiving, diet dan aktivitas, beserta kriteria seleksi.",
   ],
 
   analogy:
-    'Mencari literatur ilmiah seperti mencari buku di perpustakaan yang memiliki jutaan koleksi. Jika kamu hanya mengatakan ingin mencari buku kesehatan, petugas perpustakaan akan menunjukkan ribuan buku. Namun, jika kamu meminta buku tentang hubungan waktu merawat anggota keluarga dengan kebiasaan makan perempuan lanjut usia, pencarian menjadi lebih terarah. Kata kunci adalah petunjuk pencarian, operator Boolean adalah aturan untuk menggabungkan petunjuk, dan database ilmiah adalah katalog perpustakaan.',
+    "Mencari literatur seperti mencari buku di perpustakaan besar: tulis topik yang dicari, siapkan kata yang bermakna sama, gunakan kategori dan catat rak yang diperiksa. Tidak cukup mengambil buku pertama yang mendukung dugaan kita.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -53,6 +54,21 @@ AND
 (older adults OR elderly OR older women)`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — ubah topik menjadi konsep penelusuran",
+      "Tesis membahas informal caregiving time, dietary habits dan lifestyles di Jepang. Untuk S3, contoh PECO: Population = orang dewasa lanjut usia; Exposure = durasi atau perubahan caregiving; Comparator = tanpa care atau durasi lebih rendah; Outcome = kebiasaan makan atau aktivitas fisik. Ini pertanyaan usulan, belum protokol.",
+      "Kelompok konsep A: caregiver, caregiving, informal care, family care. Kelompok B1: diet, dietary habits, food intake, breakfast, meal timing. Kelompok B2: physical activity, exercise, walking. Cari A AND (B1 OR B2), atau A AND B1 dan A AND B2 secara terpisah; sinonim dihubungkan OR.",
+      "Japan atau older adults dapat dijadikan blok fokus sesudah penelusuran luas. Jangan mewajibkan negara, usia, durasi, outcome, dan desain dalam satu kueri awal jika berisiko melewatkan artikel relevan. Kriteria inklusi tetap diperiksa pada judul, abstrak dan full text.",
+      "WHO Basic Epidemiology bab 3 membantu klasifikasi desain; FAO Dietary Assessment §3.6–3.9 membantu memilih istilah pengukuran dan instrumen. Pilih database sesuai cakupan; PubMed untuk biomedis, basis lain untuk ilmu sosial/gerontologi bila tersedia; catat tanggal, database, exact query, filter, hasil, ekspor dan duplikasi."
+    ],
+    [
+      "Latihan S3 — bangun search log, bukan klaim “semua artikel”",
+      "Mulai dengan dua artikel referensi tesis: Hiyoshi et al. (2023; PMID 36930838) tentang perubahan perilaku kesehatan pada repeated survey Eropa dan Lim et al. (2020; PMID 32215356) tentang stress dan diet pada perempuan caregiver–anak di Detroit. Keduanya berbeda paparan/populasi; ini seed articles, bukan hasil screening sistematis.",
+      "Uji apakah kueri luas menangkap artikel yang relevan sebagai pemeriksaan sensitivitas awal. Jika tidak, telaah sinonim, indexing dan kriteria. Seed yang konteksnya tidak sesuai boleh tetap menjadi literatur latar, bukan studi inklusi utama.",
+      "Kriteria awal: studi manusia, informal caregiver, paparan durasi/intensitas atau status caregiving dengan outcome diet/aktivitas yang terdefinisi; desain dan batas tahun/bahasa ditentukan berdasarkan pertanyaan, bukan berdasarkan hasil signifikan.",
+      "Catat exact query dan N hasil pada saat benar-benar dijalankan. Lakukan deduplikasi lalu screening judul/abstrak dan full text, catat alasan eksklusi. Referensi yang belum diverifikasi jangan dianggap bukti. Lembar log praktik tersedia di academic-practice/worksheet.md.",
+      "Jawaban: penelitian S3 bisa fokus Jepang, tetapi pencarian global juga berguna untuk membandingkan mekanisme, ukuran dan konteks. Jangan membuat angka jumlah temuan atau PRISMA tanpa pencarian sendiri."
+    ],
     [
       'Apa Itu Scientific Literature Search?',
 
@@ -1433,5 +1449,6 @@ Jumlah artikel pada simulasi screening bukan hasil pencarian database yang seben
     'Catat strategi, tanggal pencarian, filter, dan jumlah hasil aktual.',
     'Evaluasi kualitas artikel, bukan hanya relevansi judulnya.',
     'Literature search yang baik menjadi fondasi untuk menemukan research gap dan menyusun penelitian.',
+    "Strategi pencarian harus dapat diulang, sensitif terhadap sinonim, dan transparan mengenai cakupan serta seleksi.",
   ],
 })

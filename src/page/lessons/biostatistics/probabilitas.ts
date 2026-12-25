@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Probabilitas',
   englishTitle: 'Probability',
@@ -25,10 +28,11 @@ const lesson: StudyLesson = {
     'Membedakan probabilitas, risiko, dan odds.',
     'Memahami Law of Large Numbers.',
     'Menerapkan probabilitas dalam penelitian epidemiologi.',
+    "Membedakan probabilitas bersyarat, proporsi potong lintang, odds, dan risiko kejadian baru.",
   ],
 
   analogy:
-    'Bayangkan sebuah kotak berisi 100 bola, terdiri dari 30 bola merah dan 70 bola biru. Jika satu bola diambil secara acak, probabilitas memperoleh bola merah adalah 30%. Namun, kita tidak dapat memastikan warna bola yang akan diambil berikutnya. Jika pengambilan dilakukan berulang kali dengan mengembalikan bola ke dalam kotak, proporsi bola merah yang diperoleh cenderung mendekati 30% ketika jumlah percobaan semakin besar. Probabilitas membantu kita memahami ketidakpastian suatu kejadian, bukan memastikan hasil setiap percobaan.',
+    "Dalam kotak ada 30 bola merah dan 70 bola biru. Probabilitas mengambil merah adalah 30 dari 100. Jika hanya melihat sebuah kompartemen tertentu, penyebutnya berubah. Konteks pembanding menentukan probabilitas.",
 
   map: [
     'Definisikan eksperimen',
@@ -363,6 +367,19 @@ const lesson: StudyLesson = {
         'Probabilitas yang diperoleh dari suatu populasi belum tentu berlaku untuk populasi lain atau setiap individu.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 3 tesis Ivo Yuliana (2026) melaporkan proporsi tersesuaikan melewatkan sarapan pada laki-laki non-caregiver 23,3% dibanding caregiver orang tua ≥21 jam/minggu 39,9%. Ini prevalensi/perilaku teramati melalui estimasi model pada survei, bukan probabilitas munculnya kebiasaan baru selama 12 bulan. Angka tersebut tidak dapat langsung dipakai sebagai frekuensi mentah atau peluang bersyarat terbalik.",
+        "Contoh simulasi konsisten dengan modul kategorik: 100 caregiver jam tinggi, 35 melewatkan sarapan (65 tidak); 100 non-caregiver, 25 melewatkan sarapan (75 tidak). P(melewatkan sarapan | care tinggi)=35/100=0,35; P(care tinggi | melewatkan sarapan)=35/60≈0,583; P(melewatkan sarapan)=60/200=0,30; P(care tinggi dan melewatkan sarapan)=35/200=0,175. Odds perilaku pada care tinggi=35/65≈0,538. Ini probabilitas empiris sampel hipotetis, bukan estimasi dari tesis.",
+        "Untuk S3 kohort, tentukan peserta bebas outcome saat baseline dan periode follow-up; probabilitas kejadian baru dapat diartikan sebagai risiko 12 bulan jika status outcome dapat diukur dengan tepat dan penanganan censoring/missing sesuai. Risiko berbeda dari odds dan prevalensi potong lintang. Bias sampling membatasi generalisasi probabilitas ke populasi.",
+        "Rujukan: WHO (2006), bab 2 (ukuran frekuensi/perbandingan), bab 4 (inferensi); tesis, Tabel 3. Aturan probabilitas bersyarat merupakan pengayaan matematika.",
+      ],
+      points: [
+        "Latihan: P(melewatkan sarapan | care tinggi) tidak sama dengan P(care tinggi | melewatkan sarapan). Tuliskan pembilang dan penyebut masing-masing.",
+        "Latihan SAS: pada tabel hipotetis, PROC FREQ dengan WEIGHT count menampilkan persentase baris, kolom, dan total.",
+      ],
+    },
   ],
 
   example:
@@ -387,6 +404,7 @@ const lesson: StudyLesson = {
     'Ukuran sampel besar tidak otomatis menghilangkan bias.',
     'Probabilitas populasi tidak selalu sama dengan risiko individu.',
     'Asosiasi probabilitas tidak otomatis menunjukkan kausalitas.',
+    "Probabilitas bersyarat bergantung pada kelompok acuan; proporsi potong lintang bukan risiko kejadian baru.",
   ],
 
   quiz: {

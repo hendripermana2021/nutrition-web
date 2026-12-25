@@ -12,8 +12,9 @@ const lesson: StudyLesson = {
     'Menghitung insidensi kumulatif dan laju insidensi.',
     'Memahami pembilang, penyebut, dan person-time.',
     'Menjelaskan hubungan frekuensi dan durasi kondisi.',
+    "Membedakan proporsi perilaku yang dilaporkan tesis dari kejadian baru pada penelitian longitudinal.",
   ],
-  analogy: 'Bayangkan sebuah kotak berisi bola. Bola yang sudah ada saat kamu memotret kotak menggambarkan prevalensi. Bola baru yang masuk menggambarkan insidensi; bola yang keluar menggambarkan pemulihan atau keluar dari populasi. Jika bola bertahan lama, isi kotak bisa banyak walaupun bola baru yang masuk sedikit. Ini menyederhanakan konsep Gambar 2.2–2.3 buku WHO tentang durasi dan kasus baru.',
+  analogy: "Kolam berisi ikan menggambarkan prevalensi: berapa ikan ada saat ini. Ikan baru yang masuk selama suatu periode menggambarkan insidensi. Banyak ikan di kolam juga dipengaruhi ikan yang keluar.",
   map: [
     'Tentukan definisi kondisi dan populasi',
     'Pisahkan kasus yang ada dan baru',
@@ -64,10 +65,19 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 4 tesis Ivo Yuliana (2026) melaporkan proporsi makan malam larut pada keseluruhan caregiver pasangan 44,2%, dibanding 27,1% pada non-caregiver (p = 0,01). Angka merupakan proporsi tersesuaikan yang dilaporkan dari survei, bukan jumlah kasus mentah, probabilitas kejadian baru, atau laju per orang-tahun.",
+        "Perilaku makan tidak sama dengan diagnosis penyakit. Gunakan istilah proporsi perilaku atau prevalensi hanya jika definisi kondisi dan periode memenuhi konsep prevalensi. Jangan mengalikan proporsi tersesuaikan dengan n untuk menebak jumlah kasus; estimasi model bukan proporsi kasar.",
+        "Pengayaan S3: tetapkan apakah outcome adalah kejadian pertama makan tidak teratur, perubahan frekuensi, atau diagnosis kesehatan. Untuk risiko kejadian baru, identifikasi kelompok bebas outcome pada baseline, ukur follow-up, dan tentukan penyebut berisiko. Jika outcome dapat berulang, definisikan episode dan ukuran yang sesuai (WHO, 2006, bab 2).",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 2, hlm. 17–22, terutama Gambar 2.2 dan 2.3 (prevalensi, insidensi, durasi dan person-time).',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -77,6 +87,7 @@ const lesson: StudyLesson = {
     'Insidensi kumulatif menghitung risiko kejadian baru selama periode.',
     'Laju insidensi memakai person-time.',
     'Durasi memengaruhi prevalensi.',
+    "Proporsi tersesuaikan dari studi potong lintang tidak sama dengan risiko atau laju insidensi.",
   ],
   quiz: {
     question: '400 orang bebas kondisi pada awal studi, 20 menjadi kasus dalam satu tahun, seluruhnya memiliki status akhir. Berapa insidensi kumulatif?',

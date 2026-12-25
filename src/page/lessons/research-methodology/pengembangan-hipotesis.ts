@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Pengembangan Hipotesis',
   englishTitle: 'Hypothesis Development',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Membedakan hipotesis berarah dan tidak berarah.',
     'Memahami cara membaca hasil pengujian hipotesis.',
     'Mengetahui mengapa hasil penelitian tidak selalu sesuai dugaan.',
+    "Menyusun hipotesis nol dan alternatif yang sesuai outcome primer serta ukuran asosiasi.",
   ],
 
   analogy:
-    'Hipotesis seperti menebak apakah besok akan hujan. Kamu mungkin menduga besok hujan karena langit mendung. Namun, dugaan itu belum tentu benar. Kamu perlu melihat data cuaca untuk memeriksanya. Dalam penelitian, hipotesis juga merupakan dugaan awal yang harus diuji menggunakan data, bukan dipaksakan agar selalu benar.',
+    "Hipotesis seperti dugaan sebelum membuka hasil pertandingan. Kita menyebutkan dugaan dan aturan penilaiannya dahulu, lalu melihat bukti, bukan mengubah dugaan setelah mengetahui hasil.",
 
   map: [
     '1. Apa itu hipotesis?',
@@ -176,6 +180,18 @@ const lesson: StudyLesson = {
         caption: 'Contoh topik penelitian tentang kebiasaan sarapan.',
       },
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Tabel 3) melaporkan proporsi melewatkan sarapan 23,3% pada laki-laki non-caregiver dan 39,9% pada caregiver orang tua ≥21 jam/minggu (p tren 0,02). Temuan ini memungkinkan hipotesis lanjutan, tetapi tidak menyatakan risiko kejadian baru atau menetapkan efek kausal.",
+        "Usulan S3: uji perbandingan risiko 12 bulan munculnya kebiasaan melewatkan sarapan pada dewasa bebas outcome saat baseline, antara caregiver orang tua ≥21 jam/minggu dan non-caregiver. H0: RR = 1; Ha: RR ≠ 1, pada ukuran asosiasi dan model yang didefinisikan sebelumnya. Perkiraan arah dapat positif, namun gunakan uji dua sisi jika sesuai rencana.",
+        "Laporkan estimasi RR, selisih risiko, CI 95% dan p-value. Tetapkan outcome utama sebelum analisis; banyak outcome atau subkelompok menambah kesempatan munculnya hasil signifikan kebetulan. Tidak menolak H0 bukan berarti membuktikan kedua kelompok sama. Hipotesis eksploratif hasil penelusuran data perlu dibedakan dari uji konfirmatori.",
+        "Rujukan: tesis, Statistical analysis dan Tabel 3; WHO (2006), bab 4, hlm. 69–71 (inferensi, CI, pengujian hipotesis dan power).",
+      ],
+      points: [
+        "Latihan S3: tuliskan H0 dan Ha untuk RR, kemudian untuk selisih risiko. Jelaskan mengapa p tren berbeda dari uji perbandingan dua kategori.",
+      ],
+    },
   ],
 
   example:
@@ -190,6 +206,7 @@ const lesson: StudyLesson = {
     'Hipotesis harus spesifik dan menggunakan variabel yang dapat diukur.',
     'Nilai p tidak membuktikan bahwa suatu hipotesis benar atau salah secara mutlak.',
     'Hasil tidak signifikan bukan bukti pasti bahwa tidak ada efek.',
+    "Hipotesis yang tepat mengikuti ukuran outcome dan analisis; p-value bukan ukuran besar efek atau kepastian kausal.",
   ],
 
   quiz: {

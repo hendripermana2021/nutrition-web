@@ -15,10 +15,11 @@ export default createStudyLesson({
     'Membandingkan dan menyatukan temuan dari berbagai penelitian.',
     'Mengidentifikasi research gap dan membangun kerangka penelitian.',
     'Menulis tinjauan pustaka menggunakan bahasa akademik.',
+    "Menyusun sintesis literatur yang menghubungkan keterbatasan tesis dengan pertanyaan longitudinal yang masih perlu divalidasi.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin menyusun sebuah puzzle besar. Setiap artikel ilmiah merupakan satu potongan puzzle yang membawa informasi berbeda. Ada potongan yang saling melengkapi, ada yang terlihat bertentangan, dan ada bagian yang masih kosong. Tugas peneliti adalah menyusun potongan-potongan tersebut hingga terlihat gambaran yang lebih utuh dan menemukan bagian yang masih perlu diteliti.',
+    "Menyusun tinjauan pustaka seperti membuat fondasi rumah. Batu yang banyak belum tentu membuat rumah kuat; pilih bukti yang relevan, periksa kualitasnya dan jelaskan bagaimana bukti itu saling menopang.",
 
   map: [
     'Tentukan fokus penelitian',
@@ -69,6 +70,20 @@ AND
 OR "elderly")`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — membangun dasar S3 dari bukti",
+      "Tesis membahas durasi caregiving, diet dan lifestyle; tidak semua studi caregiver mengukur waktu care. Kelompokkan bukti berdasarkan (1) definisi caregiver dan waktu, (2) instrumen diet/aktivitas, (3) desain, perubahan dalam individu dan bias.",
+      "Hiyoshi et al. 2023 (PMID 36930838), yang tercantum pada referensi tesis, memakai pengukuran longitudinal perilaku kesehatan dan konteks pemberian care di Eropa. Lim et al. 2020 (PMID 32215356) memakai analisis baseline pada perempuan caregiver–anak di Detroit, paparan chronic stress dan kebiasaan makan. Keduanya adalah referensi pembanding, bukan bukti langsung durasi care dan aktivitas kuantitatif pada lansia Jepang.",
+      "WHO Basic Epidemiology bab 3–4 membantu menilai desain, confounding, variasi statistik; FAO Dietary Assessment §3.6–3.9 membantu membedakan error pengukuran, validitas, reproduksibilitas dan prosedur kualitas. Catat sumber instrumen dan definisi outcome, bukan hanya kesimpulan artikel.",
+      "Keterbatasan potong lintang tesis mendukung kandidat gap temporal. Adanya studi longitudinal di literatur berarti jangan mengklaim belum ada studi seperti ini; uji pertanyaan khusus dengan penelusuran terkini dan full text."
+    ],
+    [
+      "Capstone 2 — dari matriks bukti ke alasan penelitian",
+      "Mulai dengan pertanyaan PECO dari modul 1. Cari konsep (caregiver OR informal care OR caregiving) AND (physical activity OR dietary habits OR food intake), lalu buat fokus Jepang dan lansia. Padukan MeSH dengan kata bebas di PubMed, cek kueri dan catat jumlah hasil aktual. Rujuk paket Academic Writing untuk latihan penelusuran.",
+      "Matriks: penulis/tahun, negara/populasi, desain, paparan/satuan, outcome/instrumen, estimasi/CI, risiko bias, relevansi. Isi artikel Hiyoshi dan Lim dari abstrak terverifikasi, baca full text sebelum menyimpulkan detail.",
+      "Draft sintesis: “Cross-sectional findings cannot establish whether changes in caregiving time precede changes in lifestyle behaviors. Longitudinal studies in different caregiver populations provide useful context, but the specific measures and population relevant to older Japanese women require further assessment.” Tambahkan sitasi artikel yang sudah dinilai.",
+      "Latihan: rumuskan satu keterbatasan tesis dan satu gap kandidat. Jawaban: temporality terbatas; kandidat menilai perubahan durasi care sampai bulan 6 dan aktivitas bulan 12. Status novelty dan feasibilitas masih perlu diperiksa."
+    ],
     [
       '1. Apa itu tinjauan pustaka?',
       'Tinjauan pustaka adalah proses mengumpulkan, memahami, mengevaluasi, dan menyatukan informasi ilmiah yang berkaitan dengan topik penelitian. Bagian ini membantu peneliti memahami perkembangan pengetahuan dalam bidang yang sedang dipelajari.',
@@ -479,5 +494,6 @@ OR "elderly")`,
     'Research gap harus didukung penelusuran literatur yang memadai.',
     'Setiap klaim ilmiah perlu memiliki sumber yang sesuai.',
     'Hubungkan hasil tinjauan pustaka dengan kerangka dan tujuan penelitian.',
+    "Literature review menghubungkan bukti, kualitas, dan relevansi untuk membangun alasan penelitian yang bisa diuji, bukan membuktikan gap dengan asumsi.",
   ],
 })

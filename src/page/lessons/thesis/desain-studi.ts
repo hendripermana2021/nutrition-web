@@ -13,10 +13,11 @@ export default createStudyLesson({
     'Memahami cara kerja potong lintang, kohort, kasus-kontrol, dan uji intervensi.',
     'Memilih desain berdasarkan tujuan, urutan waktu, dan ketersediaan data.',
     'Mengenali keterbatasan dan potensi bias setiap desain.',
+    "Memilih desain repeated-measure longitudinal yang sesuai dengan estimand, temporality, kelayakan dan etika penelitian.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin mengetahui mengapa sebuah tanaman layu. Kamu bisa memotretnya hari ini, mengamati pertumbuhannya selama satu bulan, mencari tahu riwayat perawatannya, atau memberikan jumlah air yang berbeda pada beberapa tanaman dan membandingkan hasilnya. Pertanyaannya hampir sama, tetapi cara mencari jawabannya berbeda. Begitulah cara kerja desain studi.',
+    "Cross-sectional seperti satu foto kegiatan hari ini. Kohort seperti album beberapa foto dari orang yang sama. Foto berurutan membantu mengetahui perubahan, tetapi belum selalu menjelaskan penyebabnya.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -29,6 +30,20 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — bedakan sumber kohort dari desain analisis",
+      "Studi 1 berasal dari Toon Health Study, suatu studi kohort, tetapi analisis tesis pada 514 perempuan usia ≥60 yang ikut 2015–2018 adalah cross-sectional. Sumber data kohort tidak otomatis membuat semua analisis longitudinal.",
+      "Studi 2 survei web Januari–Februari 2025 (usia 21–69); data berasal dari kuesioner self-report dan item lifestyle kategorik. Analisis terpisah, bukan follow-up Studi 1.",
+      "WHO Basic Epidemiology bab 3 membahas desain dan keterbatasan urutan waktu, bias seleksi, informasi serta confounding. FAO Dietary Assessment §3.6–3.9 menekankan kesalahan pengukuran serta perbandingan pengukuran diet yang konsisten.",
+      "Kandidat S3 kohort prospektif atau analisis kohort yang telah memiliki pengukuran berulang sesuai waktu. Jangan mengasumsikan Toon Health Study memiliki seluruh variabel/kunjungan yang diinginkan. Cek izin, data dictionary, ethics, recruitment, kebutuhan sampel dan beban responden."
+    ],
+    [
+      "Capstone 4 — rancang tiga kunjungan",
+      "Bulan 0 (baseline): verifikasi usia/eligibilitas, definisi care, Care0, PA0, diet dan kandidat kovariat baseline. Bulan 6: Care6 dengan instrumen dan periode rujukan sama; PA6/diet6 jika tersedia untuk deskripsi dan rencana sekunder. Bulan 12: ukur PA12 primer dan diet bila direncanakan.",
+      "Paparan ΔCare=Care6−Care0 telah diukur sebelum PA12; outcome model PA12 dengan adjustment PA0. Ini menunjukkan urutan pengukuran yang lebih baik, tetapi exposure selama interval dan health change dapat saling memengaruhi dan residual confounding tetap mungkin.",
+      "Buat rencana rekrutmen/retensi dan status follow-up. Target populasi adalah peserta baseline yang memenuhi syarat, bukan hanya yang menyelesaikan kunjungan. Catat eligibility, non-response, perubahan status care, keluar studi dan alasan. Tinjau kebutuhan ukuran sampel berdasarkan effect size relevan, variasi serta attrition, bukan memakai n tesis otomatis.",
+      "Latihan: apakah mengganti desain menjadi longitudinal cukup untuk mengklaim sebab-akibat? Tidak. Evaluasi urutan, kualitas pengukuran, confounding time-varying, attrition dan asumsi model; desain usulan perlu persetujuan supervisor dan etik."
+    ],
     [
       '1. Apa itu desain studi?',
       'Desain studi adalah rencana penelitian yang menjelaskan siapa yang akan diteliti, informasi apa yang dikumpulkan, kapan pengukuran dilakukan, dan bagaimana kelompok dibandingkan.',
@@ -248,5 +263,6 @@ export default createStudyLesson({
     'Hubungan statistik belum tentu menunjukkan hubungan sebab-akibat.',
     'Kualitas pengukuran sama pentingnya dengan pemilihan desain.',
     'Desain yang baik harus sesuai secara ilmiah, dapat dilaksanakan, dan memenuhi prinsip etika.',
+    "Desain mengikuti estimand dan waktu pengukuran; verifikasi ketersediaan data serta kelayakan sebelum menjanjikan follow-up.",
   ],
 })

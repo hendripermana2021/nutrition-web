@@ -14,10 +14,11 @@ export default createStudyLesson({
     'Menyajikan tabel, grafik, dan hasil statistik secara ilmiah.',
     'Menjaga konsistensi, sitasi, serta integritas akademik.',
     'Melakukan pemeriksaan akhir sebelum menyerahkan tesis.',
+    "Menyusun kerangka tesis S3 berdasarkan pertanyaan, protokol, codebook, SAP, hasil nyata dan audit integritas akademik.",
   ],
 
   analogy:
-    'Bayangkan kamu sedang menceritakan perjalanan mendaki gunung. Kamu perlu menjelaskan mengapa memilih gunung tersebut, jalur yang digunakan, apa yang ditemukan selama perjalanan, dan pelajaran yang diperoleh. Tesis memiliki alur serupa. Pembaca perlu memahami alasan penelitian dilakukan, bagaimana penelitian dijalankan, apa yang ditemukan, dan apa arti temuan tersebut.',
+    "Menulis tesis seperti membuat laporan perjalanan dari awal hingga tujuan. Pembaca harus tahu alasan perjalanan, rute yang dipilih, apa yang benar-benar ditemukan dan apa yang masih belum diketahui. Jangan mengarang tempat yang belum dikunjungi.",
 
   map: [
     'Susun kerangka penulisan',
@@ -31,6 +32,21 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — susun alur argumentasi yang konsisten",
+      "Tesis Ivo Yuliana, Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults (2026), menyusun pendahuluan, metode, hasil, discussion, references, tabel dan abstrak. Dua studi cross-sectional dipisahkan. Hal ini membantu pembaca membedakan pengukuran kuantitatif diet/aktivitas lansia dalam Studi 1 dari item kategorik survei web Studi 2.",
+      "Introduction: pentingnya caregiver dan lifestyle, bukti terdahulu, kandidat gap yang telah divalidasi, tujuan. Methods: desain, populasi/setting, etik, instrumen/satuan/waktu, estimand, adjustment, missing dan sensitivitas. Results: alur peserta, deskripsi, estimasi dan CI, tabel. Discussion: temuan, literatur pembanding, penjelasan alternatif, strengths/limitations dan implikasi.",
+      "WHO Basic Epidemiology bab 3–4 memberi dasar pelaporan sesuai desain dan ketidakpastian; FAO Dietary Assessment §3.6–3.9 membantu pelaporan validity dan quality control; gunakan pedoman reporting yang relevan serta ketentuan universitas/jurnal. Ikuti integritas sitasi, privasi dan etik.",
+      "Pada revisi manuskrip tesis S2, verifikasi denominator web metode 1.168 vs Tabel 3 1.120 dan kovariat yang digunakan; jangan mengarang alur peserta, CI atau kode. Pastikan p tren tidak terbaca sebagai p pairwise."
+    ],
+    [
+      "Capstone 10 — rancang proposal S3 yang siap didiskusikan",
+      "Judul usulan, bukan judul penelitian final: “Changes in family caregiving time and subsequent physical activity among older Japanese women: a longitudinal study”. Proposal menuliskan future tense atau proposed methods; hasilnya masih kosong.",
+      "Isi proposal: PECO dan tujuan; literature matrix dan gap kandidat; DAG; desain tiga kunjungan 0/6/12; definisi care0/care6/delta_care_7/PA0/PA12; feasibility, ukuran sampel/retensi, ethics dan data management; SAP yang ditandai draft sebelum analisis.",
+      "Siapkan tabel kosong: flow baseline→6→12 bulan (N dan alasan), karakteristik baseline/missing, distribusi ΔCare, model primer β per +7 jam/minggu (CI dan N), sensitivitas. Jangan gunakan angka latihan sebagai hasil longitudinal; hanya gunakan simulasi untuk demonstrasi metode di lampiran jika diberi label jelas.",
+      "Latihan audit akhir: cocokkan satu kalimat tujuan dengan exposure/outcome di Methods, model SAP dan tabel. Jika pertanyaan longitudinal tetapi data hanya cross-sectional, ubah desain atau pertanyaan dengan supervisor, jangan memaksakan model.",
+      "Workbook Kesiapan S3 menyatukan output sepuluh modul. Proposal, gap, instrumen, data dan etik belum final; diskusikan dengan supervisor."
+    ],
     [
       '1. Apa sebenarnya sebuah tesis?',
       'Tesis adalah karya ilmiah yang menunjukkan kemampuan mahasiswa dalam mengidentifikasi masalah, memahami penelitian sebelumnya, menggunakan metode ilmiah, menganalisis data, dan menarik kesimpulan berdasarkan bukti.',
@@ -371,5 +387,6 @@ export default createStudyLesson({
     'Setiap klaim ilmiah harus didukung data atau sumber yang sesuai.',
     'Kesimpulan harus sejalan dengan desain dan hasil penelitian.',
     'Periksa kembali angka, istilah, sitasi, tabel, serta format sebelum penyerahan.',
+    "Tesis yang baik menjawab satu pertanyaan dengan metode dan hasil yang konsisten, transparan, dapat diaudit, serta tidak melampaui bukti.",
   ],
 })

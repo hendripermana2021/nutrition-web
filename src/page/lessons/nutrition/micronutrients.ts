@@ -1,6 +1,9 @@
 
 import type { CoreLesson } from '../lessonTypes'
 
+// Dasar pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 bersifat hipotesis, bukan hasil tesis atau kesimpulan kausal.
+
 const lesson: CoreLesson = {
   topic: 'Micronutrients',
   title: 'Mikronutrien: Vitamin dan Mineral',
@@ -17,10 +20,11 @@ const lesson: CoreLesson = {
     'Memahami konsep bioavailability serta faktor yang memengaruhi penyerapan mikronutrien.',
     'Menjelaskan dampak kekurangan (deficiency) dan kelebihan (toxicity) mikronutrien terhadap kesehatan.',
     'Menerapkan prinsip keberagaman pangan untuk membantu memenuhi kebutuhan mikronutrien sehari-hari.',
+    "Membedakan konsumsi kelompok pangan, estimasi asupan mikronutrien, dan defisiensi yang dinilai dengan indikator sesuai.",
   ],
 
   analogy:
-    'Bayangkan tubuh manusia seperti sebuah pabrik yang beroperasi selama 24 jam. Karbohidrat dan lemak menyediakan bahan bakar untuk menjalankan mesin, sedangkan protein menyediakan bahan untuk membangun dan memperbaiki bagian-bagian pabrik. Lalu, siapa yang mengatur agar semuanya bekerja dengan benar? Di sinilah vitamin dan mineral berperan. Vitamin dapat dianalogikan sebagai petugas yang membantu berbagai proses produksi berjalan sesuai prosedur. Mineral dapat dianalogikan sebagai bahan konstruksi, komponen mesin, dan pengatur sistem kelistrikan. Misalnya, zat besi berperan dalam pengangkutan oksigen, kalsium membantu pembentukan struktur tulang dan kontraksi otot, sedangkan vitamin B membantu reaksi metabolisme energi. Bayangkan jika sebuah pabrik memiliki banyak bahan bakar, tetapi tidak memiliki komponen mesin yang diperlukan. Pabrik tersebut tetap tidak dapat bekerja secara optimal. Begitu pula tubuh manusia: memiliki cukup kalori belum tentu berarti seluruh kebutuhan zat gizinya terpenuhi.',
+    "Tubuh seperti sebuah sepeda motor. Bahan bakar memberi tenaga, tetapi baut kecil dan rem tetap diperlukan agar motor berfungsi. Vitamin dan mineral seperti komponen kecil yang membantu proses tubuh berjalan. Kalori yang cukup belum menjamin semua komponen kecil itu tersedia.",
 
   sections: [
     {
@@ -304,10 +308,18 @@ const lesson: CoreLesson = {
         "WHO (2006, hlm. 8–9) menggunakan pencegahan kekurangan yodium melalui iodisasi garam sebagai contoh epidemiologi kesehatan masyarakat. Contoh ini tidak berarti seluruh pembahasan fisiologi vitamin dan mineral bersumber dari buku tersebut.",
       ],
     },
+    {
+      title: "13. Penerapan tesis S2 dan pengembangan S3: mikronutrien",
+      paragraphs: [
+        "Pada Toon Health Study, tesis Ivo Yuliana (2026, Metode dan Tabel 1) memperkirakan konsumsi kelompok pangan menggunakan FFQ satu minggu. Kelompok pangan seperti ikan, buah dan sayuran dilaporkan dalam gram per hari. Tidak ditemukan asosiasi asupan yang signifikan dengan waktu caregiving.",
+        "Ikan dan sayuran dapat menjadi sumber berbagai mikronutrien, tetapi gram ikan atau sayuran bukan langsung jumlah vitamin atau mineral. Untuk menghitung asupan zat gizi diperlukan data komposisi pangan yang sesuai, termasuk jenis makanan dan porsi. Estimasi asupan juga bukan diagnosis defisiensi (FAO, 2018, bab 3).",
+        "Pengembangan S3 (usulan): teliti apakah perubahan jam caregiving berkaitan dengan perubahan estimasi asupan zat besi atau vitamin tertentu. Tentukan zat gizi berdasarkan hipotesis, gunakan pengukuran diet berulang dan, jika relevan, biomarker yang tepat. Tesis S2 tidak membuktikan bahwa caregiver mengalami defisiensi mikronutrien.",
+      ],
+    },
   ],
 
   example:
-    'Kasus pembelajaran: Seorang mahasiswa memiliki kebiasaan makan nasi dan mi hampir setiap hari. Ia jarang mengonsumsi sayuran, buah, ikan, telur, maupun sumber protein lainnya. Meskipun jumlah kalori yang dikonsumsinya mungkin mencukupi, variasi mikronutrien dalam makanannya relatif terbatas. Dalam jangka panjang, pola makan seperti ini dapat meningkatkan risiko kekurangan beberapa vitamin dan mineral. Salah satu perbaikan yang dapat dilakukan adalah menambahkan sumber protein, sayuran beragam, dan buah-buahan ke dalam pola makan sehari-hari. Sebagai contoh, kombinasi tempe, sayur, dan jambu biji dapat menyediakan berbagai zat gizi sekaligus meningkatkan penyerapan zat besi non-heme melalui vitamin C. Namun, kecukupan mikronutrien secara keseluruhan tetap perlu dinilai berdasarkan keseluruhan pola makan dan kebutuhan individu.',
+    "Contoh ilustratif: dua caregiver melaporkan konsumsi ikan 70 gram per hari. Jenis ikan dan cara pengolahannya dapat berbeda, sehingga kandungan vitamin atau mineral yang dikonsumsi belum tentu sama. Data komposisi pangan membantu memperkirakan asupan; penilaian status tubuh memerlukan informasi tambahan.",
 
   takeaways: [
     'Mikronutrien terdiri atas vitamin dan mineral yang dibutuhkan dalam jumlah relatif kecil, tetapi sangat penting untuk berbagai fungsi fisiologis.',
@@ -318,6 +330,7 @@ const lesson: CoreLesson = {
     'Kekurangan mikronutrien dapat terjadi meskipun asupan kalori seseorang sudah mencukupi. Kondisi ini dikenal sebagai hidden hunger.',
     'Kelebihan mikronutrien juga dapat membahayakan kesehatan, khususnya ketika suplemen dosis tinggi digunakan tanpa indikasi.',
     'Keberagaman makanan merupakan salah satu strategi utama untuk membantu memenuhi kebutuhan vitamin dan mineral.',
+    "Data kelompok pangan pada tesis S2 dapat menjadi titik awal hipotesis mikronutrien, bukan bukti defisiensi.",
   ],
 
   references: [

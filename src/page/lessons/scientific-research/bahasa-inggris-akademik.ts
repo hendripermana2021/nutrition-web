@@ -16,10 +16,11 @@ export default createStudyLesson({
     'Mengubah hasil analisis statistik menjadi kalimat akademik.',
     'Menulis paragraf ilmiah yang jelas dan terstruktur.',
     'Mengenali dan memperbaiki kesalahan umum dalam penulisan akademik.',
+    "Menulis empat kalimat akademik sederhana dari tesis dengan tense, hedging, satuan dan bahasa asosiasi yang tepat.",
   ],
 
   analogy:
-    'Bahasa Inggris akademik seperti memberikan petunjuk jalan kepada seseorang. Jika kamu mengatakan "Jalannya agak jauh, belok di dekat tempat itu", orang tersebut mungkin kebingungan. Namun, jika kamu mengatakan "Berjalanlah 200 meter, kemudian belok kiri di depan rumah sakit", orang tersebut dapat memahami petunjuk dengan tepat. Penulisan ilmiah bekerja dengan prinsip yang sama: pembaca harus mengetahui siapa yang diteliti, apa yang diukur, bagaimana penelitian dilakukan, dan apa hasilnya, tanpa harus menebak maksud peneliti.',
+    "Menulis bahasa Inggris ilmiah seperti memberi petunjuk jalan: gunakan tujuan, arah dan jarak yang jelas. Tidak perlu kata yang sulit. Pembaca harus tahu siapa yang diteliti, apa yang diukur, hasilnya dan seberapa yakin kita terhadap kesimpulannya.",
 
   map: [
     'Pahami gagasan',
@@ -31,6 +32,22 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — bahasa Inggris yang sesuai bukti",
+      "Background (present): Family caregiving may be associated with changes in daily health behaviors. Artinya hubungan mungkin ada; kalimat umum tetap membutuhkan referensi yang relevan.",
+      "Objective (past): We examined the association between caregiving time and dietary habits and lifestyles in Japanese adults. Gunakan examined/assessed untuk penelitian yang telah selesai.",
+      "Methods (past): A cross-sectional analysis included 514 women aged 60 years or older from the Toon Health Study. Caregiving time was assessed in hours per week. Physical activity was expressed in MET-hours per day. Definisi ini khusus Studi 1.",
+      "Results (past): In the total caregiving analysis, the age-adjusted mean physical activity was 37.1 MET-hours/day in the ≥7 h/week group and 35.4 MET-hours/day among non-caregivers (p for trend < 0.01). Tabel 2 menunjukkan p tren, bukan p perbandingan dua kelompok.",
+      "Discussion (hedging): Caregiving-related tasks may partly explain this association. However, the cross-sectional design precludes causal inference. May, might, could, dan suggests menunjukkan tingkat kepastian; jangan gunakan proved atau caused untuk hasil potong lintang."
+    ],
+    [
+      "Latihan S3 — koreksi kalimat, bukan sekadar grammar",
+      "1. Kalimat kurang tepat: “Caregiving caused women to exercise more.” Contoh perbaikan: “Longer caregiving time was associated with higher total physical activity among older women.” Total physical activity tidak sama dengan exercise.",
+      "2. “Breakfast skipping rose by 16.6%.” Perbaikan: “The adjusted proportion of breakfast skipping was 16.6 percentage points higher in the ≥21 h/week group than among non-caregivers.” Angka 39.9% − 23.3% berasal dari laki-laki, caregiving orang tua, Tabel 3. Sebutkan konteks ini dalam paragraf.",
+      "3. “There was no association because p > 0.05.” Perbaikan: “No statistically significant association was detected.” Jika CI tersedia, jelaskan presisinya. Tidak signifikan bukan bukti kesetaraan.",
+      "4. Praktik: tulis ulang 4 kalimat Introduction, Methods, Results, Discussion tanpa kata caused. Gunakan simple past untuk metode/hasil, present untuk pengetahuan umum, dan hedging untuk interpretasi; konsistensi lebih penting daripada aturan tense yang kaku.",
+      "Gunakan WHO Basic Epidemiology bab 4 untuk membedakan estimasi, presisi dan nilai-p, serta FAO Dietary Assessment §3.6–3.9 untuk bahasa tentang measurement error dan validity."
+    ],
     [
       '1. Apa Itu Academic English?',
 
@@ -1056,5 +1073,6 @@ Seluruh angka dalam contoh ini merupakan data simulasi untuk pembelajaran, bukan
     'Results menjelaskan temuan, Discussion menjelaskan makna, dan Conclusion merangkum jawaban penelitian.',
     'Jangan membuat kesimpulan yang melebihi kekuatan bukti.',
     'Kemampuan Academic English berkembang melalui latihan membaca, menulis, dan menyunting.',
+    "Academic English yang baik memakai kata sederhana dan tepat: association, adjusted estimate, uncertainty, limitation, bukan klaim yang lebih kuat dari desain.",
   ],
 })

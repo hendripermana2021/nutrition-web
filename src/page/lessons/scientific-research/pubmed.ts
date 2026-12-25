@@ -21,10 +21,11 @@ export default createStudyLesson({
     'Menemukan artikel melalui Similar Articles dan citation searching.',
     'Menyimpan dan mengelola referensi penelitian.',
     'Menerapkan PubMed pada pertanyaan penelitian tesis.',
+    "Menyusun dan memeriksa kueri PubMed berbasis MeSH dan title/abstract untuk caregiver, diet dan aktivitas fisik.",
   ],
 
   analogy:
-    'PubMed seperti katalog perpustakaan rumah sakit yang sangat besar. Kamu dapat mencari buku melalui judul yang ditulis penulis, nama penulis, atau kategori topik yang diberikan oleh petugas perpustakaan. Kata kunci berfungsi seperti informasi pada sampul buku, sedangkan MeSH seperti label kategori yang ditempelkan oleh pustakawan. Dengan menggunakan keduanya, kamu dapat menemukan koleksi yang lebih lengkap meskipun setiap penulis menggunakan istilah yang berbeda.',
+    "PubMed seperti katalog perpustakaan dengan dua jalan: cari kata yang ditulis pada sampul atau cari label topik pustakawan. Kata kunci menangkap istilah penulis, MeSH membantu menemukan tema yang sama, dan keduanya sebaiknya digunakan bersama.",
 
   map: [
     'Tentukan research question',
@@ -57,6 +58,20 @@ AND
 )`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — kueri PubMed yang bisa dicoba",
+      "Referensi NLM PubMed User Guide (https://pubmed.ncbi.nlm.nih.gov/help/): tag [MeSH Terms] mencari istilah terindeks, [tiab] mencari title/abstract dan bidang terkait. Istilah bertag membatasi pencarian dibanding kata tanpa tag; gabungkan karena artikel baru bisa belum diberi MeSH.",
+      "Blok A: (\"Caregivers\"[MeSH Terms] OR caregiv*[tiab] OR \"informal care\"[tiab] OR \"family care\"[tiab]). Blok B: (\"Feeding Behavior\"[MeSH Terms] OR diet*[tiab] OR \"dietary habits\"[tiab] OR meal*[tiab] OR breakfast[tiab]). Blok C: (\"Motor Activity\"[MeSH Terms] OR \"physical activity\"[tiab] OR exercise[tiab] OR walking[tiab]).",
+      "Kueri luas A AND (B OR C), atau jalankan A AND B serta A AND C sendiri. Tambahkan (Japan[MeSH Terms] OR Japan*[tiab]) hanya sebagai pencarian fokus Jepang, bukan syarat semua penelusuran. Query teks lengkap tersedia di academic-practice/pubmed_queries.txt.",
+      "Jangan gunakan filter full text, free full text, usia atau jenis artikel terlalu dini bila tinjauan ingin komprehensif. Filter dapat melewatkan studi yang belum terindeks atau tidak tersedia gratis. Pastikan istilah MeSH, phrase dan wildcard bekerja melalui Advanced Search → History → Search Details."
+    ],
+    [
+      "Latihan S3 — dari PMID ke pencarian topik",
+      "Buka https://pubmed.ncbi.nlm.nih.gov/36930838/ dan https://pubmed.ncbi.nlm.nih.gov/32215356/. Catat penulis, tahun, DOI/PMID, populasi, paparan, outcome dan desain dari abstrak. Jangan menyamakan caregiver status atau stress dengan durasi caregiving.",
+      "Masukkan kueri A AND B, A AND C dan versi Jepang. Periksa Search Details untuk warning, ekspansi istilah dan hasil aktual. Jika kueri tidak menemukan seed, perluas sinonim dan cek apakah seed memang memenuhi kriteria.",
+      "Gunakan Show Index/MeSH Database untuk memeriksa istilah; cek riwayat query dan simpan strategi, tanggal, jumlah hasil dan ekspor sitasi ke pengelola referensi. Jangan mengandalkan ingatan terhadap History karena riwayat dapat kedaluwarsa.",
+      "Latihan jawaban: OR memperluas istilah dalam konsep; AND mengharuskan konsep bertemu. Contoh query bukan pencarian sistematis yang sudah dilakukan. Jumlah hasil tidak ditentukan di muka dan berubah seiring pembaruan database."
+    ],
     [
       'Apa Itu PubMed?',
 
@@ -1317,5 +1332,6 @@ Research gap harus didasarkan pada hasil sintesis bukti, bukan pada dugaan bahwa
     'Simpan query, tanggal, hasil, dan identitas artikel yang sebenarnya.',
     'Baca sumber lengkap sebelum mengambil kesimpulan terperinci.',
     'Artikel yang tersedia di PubMed tetap memerlukan critical appraisal.',
+    "Gabungkan MeSH dan kata bebas; simpan query aktual dan jumlah hasil agar pencarian bisa direplikasi.",
   ],
 })

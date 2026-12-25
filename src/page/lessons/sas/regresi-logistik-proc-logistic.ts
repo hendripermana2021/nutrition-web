@@ -16,10 +16,11 @@ const lesson: StudyLesson = {
     'Menentukan event dan kategori referensi.',
     'Memahami penggunaan PROC LOGISTIC.',
     'Menafsirkan koefisien, odds ratio, dan confidence interval.',
+    "Membedakan odds, probabilitas, event dan reference category pada indikator kebiasaan sarapan.",
   ],
 
   analogy:
-    'Bayangkan sebuah aplikasi yang memperkirakan kemungkinan seseorang membawa payung. Ketika langit cerah, kemungkinannya rendah. Ketika awan semakin gelap, kemungkinannya meningkat. Namun, kemungkinan tersebut tidak pernah kurang dari 0% atau lebih dari 100%. Regresi logistik bekerja dengan cara serupa, yaitu memperkirakan probabilitas berdasarkan informasi yang tersedia.',
+    "Bayangkan ingin mengetahui apakah murid melewatkan sarapan: jawabannya ya atau tidak, bukan nilai dari 0 sampai 100. Regresi logistik membandingkan odds jawaban ya di kelompok berbeda. Odds 2 dari 3 artinya dua kejadian dibanding tiga bukan kejadian, bukan 2/3 peluang.",
 
   map: [
     'Tentukan outcome biner',
@@ -200,6 +201,18 @@ Odds Ratio = exp(b1)`,
         'Evaluasi kalibrasi dan diskriminasi model.',
         'Regresi logistik tidak otomatis membuktikan kausalitas.',
       ],
+    },
+    {
+      "title": "Penerapan tesis S2: luaran kebiasaan makan biner",
+      "paragraphs": [
+        "Studi 2 tesis Ivo Yuliana memakai survei web orang dewasa 21–69 tahun. Pada laki-laki, tabel melewatkan sarapan melaporkan persentase tersesuaikan 23,3% pada non-caregiver orang tua dan 39,9% pada ≥21 jam/minggu, dengan p tren 0,02. Analisis tesis dilaporkan menggunakan ANCOVA/regresi tren, bukan model PROC LOGISTIC ini. Jangan menghitung OR tersesuaikan dari angka agregat tersebut.",
+        "Lab memanfaatkan dataset sintetis tiga kategori yang mengikuti ambang Studi 1. Ini hanya contoh metode untuk pengembangan S3: perancang perlu mendefinisikan item sarapan, periode, kode event, kovariat, dan ambang paparan sesuai desain Studi 2 atau penelitian baru."
+      ],
+      "points": [
+        "EVENT=1 memilih melewatkan sarapan sebagai kejadian; REF=0 memilih non-caregiver sebagai pembanding.",
+        "Odds grup 0 = 2/3, grup 1 = 2/3, grup 2 = 3/3. OR kasar 1,00 dan 1,50 dibanding grup 0.",
+        "OR 1,50 berarti odds 50% lebih tinggi, bukan probabilitas 50% lebih tinggi; proporsi ya 40% versus 50%. Interval sangat lebar; analisis asosiasi, bukan sebab-akibat."
+      ]
     },
   ],
 
@@ -566,6 +579,48 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-logistic",
+      "title": "Lab tesis: caregiver dan melewatkan sarapan",
+      "description": "Contoh logistic regression kategorikal tanpa kovariat pada sampel latihan kecil.",
+      "initialCode": "/* Data sintetis; bukan data individu tesis. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* ID 3 adalah duplikat identik yang sudah diaudit pada latihan. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc logistic data=care_clean;\n  class care_group(ref='0') / param=ref;\n  model skip_breakfast(event='1') = care_group;\nrun;",
+      "codeExplanations": [
+        {
+          "code": "CLASS care_group(ref='0') / param=ref;",
+          "explanation": "Menetapkan non-caregiver sebagai referensi dan parameterisasi indikator."
+        },
+        {
+          "code": "MODEL skip_breakfast(event='1') = care_group;",
+          "explanation": "Model log odds untuk kejadian ya (1)."
+        },
+        {
+          "code": "Odds Ratio Estimates",
+          "explanation": "Baca odds ratio setiap kategori vs referensi, beserta interval kepercayaan Wald."
+        }
+      ],
+      "interpretation": [
+        "Complete cases N=16, kejadian=7. Grup 0: 2 ya/3 tidak; grup 1: 2/3; grup 2: 3/3.",
+        "OR grup 1 vs 0=1,00; OR grup 2 vs 0=1,50 (Wald CI 95% sekitar 0,136–16,54). Sangat tidak presisi.",
+        "Tidak ada kesimpulan kausal. Model ini bukan metode yang dilaporkan tesis; tidak cukup ukuran sampel untuk menambah banyak kovariat."
+      ],
+      "exercises": [
+        {
+          "title": "Bandingkan odds dan proporsi",
+          "instruction": "Hitung OR grup 2 vs 0 dan persentase ya.",
+          "expectedResult": "OR=1,50; persentase 50% vs 40% (selisih 10 poin persentase)."
+        },
+        {
+          "title": "Ubah event",
+          "instruction": "Ganti EVENT menjadi 0.",
+          "expectedResult": "OR grup 2 vs 0 menjadi 1/1,50≈0,667; arah kejadian berbalik."
+        },
+        {
+          "title": "Ganti referensi",
+          "instruction": "Ganti REF menjadi 2.",
+          "expectedResult": "OR grup 0 dan 1 terhadap 2 masing-masing sekitar 0,667."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -578,6 +633,7 @@ run;`,
     'Odds ratio bukan perubahan langsung probabilitas.',
     'Periksa confidence interval, konvergensi, dan kualitas model.',
     'Asosiasi tidak otomatis menunjukkan sebab-akibat.',
+    "Pastikan event dan referensi; OR tidak sama dengan risk/prevalence ratio, terutama bila outcome umum.",
   ],
 
   quiz: {

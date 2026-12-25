@@ -16,10 +16,11 @@ const lesson: StudyLesson = {
     'Memahami fungsi NWAY, _TYPE_, dan _FREQ_.',
     'Menyimpan statistik ke dataset baru.',
     'Menghindari kesalahan dalam agregasi data.',
+    "Membuat dataset ringkasan kategori caregiving untuk tabel deskriptif dan memeriksa _FREQ_ versus N.",
   ],
 
   analogy:
-    'Bayangkan sebuah sekolah memiliki 300 siswa dari 10 kelas. Kepala sekolah tidak ingin membaca seluruh nilai siswa satu per satu. Ia membutuhkan tabel berisi nama kelas, jumlah siswa, dan rata-rata nilai setiap kelas. PROC SUMMARY bekerja seperti membuat tabel rekap tersebut dari seluruh data siswa.',
+    "Seperti membuat rekap nilai per kelas: dari daftar semua siswa, buat satu baris untuk setiap kelas. Jumlah siswa di kelas tidak sama dengan jumlah siswa yang mengikuti ujian. Rekap sangat praktis, tetapi tidak lagi berisi nilai per orang.",
 
   map: [
     'Siapkan data individu',
@@ -179,6 +180,18 @@ run;`,
         'Gunakan jumlah nilai valid sebagai bobot ketika menggabungkan rata-rata kelompok.',
         'Jangan menggantikan data individu dengan data agregat jika analisis membutuhkan variasi individu.',
       ],
+    },
+    {
+      "title": "Penerapan tesis S2: menyiapkan tabel deskriptif",
+      "paragraphs": [
+        "Dalam Studi 1 Ivo Yuliana, tiga kategori caregiving membantu menyajikan ukuran aktivitas dalam tabel. PROC SUMMARY merupakan cara membuat dataset ringkasan kasar yang dapat dicetak atau divisualisasikan. Ini adalah latihan baru, bukan sintaks asli tesis.",
+        "FAO Dietary Assessment bab 3–4 mendukung pencatatan karakteristik pengukuran; WHO Basic Epidemiology bab 3–4 menekankan pembacaan denominators dan konteks desain. Rekap tidak menggantikan data individu untuk ANCOVA."
+      ],
+      "points": [
+        "NWAY hanya mempertahankan tingkat kombinasi kategori paling rinci. Dengan satu CLASS, _TYPE_=1.",
+        "_FREQ_ menghitung observasi dalam kelompok, termasuk aktivitas missing; N menghitung aktivitas valid.",
+        "Kelompok ≥7 jam punya 6 peserta tetapi hanya 5 nilai aktivitas; jangan melaporkan mean berdasarkan 6 observasi."
+      ]
     },
   ],
 
@@ -525,6 +538,56 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-summary",
+      "title": "Lab tesis: membuat tabel ringkasan aktivitas",
+      "description": "Buat tiga baris ringkasan dari data bersih dan audit jumlah peserta.",
+      "initialCode": "/* Data sintetis; bukan data individu tesis. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* ID 3 adalah duplikat identik yang sudah diaudit pada latihan. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc summary data=care_clean nway;\n  class care_group;\n  var activity_mets_h_day;\n  output out=care_activity_summary\n    n=n_activity nmiss=nmiss_activity\n    mean=mean_activity std=sd_activity;\nrun;\nproc print data=care_activity_summary;\nrun;",
+      "codeExplanations": [
+        {
+          "code": "NWAY",
+          "explanation": "Hanya kombinasi kategori paling rinci, bukan subtotal keseluruhan."
+        },
+        {
+          "code": "CLASS care_group;",
+          "explanation": "Mengelompokkan menurut kategori caregiving."
+        },
+        {
+          "code": "OUTPUT OUT=care_activity_summary",
+          "explanation": "Menyimpan hasil sebagai dataset SAS baru."
+        },
+        {
+          "code": "N= N_activity NMISS= NMISS_activity",
+          "explanation": "Membedakan nilai valid dan nilai hilang di setiap kelompok."
+        },
+        {
+          "code": "_FREQ_",
+          "explanation": "Jumlah baris input di kategori tersebut, bukan jumlah valid outcome."
+        }
+      ],
+      "interpretation": [
+        "Tiga baris: grup 0, 1, 2; _TYPE_=1.",
+        "_FREQ_=6, 5, 6; n_activity=6, 5, 5; nmiss_activity=0, 0, 1.",
+        "Mean aktivitas 35,33; 34,80; 37,60. Dua individu dengan kategori missing tidak masuk rekap default."
+      ],
+      "exercises": [
+        {
+          "title": "Hapus NWAY",
+          "instruction": "Jalankan tanpa NWAY.",
+          "expectedResult": "Muncul tambahan ringkasan keseluruhan (_TYPE_=0) untuk 17 baris berkategori valid; N aktivitas=16."
+        },
+        {
+          "title": "Bandingkan N dengan _FREQ_",
+          "instruction": "Lihat kelompok 2.",
+          "expectedResult": "_FREQ_=6 tetapi N=5 karena satu outcome missing."
+        },
+        {
+          "title": "Tabel laporan",
+          "instruction": "Buat judul kolom dengan unit.",
+          "expectedResult": "Mean aktivitas (MET·jam/hari), SD, N valid, NMISS."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -537,6 +600,7 @@ run;`,
     'OUTPUT menyimpan statistik ke dataset baru.',
     'Rata-rata gabungan harus mempertimbangkan jumlah nilai valid.',
     'Data agregat tidak selalu dapat menggantikan data individu.',
+    "Dataset rekap memudahkan tabel, tetapi tetap simpan data individu, N valid dan informasi missing.",
   ],
 
   quiz: {

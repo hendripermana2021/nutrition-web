@@ -14,10 +14,11 @@ export default createStudyLesson({
     'Mengenali informasi yang seharusnya terdapat pada setiap bagian artikel.',
     'Memeriksa konsistensi antara tujuan, metode, hasil, dan kesimpulan.',
     'Memilih panduan pelaporan yang sesuai dengan desain penelitian.',
+    "Menghubungkan pertanyaan, variabel, metode, hasil dan pembahasan dari dua studi S2 menjadi kerangka artikel yang konsisten.",
   ],
 
   analogy:
-    'Bayangkan seorang detektif sedang menyelidiki sebuah misteri. Pertama, ia menjelaskan masalah yang ingin diselesaikan (Introduction). Kemudian, ia menjelaskan bagaimana bukti dikumpulkan (Methods). Setelah itu, ia menunjukkan bukti yang ditemukan (Results). Terakhir, ia menjelaskan arti bukti tersebut, kemungkinan penjelasan lain, serta hal yang masih belum diketahui (Discussion). Artikel ilmiah bekerja dengan cara yang hampir sama.',
+    "Artikel ilmiah seperti laporan penyelidikan. Introduction menjelaskan misteri yang ingin dijawab, Methods memperlihatkan cara mencari bukti, Results memaparkan bukti, dan Discussion menjelaskan maknanya serta apa yang belum dapat dipastikan.",
 
   map: [
     'Title — Penelitian tentang apa?',
@@ -37,6 +38,21 @@ Discussion    = What does it mean?
 Conclusion    = What can we conclude?`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — satu pertanyaan, dua studi terpisah",
+      "Tesis Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, mempunyai dua analisis potong lintang yang ditulis dalam satu tesis. Studi 1: 514 perempuan ≥60 tahun, Toon Health Study 2015–2018. Studi 2: survei web Januari–Februari 2025, metode menyebut 1.168 peserta usia 21–69. Jangan gabungkan N keduanya sebagai satu sampel.",
+      "Introduction: jelaskan mengapa waktu caregiving mungkin berhubungan dengan perilaku sehari-hari, apa bukti terdahulu, pertanyaan yang belum pasti dan tujuan. Hindari menyatakan belum ada penelitian tanpa pencarian terdokumentasi.",
+      "Methods: jelaskan desain cross-sectional, populasi, instrumen, satuan, kategori, metode penyesuaian dan etik. Studi 1 memakai FFQ satu minggu dan JALSPAQ; studi 2 menggunakan item perilaku kategorik pada survei web. ANCOVA dan regresi tren dilaporkan; jangan menggantinya dengan metode lain hanya untuk memperindah naskah.",
+      "Results: sajikan Tabel 1–2 (Studi 1) terpisah dari Tabel 3–4 (Studi 2); Discussion: bandingkan bukti, kemungkinan penjelasan, bias, generalisasi dan agenda longitudinal. WHO Basic Epidemiology bab 3–4 memberi dasar desain dan interpretasi; FAO Dietary Assessment §3.6–3.9 memberi dasar pelaporan kesalahan ukur dan kualitas."
+    ],
+    [
+      "Latihan S3 — buat kerangka IMRaD untuk satu artikel",
+      "Pilih Studi 1 sebagai contoh artikel latihan: “Caregiving time and physical activity among older Japanese women: a cross-sectional analysis”. Judul ini usulan pembelajaran, bukan judul publikasi aktual.",
+      "Introduction: Why? What is uncertain about caregiving time and physical activity? Methods: Who, where, when, how were caregiving time and physical activity measured, and how were estimates adjusted?",
+      "Results: tulis jumlah peserta, kategori durasi dan mean aktivitas adjusted berdasarkan Tabel 2. Discussion: jelaskan bahwa aktivitas total bukan hanya olahraga, bahas potensi reverse causation dan keterbatasan generalisasi.",
+      "Audit menggunakan STROBE cross-sectional, panduan pelaporan observasional (https://www.strobe-statement.org/download/strobe-checklist-cross-sectional-studies-pdf). Periksa peserta per tahap, data hilang, estimate/CI dan alasan penyesuaian. STROBE adalah panduan pelaporan, bukan skor validitas. Jika CI atau alur peserta tidak tersedia, tandai untuk dikonfirmasi.",
+      "Jawaban inti: pertanyaan Introduction harus benar-benar dijawab oleh Methods dan Results; Discussion tidak boleh memperkenalkan hasil baru."
+    ],
     [
       'Mengapa artikel ilmiah membutuhkan struktur?',
 
@@ -184,5 +200,6 @@ Conclusion    = What can we conclude?`,
     'Conclusion harus menjawab tujuan tanpa melampaui bukti.',
     'Semua bagian artikel harus terhubung secara logis.',
     'Artikel ilmiah yang baik bukan hanya menarik, tetapi transparan dan dapat diperiksa.',
+    "IMRaD membangun alur bukti yang dapat diperiksa, bukan sekadar urutan heading; laporkan masing-masing studi sesuai desain.",
   ],
 })

@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Proses Penelitian Ilmiah',
   englishTitle: 'Scientific Research Process',
@@ -13,10 +16,11 @@ const lesson: StudyLesson = {
     'Memahami mengapa penelitian membutuhkan rencana yang jelas.',
     'Mengetahui cara mengumpulkan dan menganalisis data.',
     'Memahami pentingnya kejujuran dan keselamatan peserta penelitian.',
+    "Menerjemahkan keterbatasan penelitian S2 menjadi protokol penelitian lanjutan yang dapat direplikasi.",
   ],
 
   analogy:
-    'Penelitian ilmiah seperti mencari tahu mengapa tanaman di halaman sekolah tidak tumbuh dengan baik. Kita mulai dengan mengamati masalah, mencari informasi, membuat dugaan, mencoba cara yang sesuai, mencatat hasil, lalu menyimpulkan apa yang kita pelajari. Kita tidak boleh langsung mengatakan bahwa tanaman kekurangan air sebelum memeriksanya.',
+    "Penelitian seperti perjalanan: pilih tujuan, cari rute, siapkan alat, catat perjalanan, lalu periksa apakah sampai. Jangan mengubah tujuan diam-diam setelah melihat hasil.",
 
   map: [
     '1. Menemukan masalah',
@@ -180,6 +184,18 @@ const lesson: StudyLesson = {
         caption: 'Hasil penelitian dapat disampaikan melalui laporan dan presentasi.',
       },
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) meneliti hubungan caregiving time dengan dietary habits dan lifestyles. Studi 1 menganalisis data potong lintang Toon Health Study pada 514 perempuan Jepang usia ≥60 tahun (2015–2018); Studi 2 melaporkan 1.168 orang usia 21–69 tahun melalui survei daring (Januari–Februari 2025). Metode meliputi kuesioner, penilaian diet dan aktivitas, serta ANCOVA dan regresi tren memakai SAS 9.4. Kedua analisis tidak menetapkan arah sebab-akibat.",
+        "Langkah S3 (usulan, bukan protokol yang sudah disetujui): mulai dengan tinjauan literatur mengenai caregiving dan kebiasaan sarapan; rumuskan apakah jam caregiving awal berasosiasi dengan kemunculan kebiasaan melewatkan sarapan selama 12 bulan; tentukan outcome, paparan, pembanding, dan kerangka kausal. Rekrut peserta bebas outcome pada awal studi apabila ingin mengukur insidensi.",
+        "Buat protokol sebelum rekrutmen, persetujuan etik, data dictionary, rencana analisis statistik (SAP), uji instrumen, prosedur pengendalian kualitas, dan rencana menangani data hilang. Selama analisis simpan versi dataset, program SAS, dan log. Laporkan hasil termasuk hasil yang tidak signifikan, keterbatasan, serta penyimpangan protokol.",
+        "Rujukan: tesis, Metode–Diskusi; WHO Basic Epidemiology (2006), bab 3 (desain dan etika), bab 4 (analisis), bab 11 (perencanaan penelitian); FAO Dietary Assessment (2018), bab 3–4 (mutu data dan pemilihan metode).",
+      ],
+      points: [
+        "Latihan S3: tulis satu pertanyaan, satu outcome primer, satu desain, dan sumber data; lanjutkan menjadi protokol singkat.",
+      ],
+    },
   ],
 
   example:
@@ -194,6 +210,7 @@ const lesson: StudyLesson = {
     'Analisis membantu menemukan makna dari data.',
     'Kesimpulan harus sesuai dengan bukti, termasuk ketika hasil tidak sesuai dugaan.',
     'Hasil penelitian perlu dilaporkan agar dapat dipelajari orang lain.',
+    "Penelitian berawal dari pertanyaan, bukan dari mencari hasil signifikan; setiap keputusan perlu dapat ditelusuri.",
   ],
 
   quiz: {

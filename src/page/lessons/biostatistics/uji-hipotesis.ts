@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Uji Hipotesis',
   englishTitle: 'Hypothesis Testing',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Memahami kesalahan tipe I dan tipe II.',
     'Memahami statistical power dan faktor yang memengaruhinya.',
     'Menafsirkan hasil pengujian secara tepat.',
+    "Merumuskan H0/Ha sesuai uji tren tesis dan estimand longitudinal S3.",
   ],
 
   analogy:
-    'Bayangkan sebuah alarm kebakaran. Kondisi awal yang kita anggap adalah tidak ada kebakaran. Jika alarm berbunyi, kita memiliki alasan untuk mencurigai adanya kebakaran. Namun, alarm bisa berbunyi karena asap masakan, atau gagal berbunyi ketika benar-benar terjadi kebakaran. Uji hipotesis bekerja dengan prinsip serupa: mengambil keputusan berdasarkan bukti yang tersedia, meskipun masih terdapat kemungkinan kesalahan.',
+    "Sebelum melihat hasil lomba, tentukan dugaan awal, pertanyaan, dan aturan penilaian. Uji hipotesis memeriksa seberapa tidak cocok data dengan dugaan awal berdasarkan aturan tersebut; bukan memastikan dugaan benar atau salah mutlak.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -223,10 +227,23 @@ const lesson: StudyLesson = {
         'Mengabaikan ukuran efek, interval kepercayaan, bias, dan kualitas desain penelitian.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Statistical analysis) melaporkan ANCOVA dan model regresi linear untuk uji tren pada kategori caregiving, dengan uji dua sisi dan alpha 0,05. Pada Tabel 2, aktivitas fisik total caregiving memiliki p tren <0,01, sedangkan Tabel 1 asupan energi total memiliki p tren 0,43. H0 uji tren adalah koefisien tren nol pada pengodean kategori yang ditentukan, bukan H0 semua pasangan mean sama. Pengodean tren asli perlu dilihat pada program SAS.",
+        "Contoh hipotesis lanjutan S3: pada orang dewasa yang awalnya tidak memiliki kebiasaan melewatkan sarapan, bandingkan risiko 12 bulan antara caregiver orang tua ≥21 jam/minggu dan non-caregiver. Jika estimand RR yang ditetapkan, H0: RR=1, Ha: RR≠1. Jika estimand risk difference, H0: RD=0. Tetapkan outcome, populasi analisis, alpha dan ukuran efek sebelum melihat hasil; pilih desain dan model sesuai pertanyaan.",
+        "Uji hipotetis dengan data simulasi dua kelompok mean aktivitas 35 dan 37, SD 4 dan n=40 masing-masing menghasilkan Welch t≈2,236, df=78, p≈0,028 dan CI 95% selisih≈0,22–3,78 MET·jam/hari. Tidak menolak H0 pada hasil yang tidak signifikan bukan bukti kesamaan semua kelompok. Menolak H0 juga tidak membuktikan kausalitas. Perhatikan perancu, bias, multiple testing, serta relevansi praktis.",
+        "Rujukan: WHO (2006), bab 4, hlm. 69–74 (CI, hipotesis, power dan t-test); tesis, Metode dan Tabel 1–3. Pertanyaan longitudinal dan angka uji-t adalah ilustrasi, bukan hasil S2.",
+      ],
+      points: [
+        "Latihan: tulis H0 untuk kontras mean dua kategori, uji tren kategori, dan RR pada kohort. Apakah hipotesisnya sama?",
+        "Gunakan alpha, ukuran efek dan ketidakpastian yang direncanakan; jangan mengubah hipotesis setelah melihat p-value.",
+      ],
+    },
   ],
 
   example:
-    'Seorang peneliti membandingkan aktivitas fisik perempuan lanjut usia berdasarkan durasi caregiving. Kelompok caregiving pendek memiliki rata-rata aktivitas fisik 60 menit per hari, sedangkan kelompok caregiving panjang memiliki rata-rata 45 menit. Selisih yang ditemukan adalah 15 menit dengan interval kepercayaan 95% antara 5 dan 25 menit serta p-value sekitar 0,003. Pada alpha 0,05, hipotesis nol ditolak. Hasil tersebut memberikan bukti adanya perbedaan aktivitas fisik, tetapi peneliti tetap perlu mempertimbangkan faktor perancu sebelum membuat kesimpulan sebab-akibat.',
+    'Dalam contoh hipotetis, seorang peneliti membandingkan aktivitas fisik perempuan lanjut usia berdasarkan durasi caregiving. Kelompok caregiving pendek memiliki rata-rata aktivitas fisik 60 menit per hari, sedangkan kelompok caregiving panjang memiliki rata-rata 45 menit. Selisih yang ditemukan adalah 15 menit dengan interval kepercayaan 95% antara 5 dan 25 menit serta p-value sekitar 0,003. Pada alpha 0,05, hipotesis nol ditolak. Hasil tersebut memberikan bukti adanya perbedaan aktivitas fisik, tetapi peneliti tetap perlu mempertimbangkan faktor perancu sebelum membuat kesimpulan sebab-akibat.',
 
   takeaways: [
     'Uji hipotesis membantu mengambil keputusan berdasarkan bukti statistik.',
@@ -240,6 +257,7 @@ const lesson: StudyLesson = {
     'Tidak signifikan bukan berarti tidak ada efek.',
     'Signifikansi statistik tidak sama dengan kepentingan praktis.',
     'Ukuran efek dan confidence interval perlu dilaporkan.',
+    "H0 harus sesuai pertanyaan dan skala estimasi; p tren, p kontras dan p omnibus menjawab pertanyaan berbeda.",
   ],
 
   quiz: {

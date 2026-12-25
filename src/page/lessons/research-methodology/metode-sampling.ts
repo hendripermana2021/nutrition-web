@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Metode Sampling',
   englishTitle: 'Sampling Methods',
@@ -14,10 +17,11 @@ const lesson: StudyLesson = {
     'Mengenali beberapa cara memilih sampel.',
     'Memahami mengapa sampel harus dipilih dengan tepat.',
     'Mengetahui masalah seperti nonrespons dan sampel yang tidak mewakili populasi.',
+    "Menilai kecocokan desain sampling dan cara rekrutmen untuk studi caregiving lanjutan.",
   ],
 
   analogy:
-    'Sampling seperti mencicipi sup dalam panci besar. Kamu tidak perlu meminum seluruh panci untuk mengetahui rasanya. Cukup ambil satu sendok, tetapi pastikan supnya sudah diaduk agar isinya tercampur merata. Jika kamu hanya mengambil kuah dari bagian atas, rasanya mungkin tidak mewakili seluruh sup. Begitu juga dengan penelitian: sampel harus dipilih dengan cara yang tepat.',
+    "Jika ingin mengetahui rasa seluruh panci sup, aduk dahulu lalu ambil sampel. Jika hanya mengambil bagian atas, hasilnya mungkin berbeda. Cara memilih peserta menentukan siapa yang terwakili.",
 
   map: [
     '1. Populasi dan sampel',
@@ -157,6 +161,18 @@ const lesson: StudyLesson = {
         caption: 'Sampling bertahap dapat digunakan untuk penelitian di banyak sekolah.',
       },
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Studi 1 tesis Ivo Yuliana (2026) bersumber dari kohort masyarakat Toon Health Study; Studi 2 dari survei daring. Dokumen metode menyatakan kriteria analisis, tetapi tidak cukup untuk menetapkan bahwa rekrutmen keduanya adalah simple random sampling. Jangan mengasumsikan peluang pemilihan yang sama atau keterwakilan nasional tanpa kerangka sampel dan dokumentasi rekrutmen.",
+        "Usulan S3: bila tersedia daftar populasi yang sah, gunakan sampling berstrata berdasarkan wilayah atau umur agar kelompok penting terwakili. Bila akses terbatas, gunakan rekrutmen yang transparan dan pertimbangkan oversampling caregiver intensif untuk kecukupan pembanding. Oversampling dengan peluang berbeda memerlukan bobot yang sesuai jika ingin mengestimasi distribusi populasi.",
+        "Catat cara kontak, ketidaklayakan, penolakan, dan kehilangan tindak lanjut. Caregiver sibuk mungkin lebih sulit berpartisipasi, tetapi ini hipotesis seleksi yang perlu dinilai. Pembobotan tidak otomatis memperbaiki faktor seleksi yang tidak terukur; sampel yang tidak representatif juga tidak otomatis membatalkan semua asosiasi.",
+        "Rujukan: tesis, Study design and participants; WHO (2006), bab 3 (seleksi, validitas), bab 4 (sampling dan inferensi); FAO (2018), bab 3.2 dan 4.",
+      ],
+      points: [
+        "Latihan S3: buat dua rencana rekrutmen, satu dengan kerangka sampel dan satu tanpanya. Jelaskan sasaran inferensi serta potensi bias tiap opsi.",
+      ],
+    },
   ],
 
   example:
@@ -170,6 +186,7 @@ const lesson: StudyLesson = {
     'Nonrespons dapat menyebabkan bias jika orang yang tidak menjawab berbeda dari yang menjawab.',
     'Sampel besar belum tentu mewakili populasi; metode pemilihannya sangat penting.',
     'Sampling bertahap dapat menghemat biaya, tetapi analisis harus memperhitungkan desainnya.',
+    "Jenis sampling harus didasarkan pada proses pemilihan yang terdokumentasi, bukan nama dataset atau banyaknya peserta.",
   ],
 
   quiz: {

@@ -19,10 +19,11 @@ export default createStudyLesson({
     'Memahami multikolinearitas, overfitting, dan asumsi model.',
     'Melakukan analisis multivariabel menggunakan SAS.',
     'Menyajikan dan menginterpretasikan hasil analisis secara ilmiah.',
+    "Membedakan model kategori caregiving tersesuaikan usia, tren kategori dan model durasi kontinu.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin mengetahui apakah durasi belajar berhubungan dengan nilai ujian siswa. Analisis awal menunjukkan bahwa siswa yang belajar lebih lama mendapatkan nilai lebih tinggi. Namun, nilai ujian juga dapat dipengaruhi oleh kualitas tidur, kesehatan, kemampuan awal, dan lingkungan belajar. Jika guru hanya melihat durasi belajar, hasilnya mungkin memberikan gambaran yang kurang lengkap. Analisis multivariabel seperti mempertimbangkan beberapa faktor tersebut secara bersamaan agar hubungan antara durasi belajar dan nilai ujian dapat dipahami dengan lebih baik. Meskipun demikian, faktor penting yang tidak diukur masih dapat memengaruhi hasil.',
+    "Bandingkan waktu tempuh dua pekerja yang tinggal jauh dan dekat kantor. Jika salah satu memakai kendaraan berbeda, jarak saja bukan seluruh cerita. Model dengan beberapa variabel mencoba membandingkan orang pada kondisi lain yang setara menurut model, tanpa otomatis menghilangkan semua perbedaan.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -231,6 +232,20 @@ proc print data=work.parameters;
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: dari mean kasar ke ANCOVA dan tren",
+      "Studi 1 memperkirakan mean dan proporsi sesuai kategori caregiving dengan ANCOVA tersesuaikan usia; tren diuji memakai regresi linear berdasarkan kategori yang ditetapkan dari median durasi. Studi 2 menggunakan ANCOVA untuk proporsi dan uji tren kategori caregiving orang tua. Deskripsi model pada metode dan keterangan tabel Studi 2 perlu dicocokkan dengan kode asli jika akan direplikasi.",
+      "Model kategori: aktivitas = intercept + indikator kelompok rendah + indikator kelompok tinggi + usia + residual. Pada PROC GLM, CLASS care_group memperlakukan kategori sebagai berbeda; LSMEANS menghasilkan mean model pada kondisi kovariat yang ditetapkan. Model tren dengan skor kategori menguji pola sesuai skor, bukan semua perbedaan pasangan.",
+      "Untuk pengembangan S3, tetapkan estimand, arah dugaan hubungan, dan kovariat berdasarkan kerangka ilmiah, bukan p-value saja. Jangan menyesuaikan mediator/collider secara otomatis. Pertimbangkan interaksi atau model nonlinier bila teori, data dan ukuran sampel mendukung.",
+      "WHO Basic Epidemiology bab 3–4: rancangan dan inferensi. Analisis multivariabel tidak menghilangkan bias seleksi, error pengukuran atau confounding tak terukur."
+    ],
+    [
+      "Lab terpadu 6 — crude versus age-adjusted",
+      "Bagian 6: gunakan N=16 kasus dengan usia, durasi dan aktivitas valid. ANOVA kasar aktivitas grup 0/1/2: 35,333 / 34,800 / 37,600. ANCOVA (CLASS care_group, model aktivitas = care_group age): pada mean usia analitik 69,3125, LS-means ≈35,422 / 34,888 / 37,405 MET·jam/hari; uji efek kategori tipe III F(2,12)≈4,973, p≈0,0267.",
+      "Model durasi kontinu alternatif (PROC REG): beta kasar≈0,1696 dan beta tersesuaikan usia≈0,1203 MET·jam/hari per tambahan jam caregiving/minggu; CI adjusted 95% ≈0,0143–0,2264. Model kontinu tidak sama dengan skor tren median pada tesis.",
+      "Latihan: mengapa adjusted mean bukan mean yang dihitung langsung dari tiap grup? Karena model memperkirakan mean pada kondisi usia yang sama. Perubahan estimasi tidak otomatis membuktikan bahwa usia adalah perancu.",
+      "Hasil tesis Tabel 2 total parent/spouse: age-adjusted mean aktivitas 35,4 / 34,9 / 37,1, p tren <0,01. Jangan menyamakan p tren tesis dengan p ANOVA/ANCOVA simulasi."
+    ],
     [
       '1. Apa itu Analisis Multivariabel?',
 
@@ -1310,5 +1325,6 @@ run;`,
     'Missing data dapat mengubah jumlah peserta dan hasil model.',
     'Analisis sensitivitas membantu memahami kestabilan kesimpulan.',
     'Adjusted association tidak otomatis membuktikan hubungan sebab-akibat.',
+    "Tuliskan variabel, referensi, pengodean paparan, kovariat, N, ukuran efek dan CI; jangan menyamakan model kasar, tersesuaikan dan tren.",
   ],
 })

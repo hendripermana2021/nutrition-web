@@ -366,6 +366,7 @@ function StudyNotes({ activePageKey, onNavigate }: StudyNotesProps) {
     <>
       {selection && !isOpen && (
         <button
+          data-focus-hidden
           className="fixed z-[60] inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold text-emerald-900 shadow-lg"
           onClick={startNewNote}
           onMouseDown={event => event.preventDefault()}
@@ -379,6 +380,7 @@ function StudyNotes({ activePageKey, onNavigate }: StudyNotesProps) {
       {notePreview?.pageKey === activePageKey && previewNotes.length > 0 && (
         <aside
           aria-label="Catatan pada materi"
+          data-focus-hidden
           className="fixed z-[70] max-h-[min(45vh,280px)] w-[min(320px,calc(100vw-24px))] space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 text-slate-800 shadow-xl shadow-slate-900/15"
           onPointerEnter={() => {
             if (previewHideTimer.current !== null) window.clearTimeout(previewHideTimer.current)
@@ -417,6 +419,7 @@ function StudyNotes({ activePageKey, onNavigate }: StudyNotesProps) {
       {isOpen && (
         <section
           aria-label="Catatan belajar"
+          data-focus-hidden
           className="fixed bottom-20 right-3 z-50 flex max-h-[min(74vh,620px)] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white text-slate-800 shadow-xl shadow-slate-900/15 sm:bottom-6 sm:right-6"
         >
           <header className="flex items-center gap-3 border-b border-emerald-100 px-4 py-3">
@@ -551,6 +554,7 @@ function StudyNotes({ activePageKey, onNavigate }: StudyNotesProps) {
       <button
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Minimalkan catatan' : `Buka catatan belajar${notes.length ? `, ${notes.length} catatan` : ''}`}
+        data-focus-hidden
         className="fixed bottom-4 right-4 z-40 flex size-12 items-center justify-center rounded-full border border-emerald-200 bg-white text-emerald-900 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:bottom-6 sm:right-6"
         onClick={() => setIsOpen(open => !open)}
         type="button"

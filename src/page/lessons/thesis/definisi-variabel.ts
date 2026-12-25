@@ -12,10 +12,11 @@ export default createStudyLesson({
     'Membedakan definisi konseptual dan definisi operasional.',
     'Menentukan cara ukur, instrumen, satuan, dan kategori variabel.',
     'Memahami bagaimana kesalahan pengukuran dapat memengaruhi hasil penelitian.',
+    "Menyusun codebook yang membedakan variabel tesis, variabel sintetis dan definisi longitudinal yang diusulkan.",
   ],
 
   analogy:
-    'Bayangkan kamu sedang mengikuti resep membuat kue. Jika resep hanya mengatakan “tambahkan sedikit gula”, setiap orang mungkin memasukkan jumlah yang berbeda. Namun, jika tertulis “tambahkan 20 gram gula”, semua orang memiliki pedoman yang sama. Definisi operasional dalam penelitian bekerja seperti takaran dalam resep tersebut.',
+    "Definisi variabel seperti resep yang menulis 2 sendok, bukan “sedikit”. Dengan satuan, waktu, cara ukur dan kode yang jelas, orang lain dapat mengulang penelitian tanpa menebak.",
 
   map: [
     'Tentukan apa yang ingin diteliti',
@@ -27,6 +28,20 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — definisi operasional sebelum analisis",
+      "Tesis Studi 1: waktu merawat orang tua dan pasangan ditanya terpisah memakai kuesioner (jam/minggu); kategori non, positif <7, dan ≥7 jam/minggu terbentuk dari median caregiver. Tesis Studi 2: parent care non, positif <7, 7–<21, ≥21; spouse care biner. Ambang bukan batas klinis universal.",
+      "Outcome aktivitas Studi 1: JALSPAQ dan item Specific Health Checkups, satuan MET·jam/hari. Diet: FFQ frekuensi dan jumlah satu minggu, ditinjau dietisien. Jangan menyamakan aktivitas total dengan menit exercise atau kcal, atau kebiasaan sarapan biner dengan asupan g/hari.",
+      "FAO Dietary Assessment §3.6–3.9: pilih metode sesuai target, error, reproducibility, validitas dan quality control; FFQ satu minggu yang dilaporkan tesis bukan aturan semua FFQ. Untuk usulan S3, validasi instrumen, jendela rujukan dan cara mengukur tugas care yang bertumpang tindih.",
+      "Codebook latihan potong lintang: id (pengenal), age (tahun), care_hours_week (jam/minggu), activity_mets_h_day (MET·jam/hari), skip_breakfast (0 tidak/1 ya). Nama ini dibuat untuk pembelajaran, bukan nama asli tesis."
+    ],
+    [
+      "Capstone 5 — isi kamus longitudinal (definisi usulan)",
+      "id = pengenal pseudonim; visit_month = 0, 6 atau 12. care_hours_week = waktu total caregiving keluarga yang dilaporkan untuk minggu rujukan yang ditetapkan; 0 berarti tidak merawat; missing berbeda dari nol. Tentukan cara menangani tugas simultan/penerima ganda dan validasi aturan sebelum mengumpulkan data.",
+      "activity_mets_h_day = aktivitas total melalui metode kuantitatif yang sama antar-kunjungan, sesuai algoritma instrumen. age0 = usia pada baseline; pa0 dan pa12 = aktivitas baseline dan bulan 12. care0 dan care6 = durasi baseline dan bulan 6. delta_care_7=(care6−care0)/7, perubahan dalam unit 7 jam/minggu, bukan jam per hari.",
+      "Contoh satu orang hipotetis: Care0=3, Care6=10 → ΔCare=7 jam/minggu; delta_care_7=1. Care0=10, Care6=3 → delta_care_7=−1 valid; durasi mentah negatif tidak valid. Jika salah satu waktu hilang, perubahan missing, bukan 0.",
+      "Latihan: apakah data 0 sama dengan non-response? Tidak. Buat kolom definisi, tipe, unit, sumber, waktu, rentang/kode valid, aturan missing dan peran variabel; template ada di workbook."
+    ],
     [
       '1. Apa itu variabel?',
       'Variabel adalah karakteristik yang nilainya dapat berbeda antara satu orang dengan orang lain, atau berubah pada orang yang sama dari waktu ke waktu. Misalnya usia, berat badan, lama tidur, konsumsi sayur, dan durasi aktivitas fisik.',
@@ -193,5 +208,6 @@ export default createStudyLesson({
     'Pengelompokan data harus memiliki dasar yang dapat dijelaskan.',
     'Nilai nol dan data yang hilang memiliki arti yang berbeda.',
     'Definisi variabel yang baik membuat penelitian lebih mudah dipahami, diperiksa, dan diulang.',
+    "Definisi konseptual harus diterjemahkan ke operasional yang sama antar kunjungan; perubahan negatif sah meski durasi mentah negatif tidak sah.",
   ],
 })

@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Etika Penelitian',
   englishTitle: 'Research Ethics',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Menjelaskan pentingnya menjaga privasi dan keamanan data.',
     'Mengetahui peran komite etik dan tanggung jawab peneliti.',
     'Mengenali contoh perilaku yang melanggar etika penelitian.',
+    "Membedakan prosedur persetujuan pada kedua studi tesis dan menyiapkan perlindungan peserta S3.",
   ],
 
   analogy:
-    'Etika penelitian seperti aturan dalam sebuah permainan. Semua pemain harus mengetahui aturannya, diperlakukan dengan adil, dan tidak boleh dicelakai. Penelitian juga memiliki aturan agar peserta tidak dirugikan dan hasilnya dapat dipercaya.',
+    "Meminjam buku milik teman memerlukan izin dan tanggung jawab menjaga isinya. Peneliti juga harus memperoleh izin yang layak, melindungi informasi, serta menghormati keputusan peserta.",
 
   map: [
     '1. Mengapa etika penelitian penting?',
@@ -199,6 +203,18 @@ const lesson: StudyLesson = {
         caption: 'Penelitian kesehatan harus dilakukan dengan menghormati peserta.',
       },
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Metode Studi 1 tesis Ivo Yuliana (2026) menyatakan protokol disetujui institutional review board Ehime University Hospital dan informed consent diperoleh dari peserta. Studi 2 menyatakan mendapat persetujuan komite etik terkait, memberikan penjelasan tertulis, dan memperoleh persetujuan elektronik dalam survei anonim. Nomor persetujuan, identitas komite Studi 2, serta dokumen persetujuan rinci perlu dilihat pada berkas asli bila hendak mereplikasi; jangan mengisinya dengan dugaan.",
+        "Usulan S3: ajukan protokol baru atau perubahan kepada komite etik yang berwenang sebelum merekrut atau memakai data lama untuk tujuan baru. Terangkan tujuan, durasi, beban pengisian, risiko privasi, kebebasan untuk menolak dan menarik diri sesuai ketentuan, serta penggunaan dan penyimpanan data. Caregiver boleh menolak pertanyaan sensitif tanpa paksaan; tidak perlu mengumpulkan informasi identitas penerima perawatan jika tidak diperlukan.",
+        "Untuk follow-up, jika kontak peserta diperlukan, data bukan sepenuhnya anonim. Gunakan ID penelitian, pisahkan kontak dan dataset analitik, batasi akses, simpan dengan aman, dan jelaskan retensi serta aturan publikasi. Laporkan kelompok kecil dengan perlindungan terhadap reidentifikasi; jangan membagikan data individual tesis tanpa otorisasi yang tepat.",
+        "Rujukan: tesis, Study design and participants Studi 1–2; WHO (2006), bab 3, hlm. 58–60 (etika). Usulan operasional perlu disesuaikan dengan kebijakan institusi dan persetujuan etik yang berlaku.",
+      ],
+      points: [
+        "Latihan S3: buat checklist persetujuan, beban peserta, informasi sensitif, pseudonimisasi, akses data, retensi, dan pelaporan.",
+      ],
+    },
   ],
 
   example:
@@ -212,6 +228,7 @@ const lesson: StudyLesson = {
     'Data pribadi harus disimpan dengan aman dan hanya digunakan sesuai tujuan yang disetujui.',
     'Komite etik menilai rencana penelitian sebelum penelitian yang memerlukan peninjauan dimulai.',
     'Peneliti harus jujur dan tidak boleh membuat, memanipulasi, atau mengambil data maupun karya secara tidak semestinya.',
+    "Persetujuan etik penelitian S2 tidak otomatis mencakup protokol atau penggunaan data baru pada S3.",
   ],
 
   quiz: {

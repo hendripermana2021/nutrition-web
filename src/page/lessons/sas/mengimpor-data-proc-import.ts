@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Mengimpor Data (PROC IMPORT)',
   title: 'Mengimpor Data dari CSV dan Excel',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Memahami cara SAS menentukan nama dan tipe variabel.',
     'Menemukan kesalahan yang terjadi saat impor.',
     'Memvalidasi dataset sebelum analisis statistik.',
+    "Mengimpor data caregiving dari CSV dan membedakan inferensi tipe dari validasi data.",
   ],
 
   analogy:
-    'PROC IMPORT seperti memindahkan barang dari kardus ke lemari. File CSV atau Excel adalah kardus yang berisi barang, sedangkan dataset SAS adalah lemari tempat barang disusun. Meskipun semua barang berhasil dipindahkan, kita tetap perlu memastikan tidak ada barang yang hilang, salah tempat, atau salah diberi label.',
+    "Mengimpor CSV seperti memindahkan daftar barang ke lembar kerja baru. Setelah pindah, periksa apakah judul, angka, dan kolomnya masih benar.",
 
   map: [
     'Siapkan file sumber',
@@ -163,6 +168,15 @@ run;`,
         'NMISS: menghitung jumlah nilai numerik yang hilang.',
         'Bandingkan jumlah observasi dengan jumlah baris data sumber, tanpa menghitung header.',
         'Simpan file sumber agar proses impor dapat diulang dan diperiksa.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis menggunakan kuesioner caregiving, FFQ dan kuesioner gaya hidup. Dokumen tidak menyatakan format file atau kode impor asli. Untuk latihan, file caregiver_simulasi.csv di folder sas-practice memiliki 20 baris data (di luar header), lima kolom numerik, dan sel kosong untuk nilai tidak tersedia.",
+        "Pada SAS 9.4 yang memiliki akses file, jalankan import_csv.sas setelah mengganti datafile dengan path server SAS tempat CSV diunggah. GETNAMES=YES memakai header sebagai nama variabel; GUESSINGROWS=MAX meminta pemindaian baris untuk inferensi tipe. Tetap periksa hasil PROC CONTENTS dan coding. PROC IMPORT tidak memahami aturan klinis atau definisi penelitian secara otomatis. Jangan menimpa dataset asli dengan REPLACE tanpa tujuan yang jelas.",
+        "Mini lab di website membuat salinan isi CSV melalui DATALINES agar dapat digunakan tanpa akses berkas lokal. Ini simulasi hasil impor, bukan implementasi pembacaan CSV. Setelah impor nyata, cocokkan header, jumlah baris, nilai kosong, ID, tipe dan satuan; untuk data dengan ID berawalan nol gunakan skema karakter yang tepat, bukan mengandalkan tebakan tipe.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data). Dokumentasi SAS: Base SAS 9.4 Procedures Guide, IMPORT Procedure (https://documentation.sas.com/api/docsets/proc/9.4/content/proc.pdf?locale=en#page=1378).",
       ],
     },
   ],
@@ -483,6 +497,44 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-import",
+      "title": "Mini Lab PhD — Validasi dataset hasil impor (simulasi)",
+      "description": "Simulasikan isi CSV; prosedur impor file nyata disediakan terpisah. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\nproc contents data=care_raw varnum;\nrun;\n\nproc print data=care_raw;\nrun;\n\nproc means data=care_raw n nmiss;\n  var age care_hours_week activity_mets_h_day skip_breakfast;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "input id age care_hours_week activity_mets_h_day skip_breakfast;",
+          "explanation": "Lima kolom data simulasi. Caregiving dicatat per minggu; aktivitas dalam MET·jam/hari; outcome melewatkan sarapan 0/1."
+        },
+        {
+          "code": "datalines;",
+          "explanation": "Menggunakan baris sintetis identik dengan CSV, sehingga tidak membutuhkan akses filesystem dari simulator."
+        },
+        {
+          "code": "proc contents data=care_raw varnum;",
+          "explanation": "Periksa apakah kelima variabel benar-benar numerik."
+        }
+      ],
+      "interpretation": [
+        "CSV memuat 20 baris data dan header; simulasi DATALINES juga menghasilkan 20 observasi dan 5 kolom.",
+        "Caregiving dan aktivitas masing-masing memiliki satu missing sebelum cleaning.",
+        "Nilai −2 dan 2 tidak otomatis menjadi missing saat impor; coding harus divalidasi."
+      ],
+      "exercises": [
+        {
+          "title": "Membandingkan CSV",
+          "instruction": "Buka caregiver_simulasi.csv dan cocokkan kolom serta jumlah baris dengan output.",
+          "expectedResult": "Header terdiri dari lima kolom, 20 baris data; dua sel kosong."
+        },
+        {
+          "title": "Impor nyata (opsional)",
+          "instruction": "Di SAS Studio, unggah CSV dan gunakan import_csv.sas dengan path server yang benar.",
+          "expectedResult": "CARE_RAW berisi 20 baris; periksa tipe dan missing.",
+          "hint": "Langkah ini membutuhkan SAS nyata dengan akses file, bukan sekadar playground."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -494,6 +546,7 @@ run;`,
     'REPLACE dapat menimpa dataset yang sudah ada.',
     'Keberhasilan impor tidak menjamin kualitas data.',
     'Selalu periksa struktur, isi, dan missing value sebelum analisis.',
+    "Impor berhasil berarti file terbaca, bukan data sudah bersih; periksa struktur, nilai dan jumlah baris.",
   ],
 
   quiz: {

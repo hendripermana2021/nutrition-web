@@ -16,10 +16,11 @@ const lesson: StudyLesson = {
     'Menafsirkan intercept, slope, dan R-Square.',
     'Memahami residual dan pengaruh pencilan.',
     'Membedakan hubungan statistik dari sebab-akibat.',
+    "Membaca koefisien caregiving per satu jam/minggu, CI dan pengaruh penyesuaian usia.",
   ],
 
   analogy:
-    'Bayangkan kamu memiliki beberapa titik pada selembar kertas. Setiap titik mewakili seorang responden. Kamu kemudian menggunakan penggaris untuk menarik garis yang paling sesuai dengan kumpulan titik tersebut. Garis ini membantu melihat kecenderungan umum, meskipun tidak semua titik berada tepat di atas garis. Regresi linear bekerja dengan prinsip yang serupa.',
+    "Bayangkan titik-titik pada grafik jam belajar dan nilai ujian. Regresi menarik garis yang paling cocok dengan kumpulan titik. Kemiringan garis mengatakan perkiraan perubahan rata-rata nilai jika jam belajar bertambah satu, bukan jaminan bagi setiap murid.",
 
   map: [
     'Tentukan outcome (Y)',
@@ -200,6 +201,18 @@ quit;`,
         'Root MSE: estimasi simpangan baku kesalahan.',
         'Fit Plot: visualisasi data dan garis regresi.',
       ],
+    },
+    {
+      "title": "Penerapan tesis S2: hubungan lama caregiving dan aktivitas",
+      "paragraphs": [
+        "Studi 1 tesis Ivo Yuliana melaporkan mean aktivitas yang disesuaikan serta regresi linear untuk tren kategori caregiving. Lab ini menggunakan jam/minggu sebagai prediktor kontinu untuk mempelajari PROC REG, berbeda dari pengodean skor tren pada tesis.",
+        "WHO Basic Epidemiology bab 4 mengingatkan agar mempertimbangkan perancu dan keterbatasan temporality. Model pertama kasar; model kedua memasukkan usia. Periksa linearitas, residual, homoskedastisitas, independensi observasi, dan observasi berpengaruh."
+      ],
+      "points": [
+        "Data simulasi lengkap untuk model N=16. Regresi kasar memperkirakan +0,170 MET·jam/hari per tambahan 1 jam/minggu (CI 95% 0,060–0,279).",
+        "Setelah memasukkan usia, beta≈0,120 (CI 0,014–0,226). Perubahan estimasi tidak dengan sendirinya membuktikan usia adalah perancu.",
+        "PROC REG tidak memperlakukan kode kategori 0,1,2 sebagai kelompok nominal otomatis. Untuk kategori, buat dummy atau gunakan PROC GLM dengan CLASS."
+      ]
     },
   ],
 
@@ -497,6 +510,52 @@ quit;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-reg",
+      "title": "Lab tesis: durasi caregiving dan aktivitas",
+      "description": "Latihan regresi kontinu kasar dan tersesuaikan usia pada data sintetis.",
+      "initialCode": "/* Data sintetis; bukan data individu tesis. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* ID 3 adalah duplikat identik yang sudah diaudit pada latihan. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc reg data=care_clean;\n  model activity_mets_h_day = care_hours_week / clb;\n  output out=care_reg_diag p=predicted r=residual;\nrun;\nquit;\nproc reg data=care_clean;\n  model activity_mets_h_day = care_hours_week age / clb;\nrun;\nquit;",
+      "codeExplanations": [
+        {
+          "code": "MODEL activity_mets_h_day = care_hours_week / CLB;",
+          "explanation": "Outcome kontinu, paparan jam/minggu; CLB menampilkan CI koefisien."
+        },
+        {
+          "code": "OUTPUT OUT=care_reg_diag P=predicted R=residual;",
+          "explanation": "Simpan prediksi dan residual untuk pemeriksaan model; baris tanpa residual perlu diperiksa."
+        },
+        {
+          "code": "MODEL ... = care_hours_week age;",
+          "explanation": "Model multivariabel sebagai latihan penyesuaian usia."
+        },
+        {
+          "code": "QUIT;",
+          "explanation": "Mengakhiri prosedur interaktif REG."
+        }
+      ],
+      "interpretation": [
+        "N analitik 16 untuk kedua model. Model kasar: intercept≈34,815; beta 0,1696, CI 0,0597–0,2794; R²≈0,439.",
+        "Model plus usia: beta care 0,1203 (CI 0,0143–0,2264), R²≈0,608.",
+        "Contoh kasar untuk tambahan 7 jam/minggu: 7×0,1696≈1,19 MET·jam/hari rata-rata; bukan prediksi pasti untuk individu. Hasil simulasi, tidak menyatakan hasil tesis."
+      ],
+      "exercises": [
+        {
+          "title": "Baca ukuran efek",
+          "instruction": "Bandingkan koefisien sebelum dan sesudah usia.",
+          "expectedResult": "0,1696 menjadi 0,1203; model berbeda dan perlu interpretasi konteks."
+        },
+        {
+          "title": "Periksa residual",
+          "instruction": "Lihat kolom predicted dan residual di care_reg_diag.",
+          "expectedResult": "Residual adalah outcome teramati dikurangi prediksi pada baris dengan outcome valid."
+        },
+        {
+          "title": "Ubah satuan",
+          "instruction": "Ekspresikan slope kasar per 7 jam/minggu.",
+          "expectedResult": "Sekitar 1,19 MET·jam/hari; CI sekitar 0,42–1,96."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -509,6 +568,7 @@ quit;`,
     'Pencilan dapat memengaruhi hasil regresi.',
     'Koefisien harus ditafsirkan berdasarkan satuan variabel.',
     'Hubungan statistik tidak otomatis berarti hubungan sebab-akibat.',
+    "Koefisien linear harus ditafsirkan dengan unit dan CI; jangan membaca asosiasi potong lintang sebagai efek kausal.",
   ],
 
   quiz: {

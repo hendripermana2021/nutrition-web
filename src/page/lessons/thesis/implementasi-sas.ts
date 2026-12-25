@@ -14,10 +14,11 @@ export default createStudyLesson({
     'Memilih prosedur SAS sesuai tujuan penelitian.',
     'Membaca log dan memeriksa kebenaran hasil analisis.',
     'Membuat program yang dapat dijalankan kembali secara konsisten.',
+    "Menerjemahkan SAP simulasi ke program SAS yang dapat diulang, dengan audit dan batas antara latihan dan analisis S3 nyata.",
   ],
 
   analogy:
-    'Bayangkan kamu sedang memasak di dapur. Dataset adalah bahan makanan, DATA Step adalah proses mencuci dan memotong bahan, PROC Step adalah proses memasak, sedangkan output adalah hidangan yang disajikan. Log SAS seperti catatan selama memasak yang memberi tahu jika ada bahan yang terlewat atau langkah yang bermasalah.',
+    "SAS seperti mesin pencuci dan pengolah bahan di dapur. DATA step menyiapkan bahan, PROC step mengolahnya, dan log mengingatkan kesalahan. Mesin hanya mengikuti aturan; bahan salah tetap bisa menghasilkan output yang terlihat rapi.",
 
   map: [
     'Tentukan tujuan analisis',
@@ -84,6 +85,20 @@ proc means data=work.analysis
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — metode yang dilaporkan dan yang hanya latihan",
+      "Studi 1 tesis memakai SAS 9.4, age-adjusted ANCOVA dan regresi linear untuk tren. Kode asli tidak tersedia. Mini project ini menggunakan data sintetis yang sama dengan paket SAS/Analysis Lab, sehingga tidak menghasilkan replikasi angka tesis.",
+      "Alur program: (1) definisi dan data mentah, (2) audit duplikat ID 3 dan invalid, (3) care_clean, (4) care_analytic per model, (5) deskriptif, (6) PROC GLM adjusted LS-means/difference, (7) PROC REG diagnostik dan sensitivitas, (8) tabel output dan log.",
+      "SAS: category care_group = 0/1/2 dengan missing dibiarkan missing; nilai 7 masuk grup 2. Gunakan CLASS care_group, bukan mengasumsikan 0/1/2 sebagai interval sama. PROC GLM LSMEANS / PDIFF CL menghasilkan perbandingan; baca arah high−non serta CI yang sesuai. P global, p contrast, dan p tren berbeda.",
+      "Dokumentasikan versi script, data, SAS log dan output, ide tipe/unit dari kamus data. Jangan menyimpan data responden asli di web playground atau perangkat publik tanpa izin; program ini memakai DATALINES sintetis."
+    ],
+    [
+      "Capstone 8 — jalankan program dan cek hasil acuan",
+      "Buka thesis-practice/thesis_capstone_workflow.sas di SAS Studio/SAS 9.4 dengan SAS/STAT. Jalankan dari awal. Data simulasi mandiri; tidak memerlukan file CSV untuk menjalankan DATALINES.",
+      "Cek 20→19→16, mean aktivitas kasar 35,333/34,800/37,600, LS-means usia-adjusted 35,4219/34,8885/37,4052; contrast ≥7 minus non = 1,9833 (CI 95% 0,2197–3,7470; p≈0,0306, tanpa koreksi multipel). Jika output menampilkan non minus high, tanda dan CI berbalik.",
+      "Model sekunder kontinu n=16: beta adjusted usia per jam/minggu ≈0,12035 (CI 0,01434–0,22636). Cek residual, VIF dan pengaruh ID 15; simpan output serta catatan sensitivitas. Semua angka merupakan hasil acuan hitungan independen dari simulasi, bukan output SAS yang telah dijalankan.",
+      "Latihan: apakah model longitudinal bisa langsung dijalankan pada dataset ini? Tidak. Perlu validasi tiga kunjungan, baseline covariates, definisi delta, dataset analytic wide dan rencana missing. Kode contoh longitudinal hanya template dalam workbook, belum dianalisis."
+    ],
     [
       '1. Apa itu implementasi SAS?',
       'Implementasi SAS adalah proses menerjemahkan rencana analisis penelitian menjadi serangkaian perintah yang dapat dijalankan oleh komputer. SAS membantu mengolah data dalam jumlah besar dengan cara yang terstruktur dan konsisten.',
@@ -349,5 +364,6 @@ run;`,
     'Periksa NOTE, WARNING, dan ERROR pada log SAS.',
     'Cocokkan hasil SAS dengan perhitungan manual sederhana.',
     'Dokumentasikan seluruh proses agar analisis dapat dijalankan kembali.',
+    "Program yang berhasil tanpa error belum menjamin data dan model benar; cocokkan output dengan SAP, provenance, log dan denominator.",
   ],
 })

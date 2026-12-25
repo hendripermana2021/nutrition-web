@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Memeriksa Struktur (PROC CONTENTS)',
   title: 'Mengenal dan Memeriksa Struktur Dataset',
@@ -15,10 +19,11 @@ const lesson: StudyLesson = {
     'Mengenali tipe data numerik dan karakter.',
     'Menemukan kesalahan struktur sebelum analisis.',
     'Memeriksa perubahan dataset setelah pengolahan.',
+    "Memeriksa kamus data, nama dan tipe variabel caregiving sebelum analisis.",
   ],
 
   analogy:
-    'PROC CONTENTS seperti kartu identitas sebuah dataset. Kartu identitas seseorang menunjukkan nama, tanggal lahir, dan informasi dasar lainnya, tetapi tidak menceritakan seluruh kehidupannya. Begitu juga PROC CONTENTS: ia menunjukkan identitas dan struktur dataset tanpa menampilkan seluruh nilai di dalamnya.',
+    "PROC CONTENTS seperti melihat label kotak: nama, jenis, ukuran, dan susunan isinya. Untuk melihat barang sebenarnya, gunakan PROC PRINT.",
 
   map: [
     'Siapkan dataset',
@@ -125,6 +130,15 @@ run;`,
         'PROC MEANS: memeriksa distribusi data numerik.',
         'PROC FREQ: memeriksa distribusi data kategorik.',
         'PROC SGPLOT: memvisualisasikan pola data.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Studi 1 tesis mengukur caregiving dalam jam/minggu, asupan dalam g/hari atau kcal/hari, dan aktivitas fisik dalam MET·jam/hari; Studi 2 mengukur kategori perilaku. Nama dan tipe kolom asli tidak tersedia. Dataset latihan menggunakan lima kolom numerik yang terdefinisi di kamus data.",
+        "PROC CONTENTS memeriksa struktur dataset, bukan kebenaran nilai. Variabel skip_breakfast bertipe numerik walaupun angka 2 tidak diperbolehkan menurut aturan simulasi; nilai −2 pada caregiving juga harus diperiksa menggunakan PRINT, FREQ atau validasi DATA Step.",
+        "Pengembangan S3: buat kamus data yang mendokumentasikan konstruk, nama, kode, tipe, satuan, periode rujukan, label, missing, nilai yang valid, dan asal variabel. Pastikan metadata sesuai saat menghubungkan baseline dan follow-up.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
       ],
     },
   ],
@@ -365,6 +379,43 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-contents",
+      "title": "Mini Lab PhD — Audit metadata caregiving",
+      "description": "Periksa tipe, urutan dan nilai data. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\nproc contents data=care_raw varnum;\nrun;\n\nproc print data=care_raw;\n  var id care_hours_week skip_breakfast;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "input id age care_hours_week activity_mets_h_day skip_breakfast;",
+          "explanation": "Lima kolom data simulasi. Caregiving dicatat per minggu; aktivitas dalam MET·jam/hari; outcome melewatkan sarapan 0/1."
+        },
+        {
+          "code": "varnum",
+          "explanation": "Meminta daftar variabel mengikuti posisi dalam dataset."
+        },
+        {
+          "code": "proc print data=care_raw;",
+          "explanation": "Menampilkan isi, bukan metadata."
+        }
+      ],
+      "interpretation": [
+        "CARE_RAW memiliki 5 variabel numerik.",
+        "Nama care_hours_week menyatakan jam/minggu; activity_mets_h_day menyatakan MET·jam/hari.",
+        "Kode 2 pada skip_breakfast terlihat pada PROC PRINT, meskipun tipe numerik pada CONTENTS sudah benar."
+      ],
+      "exercises": [
+        {
+          "title": "Cocokkan metadata",
+          "instruction": "Bandingkan kolom dengan data dictionary di README.",
+          "expectedResult": "Lima kolom sesuai nama dan tipe; satuan harus dipahami dari kamus, bukan hanya output metadata."
+        },
+        {
+          "title": "Tentukan langkah lanjut",
+          "instruction": "Apakah PROC CONTENTS sendiri mampu menemukan kode skip_breakfast=2?",
+          "expectedResult": "Tidak; perlu memeriksa isi atau aturan validasi."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -374,6 +425,7 @@ run;`,
     'Simbol $ pada INPUT mendefinisikan variabel karakter.',
     'Metadata yang benar belum menjamin isi data bebas kesalahan.',
     'Gunakan PROC CONTENTS sebelum dan setelah pengolahan data.',
+    "Metadata yang benar belum menjamin nilai valid; pemeriksaan struktur dan pemeriksaan nilai berbeda.",
   ],
 
   quiz: {

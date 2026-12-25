@@ -20,10 +20,11 @@ export default createStudyLesson({
     'Menentukan tindakan yang tepat ketika menemukan masalah pada model.',
     'Melakukan diagnostik regresi menggunakan SAS.',
     'Melakukan dan melaporkan analisis sensitivitas.',
+    "Mendeteksi pola residual, leverage, Cook’s distance dan VIF serta melakukan sensitivitas tanpa menghapus otomatis.",
   ],
 
   analogy:
-    'Bayangkan kamu menggunakan aplikasi GPS untuk memperkirakan waktu perjalanan ke sekolah. Aplikasi memperkirakan perjalanan membutuhkan 20 menit, tetapi ternyata kamu membutuhkan 30 menit. Selisih 10 menit tersebut adalah kesalahan prediksi atau residual. Jika aplikasi selalu salah ketika hujan, mungkin model belum mempertimbangkan kondisi cuaca. Jika kesalahan semakin besar untuk perjalanan yang jauh, mungkin ketepatan model berbeda berdasarkan jarak. Diagnostik regresi seperti memeriksa seluruh kesalahan prediksi GPS untuk mengetahui apakah model bekerja dengan baik, bagian mana yang bermasalah, dan bagaimana model dapat diperbaiki.',
+    "GPS memperkirakan perjalanan 20 menit, tetapi ternyata 30 menit. Kesalahan 10 menit adalah residual. Jika semua perjalanan jauh mempunyai kesalahan besar, atau satu perjalanan menentukan seluruh perkiraan, kita perlu memeriksa model sebelum percaya hasilnya.",
 
   map: [
     'Tentukan tujuan dan jenis model regresi',
@@ -364,6 +365,20 @@ run;
 ods graphics off;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: model berhasil dijalankan belum tentu memadai",
+      "Studi 1 menggunakan ANCOVA dan regresi untuk tren. Data individu, residual dan output diagnostik asli tidak tersedia; asumsi model tesis tidak dapat diperiksa ulang dari tabel agregat. Bagian ini adalah pengembangan keterampilan S3, bukan klaim ada masalah pada model tesis.",
+      "Model linear memerlukan asumsi sesuai tujuan: bentuk hubungan yang masuk akal, independensi bersyarat/desain, varians residual untuk inferensi standar dan distribusi residual untuk inferensi sampel kecil. Lihat residual versus fitted, Q-Q plot, pengaruh observasi; jangan hanya uji normalitas variabel mentah.",
+      "Leverage tinggi berarti prediktor jauh dari pusat gabungannya. Residual besar berarti outcome sulit diprediksi. Cook’s distance menggabungkan informasi pengaruh; nilai besar memberi tanda untuk audit, bukan perintah hapus. VIF menunjukkan penguatan varians karena kolinearitas prediktor, bukan bukti bias.",
+      "WHO Basic Epidemiology bab 3–4: interpretasi berhubungan dengan desain serta ketidakpastian. Untuk regresi logistik, pertimbangkan kalibrasi, separasi dan linearitas logit prediktor kontinu; aturan residual linear tidak langsung berlaku."
+    ],
+    [
+      "Lab terpadu 7 — periksa model kontinu",
+      "Gunakan N=16 care_analytic dari bagian 7. PROC REG: aktivitas = durasi caregiving + usia; simpan predicted, residual, leverage, CookD. Buat residual-versus-fitted dan Q-Q plot. Nilai acuan VIF usia dan durasi masing-masing ≈1,219.",
+      "ID 15 (28 jam/minggu): prediksi≈39,925, aktivitas teramati 39, residual≈−0,925; leverage≈0,531; CookD≈0,337 (terbesar pada data ini). Angka 4/N=0,25 hanya panduan investigasi; ID 15 tidak otomatis salah.",
+      "Latihan sensitivitas: sementara bandingkan model lengkap beta caregiving≈0,1203 dengan model tanpa ID 15 beta≈0,1587. Catat perbedaan, pertahankan peserta pada analisis utama kecuali ada alasan substantif/aturan pra-analisis.",
+      "N kecil membuat visual dan inferensi tidak stabil. Tidak ada klaim bahwa asumsi terpenuhi hanya dari VIF rendah. Untuk tesis S3, simpan diagnostik dan jelaskan pilihan model/SE yang sesuai."
+    ],
     [
       '1. Apa itu Diagnostik Regresi?',
 
@@ -1505,5 +1520,6 @@ ods graphics off;`,
     'Analisis sensitivitas membantu menilai kestabilan kesimpulan.',
     'Seluruh keputusan diagnostik harus dilaporkan secara transparan.',
     'Diagnostik yang baik tidak otomatis membuktikan hubungan sebab-akibat.',
+    "Diagnostik adalah proses evaluasi, bukan mencari cara membuat p-value signifikan; audit dan laporkan sensitivitas dengan alasan.",
   ],
 })

@@ -16,10 +16,11 @@ export default createStudyLesson({
     'Menafsirkan p-value dan confidence interval.',
     'Melakukan analisis bivariat sederhana menggunakan SAS.',
     'Memahami keterbatasan analisis bivariat dalam penelitian.',
+    "Memilih analisis kasar menurut jenis paparan dan outcome pada dataset simulasi, dengan perhatian pada asumsi.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin mengetahui apakah waktu belajar berhubungan dengan nilai ujian siswa. Guru mencatat berapa jam setiap siswa belajar dan berapa nilai ujiannya. Jika siswa yang belajar lebih lama cenderung mendapatkan nilai lebih tinggi, terdapat hubungan positif antara waktu belajar dan nilai ujian. Namun, nilai ujian juga dapat dipengaruhi oleh kualitas tidur, kesehatan, dan kemampuan siswa. Analisis bivariat membantu melihat hubungan dua hal tersebut, tetapi belum menjelaskan seluruh faktor yang memengaruhinya.',
+    "Seperti melihat dua kolom pada daftar siswa, jam belajar dan nilai. Kita mencari apakah keduanya cenderung bergerak bersama. Namun tidur, kesehatan atau kemampuan siswa juga mungkin berhubungan dengan keduanya. Langkah pertama melihat hubungan kasar, bukan menetapkan penyebab.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -83,6 +84,20 @@ proc sgplot data=work.data;
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: hubungan dua variabel sebelum adjustment",
+      "Paparan Studi 1 adalah durasi caregiving (jam/minggu) atau tiga kategori durasi; outcome aktivitas kontinu (MET·jam/hari). Studi 2 juga mengukur kebiasaan makan biner seperti melewatkan sarapan. Ilustrasi jam/hari atau menit/minggu dalam materi umum bukan satuan operasional tesis.",
+      "Durasi kontinu + aktivitas kontinu: lihat scatterplot; Pearson menilai hubungan linear, Spearman hubungan monoton. Tiga kategori + aktivitas kontinu: ANOVA kasar jika asumsi sesuai; tidak perlu memecah menjadi semua pasangan tanpa rencana.",
+      "Kategori caregiving + sarapan biner: tabel silang dan ukuran asosiasi. Perhatikan expected count sebelum chi-square. Untuk tabel kecil/sparse, pertimbangkan uji exact yang sesuai atau fokus pada deskripsi.",
+      "Tesis menggunakan ANCOVA dan regresi linear untuk tren, bukan korelasi atau uji bivariat ini sebagai hasil utama. WHO Basic Epidemiology bab 4 membahas variasi acak dan inferensi; desain potong lintang tidak memastikan urutan sebab-akibat."
+    ],
+    [
+      "Lab terpadu 5 — bandingkan dua variabel",
+      "Jalankan PROC CORR, PROC GLM kasar, PROC FREQ di bagian 5 pada data sintetis. Durasi caregiving kontinu dan aktivitas: N=16, Pearson r≈0,663; p≈0,00514. Ini korelasi kasar linear pada sampel kecil, bukan efek kausal.",
+      "Untuk tiga kategori, mean aktivitas kasar 35,33 / 34,80 / 37,60; ANOVA F(2,13)≈3,214, p≈0,0734. Korelasi kontinu dan ANOVA kategori menjawab pertanyaan berbeda; tidak perlu menghasilkan p sama.",
+      "Tabel sarapan: N=16; 40%, 40%, 50% jawaban ya. Pearson chi-square≈0,152, p≈0,927, tetapi seluruh expected count <5; aproksimasi p ini tidak andal untuk inferensi.",
+      "Latihan: apakah variabel usia harus dimasukkan hanya jika p bivariat <0,05? Tidak; penentuan perancu berdasarkan hubungan kausal yang diasumsikan, teori, literatur dan pertanyaan penelitian."
+    ],
     [
       '1. Apa itu Analisis Bivariat?',
 
@@ -454,5 +469,6 @@ run;`,
     'Visualisasi membantu memahami pola hubungan antarvariabel.',
     'Asosiasi tidak selalu berarti hubungan sebab-akibat.',
     'Analisis multivariabel dapat digunakan untuk mempertimbangkan faktor perancu.',
+    "Analisis bivariat memberi pola kasar dan bahan pemeriksaan, bukan dasar tunggal memilih kovariat atau menilai kausalitas.",
   ],
 })

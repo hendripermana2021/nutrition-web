@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'DATA Step',
   title: 'Membuat dan Mengolah Dataset dengan SAS',
@@ -17,10 +21,11 @@ const lesson: StudyLesson = {
     'Mengelompokkan data menggunakan IF, THEN, dan ELSE.',
     'Menyaring observasi berdasarkan kriteria penelitian.',
     'Memeriksa hasil pengolahan data.',
+    "Mengodekan kategori caregiving sesuai batas tesis tanpa mencampur nol, negatif, dan missing.",
   ],
 
   analogy:
-    'Bayangkan DATA Step seperti dapur restoran. Data mentah adalah bahan makanan yang baru dibeli. Sebelum disajikan, bahan tersebut harus dicuci, dipotong, dipilih, dan diolah. DATA Step adalah proses pengolahan tersebut, sedangkan dataset hasilnya adalah makanan yang siap disajikan. PROC Step kemudian digunakan untuk memeriksa dan menganalisis hasilnya.',
+    "DATA Step seperti menyiapkan bahan memasak: menyalin data, menambah kolom, memberi kategori, dan menyaring. Gunakan wadah baru supaya bahan mentah tidak hilang.",
 
   map: [
     'Siapkan data mentah',
@@ -233,6 +238,15 @@ run;`,
         'PROC FREQ: memeriksa distribusi kategori.',
         'Log: memeriksa pesan error, warning, dan informasi eksekusi.',
         'Bandingkan jumlah observasi sebelum dan sesudah pengolahan.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Studi 1 tesis mengelompokkan caregiving sebagai non-caregiver, <7 jam/minggu, dan ≥7 jam/minggu. Batas 7 berasal dari median caregiver dalam penelitian, bukan ambang klinis. CARE_RAW sintetis memakai kategori 0 untuk benar-benar 0 jam, 1 untuk >0 hingga <7, 2 untuk ≥7, dan missing jika durasi tidak diketahui atau negatif.",
+        "SAS mengurutkan numeric missing di bawah semua bilangan biasa. Karena itu periksa kondisi missing terlebih dahulu sebelum care_hours_week <7. Latihan menggunakan tanda titik standar; untuk kode khusus .A–.Z pada data asli gunakan aturan kamus dan MISSING() yang sesuai. Jangan mengodekan nilai hilang sebagai non-caregiver.",
+        "Pengembangan S3: simpan jam kontinu dan kategori, gunakan nama serta satuan yang eksplisit, buat aturan terpisah untuk caregiving orang tua/pasangan dan periode follow-up. Kategori orang tua Studi 2 berbeda (non, <7, 7–<21, ≥21). Jangan menggabungkannya tanpa alasan.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
       ],
     },
   ],
@@ -642,6 +656,47 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-step",
+      "title": "Mini Lab PhD — Kodekan kategori caregiving",
+      "description": "Bentuk kategori menurut batas Studi 1 pada dataset sintetis. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\ndata care_classified;\n  set care_raw;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc print data=care_classified;\n  var id care_hours_week care_group;\nrun;\n\nproc freq data=care_classified;\n  tables care_group / missing;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "set care_raw;",
+          "explanation": "Membaca 20 baris sumber dan membuat dataset baru."
+        },
+        {
+          "code": "if care_hours_week = . then care_group = .;",
+          "explanation": "Periksa missing sebelum membandingkan dengan angka."
+        },
+        {
+          "code": "else if care_hours_week = 0 then care_group = 0;",
+          "explanation": "Nol bermakna non-caregiver."
+        },
+        {
+          "code": "else if care_hours_week < 7 then care_group = 1;",
+          "explanation": "Hanya durasi positif di bawah 7 setelah kondisi sebelumnya diperiksa."
+        }
+      ],
+      "interpretation": [
+        "CARE_CLASSIFIED berisi 20 baris dan variabel tambahan care_group.",
+        "Sebelum deduplikasi: group 0 = 7, group 1 = 5, group 2 = 6, missing = 2.",
+        "ID 16 (missing) dan 17 (−2) tidak dimasukkan sebagai non-caregiver."
+      ],
+      "exercises": [
+        {
+          "title": "Batas kategori",
+          "instruction": "Periksa ID 10 (6 jam) dan ID 11 (7 jam).",
+          "expectedResult": "ID 10 kelompok 1; ID 11 kelompok 2."
+        },
+        {
+          "title": "Urutan IF",
+          "instruction": "Mengapa missing tidak boleh diuji bersama durasi <7 tanpa syarat?",
+          "expectedResult": "Nilai missing numerik SAS lebih kecil dari angka biasa; dapat salah dikategorikan jika tidak diperiksa dahulu."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -654,6 +709,7 @@ run;`,
     'KEEP dan DROP digunakan untuk memilih variabel.',
     'Simpan data mentah secara terpisah dari data hasil pengolahan.',
     'Selalu periksa dataset dan log sebelum melakukan analisis.',
+    "DATA Step mengubah dan membuat variabel berdasarkan aturan; pertahankan nilai kontinu, missing, dan raw untuk audit.",
   ],
 
   quiz: {

@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Frekuensi dan Tabel Silang (PROC FREQ)',
   title: 'Memahami Distribusi dan Hubungan Antar Kategori',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Membedakan persentase baris, kolom, dan total.',
     'Memahami dasar pengujian Chi-square.',
     'Mengidentifikasi kategori yang salah dan data hilang.',
+    "Memeriksa frekuensi mentah caregiving dan perilaku makan serta membedakannya dari proporsi adjusted tesis.",
   ],
 
   analogy:
-    'Bayangkan kamu memiliki sekotak permen berwarna merah, hijau, dan biru. PROC FREQ membantu menghitung jumlah permen setiap warna dan persentasenya. Jika permen juga memiliki ukuran kecil dan besar, tabel silang membantu mengetahui berapa banyak permen merah yang kecil, merah yang besar, dan seterusnya.',
+    "PROC FREQ seperti menghitung jumlah siswa pada setiap pilihan dan mengubahnya menjadi persentase. Tabel silang memperlihatkan bagaimana dua pilihan muncul bersama.",
 
   map: [
     'Pilih variabel kategorik',
@@ -175,6 +180,15 @@ run;`,
         'Periksa kategori dengan jumlah observasi sangat kecil.',
         'Jangan menggabungkan kategori tanpa alasan yang jelas.',
         'Laporkan bagaimana data hilang ditangani.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 3 tesis melaporkan proporsi tersesuaikan melewatkan sarapan pada laki-laki non-caregiver 23,3% dan caregiver orang tua ≥21 jam/minggu 39,9% (p tren=0,02). Metode tesis menyebut ANCOVA dan regresi tren. PROC FREQ dengan hitungan mentah tidak mereplikasi hasil adjusted; jangan mengalikan proporsi model dengan n untuk membuat hitungan peserta.",
+        "Pada CARE_CLEAN simulasi, tabel frekuensi care_group dengan /MISSING menggunakan N=19 (6,5,6,2 missing). Tabel silang care_group × skip_breakfast default memperhitungkan 16 baris lengkap: non-caregiver 3 tidak/2 ya; <7 jam 3 tidak/2 ya; ≥7 jam 3 tidak/3 ya. Row percent ya masing-masing 40%,40%,50%. Missing aktivitas tidak menggugurkan observasi jika dua variabel tabel ini tersedia.",
+        "Chi-square Pearson pada tabel latihan menghasilkan sekitar 0,152 dengan df=2 dan p≈0,927, tetapi expected count kecil (seluruh sel <5); aproksimasi chi-square tidak dapat diandalkan untuk inferensi. Gunakan tabel ini untuk belajar frekuensi, dan pertimbangkan uji eksak yang sesuai desain bila diperlukan. Jangan menyimpulkan tidak ada hubungan hanya dari p besar.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
       ],
     },
   ],
@@ -495,6 +509,44 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-freq",
+      "title": "Mini Lab PhD — Frekuensi dan tabel silang caregiving × sarapan",
+      "description": "Hitung frekuensi lengkap/termasuk missing dan lihat expected counts. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* Hanya pada simulasi ini duplikat ID 3 sudah terkonfirmasi identik. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\n/* Simpan raw. Koreksi hanya kode yang diketahui tidak valid pada latihan. */\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc freq data=care_clean;\n  tables care_group / missing;\n  tables care_group*skip_breakfast / chisq expected;\nrun;\n\n",
+      "codeExplanations": [
+        {
+          "code": "tables care_group / missing;",
+          "explanation": "Memasukkan kategori missing sebagai level frekuensi; n=19."
+        },
+        {
+          "code": "tables care_group*skip_breakfast / chisq expected;",
+          "explanation": "Tabel silang, uji Pearson dan expected counts; default mengeluarkan baris missing pada variabel tabel."
+        },
+        {
+          "code": "row percent",
+          "explanation": "Penyebut adalah total baris (kelompok caregiving) yang memiliki data pada tabel silang."
+        }
+      ],
+      "interpretation": [
+        "CARE_GROUP: 0=6,1=5,2=6,missing=2.",
+        "Tabel silang lengkap n=16; jumlah ya masing-masing 2/5,2/5,3/6.",
+        "Pearson χ²≈0,152; df=2; p≈0,927, namun sel harapan kecil sehingga hanya ilustrasi pemeriksaan asumsi.",
+        "Angka simulasi bukan Tabel 3 tesis."
+      ],
+      "exercises": [
+        {
+          "title": "Hitung row percent",
+          "instruction": "Hitung persentase ya pada setiap kategori dari jumlah sel.",
+          "expectedResult": "40%, 40%, 50%."
+        },
+        {
+          "title": "Cek asumsi",
+          "instruction": "Lihat expected count dan jelaskan mengapa p chi-square kurang dapat diandalkan.",
+          "expectedResult": "Expected count seluruh sel <5; pertimbangkan metode eksak yang relevan untuk penelitian nyata."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -506,6 +558,7 @@ run;`,
     'Asosiasi statistik tidak otomatis menunjukkan sebab-akibat.',
     'PROC FREQ membantu menemukan kesalahan kategori dan masalah kualitas data.',
     'Periksa bagaimana missing data memengaruhi denominator.',
+    "Persentase tabel silang bergantung pada penyebut dan missing; angka PROC FREQ mentah tidak sama dengan proporsi tersesuaikan ANCOVA.",
   ],
 
   quiz: {

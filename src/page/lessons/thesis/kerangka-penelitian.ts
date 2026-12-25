@@ -13,10 +13,11 @@ export default createStudyLesson({
     'Mengidentifikasi exposure, outcome, confounder, mediator, dan moderator.',
     'Memahami bagaimana hubungan antarvariabel digambarkan.',
     'Menghubungkan kerangka penelitian dengan hipotesis dan metode analisis.',
+    "Menggambar hipotesis hubungan caregiving, aktivitas, kovariat baseline, mediator dan potensi seleksi sesuai urutan waktu.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin melakukan perjalanan ke sebuah kota. Sebelum berangkat, kamu membuka peta untuk mengetahui titik awal, tujuan, jalan yang akan dilewati, dan kemungkinan hambatan. Kerangka penelitian bekerja seperti peta tersebut. Peneliti dapat melihat apa yang ingin dipelajari, hubungan yang diperkirakan, dan faktor lain yang perlu diperhatikan selama penelitian.',
+    "Kerangka penelitian seperti peta jalur menuju sekolah. Beberapa jalan langsung, yang lain melewati persimpangan. Panah menunjukkan jalur yang kita duga, bukan bukti bahwa semua orang benar-benar memakai jalan itu.",
 
   map: [
     'Tentukan masalah penelitian',
@@ -29,6 +30,20 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — hubungan yang masuk akal, bukan otomatis terbukti",
+      "Tesis melaporkan asosiasi caregiving dan lifestyle, dengan penyesuaian usia pada Studi 1. Salah satu penjelasan yang mungkin adalah tugas caregiving menambah aktivitas harian; penjelasan alternatif adalah perempuan yang lebih aktif atau sehat lebih mampu memberi care. Desain potong lintang tidak memisahkan kemungkinan ini.",
+      "WHO Basic Epidemiology bab 3–4 mengingatkan perancu, bias dan urutan waktu; FAO Dietary Assessment §3.6–3.9 membantu menghubungkan konsep perilaku makan dengan indikator terukur. Kerangka konseptual bukan hasil analisis.",
+      "Kandidat DAG longitudinal: C0 → ΔCare(0–6), C0 → PA12; PA0 → ΔCare(0–6), PA0 → PA12; Care0 → ΔCare(0–6), Care0 → PA12; ΔCare(0–6) → PA12; ΔCare(0–6) → perubahan rutinitas/strain bulan 6–12 → PA12. C0 adalah penyebab bersama baseline yang diasumsikan (misal usia dan kapasitas fisik sebelum interval). Panah perlu dasar literatur.",
+      "Kehilangan follow-up dapat terkait exposure atau kesehatan; seleksi berdasarkan lengkapnya observasi berpotensi menimbulkan bias. Variabel setelah exposure dapat merupakan mediator atau time-varying confounder, sehingga tidak dimasukkan secara otomatis."
+    ],
+    [
+      "Capstone 3 — gambarkan peta konseptual dan pilih kovariat",
+      "Letakkan PA0 dan Care0 di sebelah kiri, ΔCare 0→6 di tengah, PA12 di kanan. Tambahkan C0 (usia, kapasitas fisik awal, status kerja/SES dan karakteristik keluarga yang relevan) sesuai hipotesis, bukan semua kolom. Rinci kapan setiap variabel diukur.",
+      "Estimand awal: asosiasi ΔCare dengan PA12 pada PA0, Care0 serta kovariat baseline yang sama. Tanpa definisi efek intervensi, asumsi identifikasi dan data memadai, jangan menyebut koefisien ini sebagai efek total atau efek langsung kausal.",
+      "Latihan: apakah waktu olahraga bulan 6–12 harus langsung dikontrol? Tidak otomatis; bisa bagian dari jalur atau komponen outcome aktivitas total. Periksa definisi dan waktu, tujuan analisis serta DAG sebelum adjustment.",
+      "Jika ingin menilai modifikasi efek, tentukan subkelompok dan interaksi sejak awal serta kecukupan sampel; p signifikan dalam satu subkelompok dan tidak pada lainnya bukan bukti interaksi."
+    ],
     [
       '1. Apa itu kerangka penelitian?',
       'Kerangka penelitian adalah gambaran mengenai konsep dan variabel yang dipelajari serta bagaimana hubungan di antara mereka diperkirakan terjadi. Kerangka ini membantu peneliti menjelaskan alasan suatu penelitian dilakukan.',
@@ -303,5 +318,6 @@ export default createStudyLesson({
     'Tidak semua variabel harus dimasukkan ke dalam model regresi.',
     'Kerangka penelitian harus sesuai dengan pertanyaan, alat ukur, desain, dan dataset.',
     'Diagram menggambarkan asumsi ilmiah yang masih perlu diperiksa menggunakan bukti.',
+    "DAG adalah asumsi terarah untuk menuntun pengukuran dan adjustment; pemilihan variabel tidak didasarkan hanya pada p-value bivariat.",
   ],
 })

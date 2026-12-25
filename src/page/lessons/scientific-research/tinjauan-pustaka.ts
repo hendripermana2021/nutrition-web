@@ -16,10 +16,11 @@ export default createStudyLesson({
     'Mengembangkan sintesis literatur yang kritis dan logis.',
     'Mengidentifikasi research gap berdasarkan keseluruhan bukti.',
     'Menghubungkan penelitian terdahulu dengan penelitian yang akan dilakukan.',
+    "Membangun sintesis tematik dari sumber metode, tesis dan artikel pembanding berdasarkan kesamaan dan perbedaan desain.",
   ],
 
   analogy:
-    'Bayangkan lima orang mengunjungi sebuah kota. Orang pertama menceritakan transportasinya, orang kedua membahas makanan, orang ketiga menjelaskan lingkungan, dan orang lainnya memiliki pengalaman berbeda. Jika kita hanya menuliskan cerita mereka satu per satu, kita mendapatkan lima ringkasan. Namun, jika kita membandingkan cerita mereka, menemukan kesamaan, memahami perbedaan, dan menyusun gambaran kota secara keseluruhan, kita sedang melakukan sintesis. Begitulah cara kerja tinjauan pustaka.',
+    "Tinjauan pustaka seperti fondasi rumah: bukan menumpuk batu sebanyak mungkin, tetapi memilih bahan yang tepat, menghubungkan dan menilai kekuatannya. Temuan yang berbeda bukan musuh; justru membantu melihat bagian yang belum jelas.",
 
   map: [
     'Define — Tentukan pertanyaan dan cakupan',
@@ -45,6 +46,21 @@ Summary   = Apa yang ditemukan setiap penelitian?
 Synthesis = Apa yang dapat dipahami dari keseluruhan penelitian?`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — tiga tema kajian yang saling terhubung",
+      "Tema 1: caregiving dan waktu — bedakan status caregiver, jam/minggu, penerima care, co-residence dan burden. Tesis memisahkan care orang tua/pasangan. Jangan memakai caregiver burden sebagai sinonim durasi.",
+      "Tema 2: perilaku makan dan aktivitas — bedakan dietary intake kuantitatif dari FFQ, kebiasaan (contoh melewatkan sarapan), dan aktivitas total MET·jam/hari dari exercise. FAO Dietary Assessment §3.6–3.9 mendukung evaluasi error, reproducibility dan validity.",
+      "Tema 3: kualitas bukti dan heterogenitas — WHO Basic Epidemiology bab 3–4 membantu membandingkan desain potong lintang dan longitudinal, bias, confounding serta presisi. Periksa usia, jenis kelamin, konteks budaya, instrumen, model dan definisi estimand.",
+      "Buat matriks: Citation | Population | Exposure | Outcome | Design | Main estimate (unit/CI) | Limitation | relevance. Bedakan artikel primer, tesis dan sumber metode; setiap klaim spesifik memerlukan sitasi yang benar-benar mendukungnya."
+    ],
+    [
+      "Latihan S3 — sintesis dua referensi tesis, bukan daftar ringkasan",
+      "Hiyoshi et al. 2023 (PMID 36930838): repeated survey Eropa usia ≥50, co-resident/out-of-home caregiving, perilaku kesehatan; unhealthy eating meningkat pada gelombang saat laki-laki memberi care serumah (OR 1,26; CI 1,01–1,58). Tidak langsung mengukur kategori durasi tesis.",
+      "Lim et al. 2020 (PMID 32215356): analisis baseline 912 perempuan caregiver–anak berpendapatan rendah di Detroit, paparan chronic stress dan outcome unhealthy dietary behaviors (PR 1,39; CI 1,05–1,84). Tidak boleh menganggap semua subjek caregiver lansia, atau bahwa durasi menyebabkan pola makan tersebut.",
+      "Contoh sintesis (draft English): “Studies of caregiving contexts and caregiver stress suggest that dietary behaviors may vary across populations and exposures (Hiyoshi et al., 2023; Lim et al., 2020). However, these studies do not directly establish how changes in weekly caregiving time relate to quantitatively measured dietary intake and physical activity among older Japanese women.”",
+      "Kalimat terakhir adalah batas relevansi dua artikel, bukan bukti bahwa seluruh literatur belum menjawab pertanyaan. Uji gap dengan pencarian lebih luas; jangan menggabungkan OR dan PR atau outcome berbeda secara langsung. Baca full text sebelum menggunakan sebagai evidence final.",
+      "Latihan: tulis satu paragraf tema dengan (1) klaim yang didukung sumber, (2) perbandingan studi, (3) keterbatasan, (4) pertanyaan berikutnya. Referensi dan matriks awal tersedia pada worksheet."
+    ],
     [
       'Mengapa tinjauan pustaka diperlukan?',
 
@@ -263,5 +279,6 @@ Synthesis = Apa yang dapat dipahami dari keseluruhan penelitian?`,
     'Sintesis harus menjelaskan pola, perbedaan, dan keterbatasan bukti.',
     'Research gap harus berasal dari evaluasi literatur yang memadai.',
     'Hubungkan tinjauan pustaka dengan kontribusi penelitian yang akan dilakukan.',
+    "Sintesis menghubungkan dan menilai bukti berdasarkan pertanyaan, bukan hanya membuat daftar artikel atau menyamakan semua ukuran efek.",
   ],
 })

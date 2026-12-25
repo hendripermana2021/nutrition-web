@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Populasi Penelitian',
   englishTitle: 'Study Population',
@@ -14,10 +17,11 @@ const lesson: StudyLesson = {
     'Membedakan unit pengamatan dan unit analisis.',
     'Memahami pentingnya keterwakilan sampel.',
     'Mengenali bias seleksi dan keterbatasan generalisasi.',
+    "Membedakan populasi target, sumber, sampel dan penyebut analisis kedua studi tesis.",
   ],
 
   analogy:
-    'Bayangkan sebuah restoran memiliki sepuluh panci sup dan kamu ingin mengetahui rasa seluruh sup tersebut. Sepuluh panci merupakan populasi target. Namun, kamu hanya diperbolehkan mencicipi sup dari tiga panci. Ketiga panci tersebut merupakan populasi sumber. Beberapa sendok sup yang kamu ambil merupakan sampel. Jika kamu hanya mencicipi bagian atas tanpa mengaduk sup, hasilnya mungkin tidak mewakili seluruh isi panci. Begitu pula dalam penelitian, cara memilih sampel menentukan seberapa baik sampel dapat memberikan gambaran tentang populasi.',
+    "Bayangkan semua siswa sebuah kota sebagai target. Daftar siswa sekolah yang dapat dijangkau adalah sumber. Siswa yang benar-benar ikut penelitian adalah sampel. Ketiganya belum tentu sama.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -193,6 +197,18 @@ const lesson: StudyLesson = {
         'Hindari kesimpulan yang lebih luas daripada bukti yang tersedia.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Studi 1 tesis Ivo Yuliana (2026) menggunakan peserta Toon Health Study usia ≥60 tahun; analisis dilakukan pada 514 perempuan di Toon City. Caregiver laki-laki tidak dianalisis karena jumlah kecil. Studi 2 melaporkan 1.168 dewasa Jepang usia 21–69 tahun dari survei daring. Populasi sumber yang dapat dijangkau lebih sempit daripada semua penduduk Jepang.",
+        "Pada Tabel 1, kategori total caregiving berjumlah 460 + 22 + 32 = 514. Sebaliknya Tabel 3 kategori caregiving orang tua berjumlah 700 + 232 + 115 + 73 = 1.120, sedangkan Metode Studi 2 menyebut 1.168 peserta. Penyebab selisih tidak dapat ditetapkan dari dokumen; periksa data dan alur inklusi sebelum pelaporan. Orang yang menjadi unit analisis adalah responden caregiver atau pembanding, bukan anggota keluarga yang menerima perawatan.",
+        "Usulan S3: targetkan dewasa Jepang usia 21–69 tahun yang pada baseline tidak memenuhi definisi kebiasaan melewatkan sarapan. Tentukan apakah populasi sumber dibatasi wilayah Ehime atau jaringan rekrutmen tertentu, lalu jelaskan implikasi generalisasi. Tetapkan kriteria inklusi, eksklusi, dan penyebut setiap outcome sebelum analisis.",
+        "Rujukan: tesis, Study design and participants dan Tabel 1, 3; WHO (2006), bab 2–3, khususnya seleksi dan validitas.",
+      ],
+      points: [
+        "Latihan S3: gambar alur populasi target → sumber → direkrut → memenuhi kriteria → dianalisis. Cantumkan alasan dan jumlah pada setiap tahap yang benar-benar diketahui.",
+      ],
+    },
   ],
 
   example:
@@ -209,6 +225,7 @@ const lesson: StudyLesson = {
     'Bias seleksi dapat muncul akibat proses pemilihan atau keikutsertaan peserta.',
     'Unit pengamatan dan unit analisis tidak selalu sama.',
     'Generalisasi harus mempertimbangkan karakteristik populasi dan metode penelitian.',
+    "Jumlah peserta yang dilaporkan dalam metode tidak otomatis sama dengan penyebut setiap tabel analisis.",
   ],
 
   quiz: {

@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Pertanyaan Penelitian',
   englishTitle: 'Research Questions',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Mengenali karakteristik pertanyaan penelitian yang baik menggunakan FINER.',
     'Menggunakan kerangka PICO, PECO, dan SPIDER sesuai jenis penelitian.',
     'Menyusun pertanyaan penelitian yang spesifik dan dapat dijawab.',
+    "Mengubah gap dari tesis S2 menjadi pertanyaan longitudinal yang spesifik dan dapat diuji.",
   ],
 
   analogy:
-    'Pertanyaan penelitian seperti alamat tujuan pada aplikasi peta. Jika kamu hanya menulis “pergi ke suatu tempat”, aplikasi tidak dapat menentukan rute yang tepat. Namun, jika kamu menentukan lokasi, tujuan, dan waktu perjalanan, rute dapat direncanakan. Begitu juga penelitian: pertanyaan yang jelas membantu peneliti menentukan metode, peserta, data, dan analisis yang sesuai.',
+    "Pertanyaan penelitian seperti alamat di peta. Alamat yang jelas membantu memilih rute yang benar; tanpa alamat, kita bisa berjalan jauh tetapi tidak tahu apakah sampai.",
 
   map: [
     'Pilih topik dan temukan masalah',
@@ -207,6 +211,18 @@ const lesson: StudyLesson = {
         'Pertanyaan dan tujuan penelitian harus konsisten dengan variabel, metode pengukuran, desain, dan analisis yang direncanakan.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Pada tesis Ivo Yuliana (2026), Studi 2 menunjukkan bahwa beberapa perilaku makan berbeda menurut caregiving. Misalnya, proporsi tersesuaikan melewatkan sarapan pada laki-laki non-caregiver 23,3% dan caregiver orang tua ≥21 jam/minggu 39,9% (Tabel 3). Karena desain potong lintang, belum diketahui apakah perubahan perilaku mengikuti awal atau peningkatan jam caregiving.",
+        "Contoh pertanyaan S3: pada orang dewasa usia 21–69 tahun di Jepang yang awalnya tidak memiliki kebiasaan melewatkan sarapan, apakah caregiving orang tua ≥21 jam/minggu pada baseline dibanding tidak merawat orang tua berasosiasi dengan kejadian baru kebiasaan melewatkan sarapan selama 12 bulan?",
+        "PECO dan waktu membantu memperjelas pertanyaan, tetapi belum menjamin kelayakan. Gunakan FINER untuk menilai jumlah caregiver dengan jam tersebut, akses data, beban follow-up, etika, dan kontribusi ilmiah. Lakukan tinjauan literatur untuk memastikan gap yang masih terbuka; temuan tesis bukan bukti bahwa belum ada studi longitudinal sejenis.",
+        "Rujukan: tesis, Introduction, Results dan Discussion; WHO (2006), bab 3 dan 5; FAO (2018), bab 4. FINER dan PECO merupakan pengayaan kerangka praktis, bukan kutipan langsung dari sumber.",
+      ],
+      points: [
+        "Latihan S3: bedakan pertanyaan asosiasi, prediksi, dan kausal; buat satu versi pertanyaan untuk setiap tujuan.",
+      ],
+    },
   ],
 
   example:
@@ -221,6 +237,7 @@ const lesson: StudyLesson = {
     'Pertanyaan kuantitatif dan kualitatif memiliki tujuan serta jenis data yang berbeda.',
     'Pertanyaan harus spesifik, netral, dapat dijawab, dan sesuai dengan desain penelitian.',
     'Tujuan penelitian harus konsisten dengan pertanyaan penelitian.',
+    "Pertanyaan S3 harus menyatakan populasi, pembanding, outcome dan periode tanpa mengubah asosiasi menjadi klaim kausal.",
   ],
 
   quiz: {

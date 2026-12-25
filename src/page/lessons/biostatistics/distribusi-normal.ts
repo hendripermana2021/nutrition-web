@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Distribusi Normal',
   englishTitle: 'Normal Distribution',
@@ -17,10 +20,11 @@ const lesson: StudyLesson = {
     'Menghitung dan menafsirkan Z-score.',
     'Membedakan distribusi normal dan distribusi miring.',
     'Memahami cara memeriksa asumsi normalitas dalam penelitian.',
+    "Memeriksa bentuk distribusi caregiving time, asupan, aktivitas dan residual sebelum memilih analisis.",
   ],
 
   analogy:
-    'Bayangkan seorang guru mengukur tinggi badan sejumlah besar siswa dengan usia yang relatif sama. Sebagian besar siswa memiliki tinggi badan yang mendekati rata-rata. Hanya sedikit siswa yang sangat pendek atau sangat tinggi. Jika jumlah siswa pada setiap rentang tinggi badan digambarkan dalam grafik, bentuknya mungkin menyerupai lonceng. Bagian tengah yang tinggi menunjukkan bahwa nilai di sekitar rata-rata lebih umum, sedangkan bagian kiri dan kanan yang semakin rendah menunjukkan bahwa nilai ekstrem lebih jarang ditemukan. Distribusi normal merupakan model matematika untuk menggambarkan pola tersebut.',
+    "Bayangkan tinggi badan siswa di satu kelas. Banyak yang dekat rata-rata, hanya sedikit yang jauh lebih pendek atau lebih tinggi. Jika pola tersebut simetris seperti lonceng, distribusi normal dapat menjadi model yang berguna. Namun tidak semua data berbentuk lonceng.",
 
   map: [
     'Kumpulkan data numerik',
@@ -217,6 +221,19 @@ const lesson: StudyLesson = {
         'Pemilihan metode harus berdasarkan tujuan penelitian, jenis data, desain, dan asumsi model, bukan hanya berdasarkan satu hasil uji normalitas.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Dalam tesis Ivo Yuliana (2026), caregiving time diukur dalam jam per minggu, asupan energi dalam kcal/hari dan aktivitas fisik dalam MET·jam/hari (Studi 1, Metode dan Tabel 1–2). Jam caregiving dapat memuat nilai nol pada non-caregiver serta pemusatan atau kemiringan pada jam tertentu. Bentuk distribusi aktual tidak dapat ditentukan hanya dari mean atau kategori tabel. Dokumen tesis tidak menyediakan data individual atau histogram untuk memeriksa normalitas.",
+        "Contoh hipotetis: misalkan aktivitas fisik memiliki mean 36 MET·jam/hari dan SD 4 MET·jam/hari, dan model normal sesuai. Nilai 42 memiliki z=(42−36)/4=1,5, yaitu 1,5 SD di atas mean. Sekitar 68% nilai akan berada di 32–40 bila distribusi benar-benar normal. Ini angka simulasi, bukan mean dan SD asli Toon Health Study.",
+        "Untuk ANOVA/ANCOVA dan regresi linear, periksa distribusi residual bersyarat pada prediktor, bukan mewajibkan variabel caregiving berdistribusi normal. Outcome biner seperti melewatkan sarapan pada Studi 2 tidak diharapkan normal. Periksa juga ketidaksamaan varians dan pengamatan berpengaruh; bila diperlukan gunakan metode yang sesuai dengan estimand, distribusi, dan struktur data.",
+        "Rujukan: WHO Basic Epidemiology (2006), bab 4, hlm. 67–70 (normal, mean, SD dan inferensi); FAO Dietary Assessment (2018), bab 3.6–3.9 (measurement error dan mutu data); tesis, Metode Studi 1–2.",
+      ],
+      points: [
+        "Latihan SAS pada dataset simulasi: lihat histogram dan Q–Q plot aktivitas fisik atau residual dengan PROC UNIVARIATE. Tampilkan distribusi jam caregiving secara terpisah.",
+        "Tanya: apakah distribusi jam caregiving yang miring otomatis membatalkan model regresi linear? Tidak. Periksa asumsi model terhadap residual dan bentuk hubungan.",
+      ],
+    },
   ],
 
   example:
@@ -237,6 +254,7 @@ const lesson: StudyLesson = {
     'Histogram, Q-Q plot, dan uji normalitas dapat membantu mengevaluasi distribusi.',
     'Tidak semua variabel harus normal untuk digunakan dalam analisis statistik.',
     'Pemilihan metode statistik harus mempertimbangkan desain dan asumsi model.',
+    "Normalitas tidak boleh disimpulkan dari tabel mean saja; bedakan distribusi variabel, distribusi residual, dan distribusi sampling.",
   ],
 
   quiz: {

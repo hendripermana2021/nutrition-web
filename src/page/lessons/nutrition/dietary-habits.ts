@@ -1,6 +1,9 @@
 
 import type { CoreLesson } from '../lessonTypes'
 
+// Dasar pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 bersifat hipotesis, bukan hasil tesis atau kesimpulan kausal.
+
 const lesson: CoreLesson = {
   topic: 'Dietary Habits',
   title: 'Kebiasaan dan Pola Makan',
@@ -17,10 +20,11 @@ const lesson: CoreLesson = {
     'Mengetahui faktor yang memengaruhi pola makan.',
     'Mengenali hubungan antara kebiasaan dan lingkungan.',
     'Memahami cara membangun kebiasaan makan yang lebih sehat.',
+    "Menghubungkan variabel perilaku makan dengan kategori caregiving dan membaca asosiasi tanpa menyimpulkan sebab-akibat.",
   ],
 
   analogy:
-    'Bayangkan kebiasaan makan seperti jalan yang sering kita lewati. Jika setiap pagi kita terbiasa sarapan, lama-kelamaan hal itu menjadi rutinitas. Sebaliknya, jika kita sering melewatkan sarapan, kebiasaan tersebut juga bisa terbentuk. Untuk membuat kebiasaan baru, kita bisa memulai dari langkah kecil yang mudah dilakukan berulang kali.',
+    "Kebiasaan makan seperti jadwal harian. Jika seseorang harus merawat orang tua pada waktu makan, jadwalnya mungkin berubah. Namun orang lain mungkin tetap makan seperti biasa. Penelitian diperlukan untuk mengetahui apakah perbedaan itu terlihat pada suatu kelompok.",
 
   sections: [
     {
@@ -92,10 +96,19 @@ const lesson: CoreLesson = {
         "FAO (2018, hlm. 59–63) menekankan variasi konsumsi antarhari dan konteks budaya. WHO (2006, hlm. 44 dan 55–58) menjelaskan bahwa asosiasi potong lintang dapat dipengaruhi perancu dan tidak membuktikan sebab-akibat.",
       ],
     },
+    {
+      title: "6. Studi kasus tesis S2: jam caregiving dan perilaku makan",
+      paragraphs: [
+        "Dalam survei daring tesis Ivo Yuliana (2026), caregiving untuk orang tua dibagi menjadi non-caregiver, <7, 7–<21 dan ≥21 jam/minggu. Caregiving pasangan dianalisis sebagai non-caregiver versus caregiver karena jumlah caregiver pasangan terbatas.",
+        "Pada laki-laki yang merawat orang tua, proporsi tersesuaikan melewatkan sarapan adalah 23,3% pada non-caregiver dan 39,9% pada kelompok ≥21 jam/minggu (p tren = 0,02; Tabel 3). Pada laki-laki caregiver pasangan, proporsi makan malam larut adalah 55,3% dibanding 32,2% pada non-caregiver (p = 0,01; Tabel 4). Ini menunjukkan asosiasi, bukan efek sebab-akibat.",
+        "Peneliti perlu menentukan definisi operasional perilaku, kategori dan periode rujukan berdasarkan instrumen. Perbedaan perilaku antar kelompok belum tentu mencerminkan perbedaan jumlah energi atau kualitas diet. Usia, pekerjaan dan kondisi kesehatan adalah calon perancu yang harus dipertimbangkan berdasarkan kerangka kausal.",
+        "Pengembangan S3 (usulan): gunakan penelitian longitudinal untuk mengamati apakah kebiasaan makan individu berubah setelah jam caregiving berubah. Evaluasi apakah asosiasi berbeda menurut jenis kelamin dengan uji interaksi, bukan hanya membandingkan p-value antar subkelompok.",
+      ],
+    },
   ],
 
   example:
-    'Andi sering melewatkan sarapan karena bangun terlalu siang. Akibatnya, ia merasa lapar ketika belajar di sekolah. Daripada menyalahkan dirinya sendiri, Andi mencoba menyiapkan roti dan telur pada malam sebelumnya. Dengan cara ini, ia memiliki pilihan sarapan yang lebih praktis. Contoh ini menunjukkan bahwa perubahan kebiasaan dapat dimulai dengan memahami penyebab masalah dan membuat langkah kecil yang sesuai.',
+    "Dalam Tabel 3 tesis, proporsi tersesuaikan melewatkan sarapan pada laki-laki non-caregiver adalah 23,3% dan pada caregiver orang tua ≥21 jam/minggu adalah 39,9%. Selisihnya 16,6 poin persentase. Ini bukan kenaikan risiko individu dan tidak menunjukkan urutan sebab-akibat.",
 
   takeaways: [
     'Kebiasaan makan adalah perilaku yang dilakukan berulang kali dalam kehidupan sehari-hari.',
@@ -103,6 +116,7 @@ const lesson: CoreLesson = {
     'Kebiasaan terbentuk melalui pengulangan dan dapat dipengaruhi oleh pemicu di sekitar kita.',
     'Perubahan kecil yang realistis dapat membantu membangun kebiasaan makan yang lebih sehat.',
     'Memahami keadaan seseorang lebih baik daripada menghakimi pilihan makanannya.',
+    "Perbedaan proporsi perilaku makan pada studi potong lintang merupakan asosiasi, bukan bukti bahwa caregiving menyebabkan perilaku tersebut.",
   ],
 
   references: [

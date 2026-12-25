@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Simpangan Baku',
   englishTitle: 'Standard Deviation',
@@ -18,10 +21,11 @@ const lesson: StudyLesson = {
     'Memahami pengaruh nilai ekstrem terhadap simpangan baku.',
     'Membedakan simpangan baku dan standard error.',
     'Menafsirkan simpangan baku dalam penelitian kesehatan dan gizi.',
+    "Menghitung SD sampel dan membedakannya dari SE atau variasi antar mean tersesuaikan di tesis.",
   ],
 
   analogy:
-    'Bayangkan dua kelompok siswa sedang berlatih memanah. Kedua kelompok memiliki pusat tembakan yang sama. Namun, anak panah kelompok pertama berkumpul rapat di sekitar pusat, sedangkan anak panah kelompok kedua tersebar ke berbagai arah. Kelompok pertama memiliki simpangan baku kecil karena hasilnya lebih konsisten. Kelompok kedua memiliki simpangan baku besar karena hasilnya lebih bervariasi. Simpangan baku membantu kita memahami seberapa rapat atau tersebar suatu kelompok data.',
+    "Dua kelompok anak panah sama-sama berpusat di tengah sasaran. Kelompok pertama rapat, kelompok kedua tersebar. SD mengukur seberapa tersebar nilai di sekitar mean, bukan seberapa tepat mean itu diperkirakan.",
 
   map: [
     'Kumpulkan data',
@@ -196,6 +200,19 @@ const lesson: StudyLesson = {
         'Mean dan SD juga perlu dipertimbangkan bersama bentuk distribusi, ukuran sampel, serta tujuan penelitian.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 2 tesis Ivo Yuliana (2026) melaporkan mean aktivitas fisik tersesuaikan untuk kategori total caregiving sebesar 35,4; 34,9; dan 37,1 MET·jam/hari. Nilai itu merangkum kelompok, bukan pengamatan individu. Tidak ada SD individual per kategori pada tabel tersebut; menghitung SD dari tiga mean tidak memberi SD peserta dan tidak mengukur presisi hasil ANCOVA.",
+        "Contoh hipotetis, aktivitas fisik lima peserta A = 32, 34, 36, 38, 40 dan lima peserta B = 28, 32, 36, 40, 44 (MET·jam/hari). Keduanya mean 36. Untuk A, jumlah kuadrat deviasi=40, varians sampel=40/(5−1)=10 dan s≈3,16. Untuk B, jumlah kuadrat deviasi=160, varians=40 dan s≈6,32. B lebih bervariasi walaupun mean sama.",
+        "Untuk S3 laporkan SD bila mean relevan dan pertimbangkan median/IQR untuk distribusi yang miring. SD berhubungan dengan penyebaran individu; SE dengan ketidakpastian estimasi. Periksa pencilan, satuan, nilai mustahil, dan kesalahan recall/porsi sebelum menarik kesimpulan mengenai variasi. Variasi hari ke hari pada asupan juga berbeda dari variasi antarorang.",
+        "Rujukan: WHO (2006), bab 4, hlm. 68–69; FAO (2018), bab 3.1, 3.6–3.9; tesis, Tabel 2.",
+      ],
+      points: [
+        "Latihan SAS: masukkan data A dan B simulasi, gunakan PROC MEANS dengan CLASS group dan statistik MEAN STD; pastikan penyebut varians sampel n−1.",
+        "Latihan: dua kelompok dengan mean serupa dapat mempunyai SD berbeda; apakah ini membuktikan satu kelompok lebih sehat? Tidak.",
+      ],
+    },
   ],
 
   example:
@@ -214,6 +231,7 @@ const lesson: StudyLesson = {
     'SD berbeda dengan range, IQR, dan standard error.',
     'Menambah ukuran sampel tidak otomatis mengurangi SD.',
     'Interpretasikan mean dan SD bersama bentuk distribusi data.',
+    "SD memerlukan informasi penyebaran individu; SD dari beberapa mean kelompok bukan SD peserta.",
   ],
 
   quiz: {

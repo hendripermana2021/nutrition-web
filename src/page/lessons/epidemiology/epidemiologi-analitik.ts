@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Memahami ukuran asosiasi absolut dan relatif.',
     'Memilih ukuran yang sesuai desain.',
     'Menafsirkan ketidakpastian tanpa mengklaim sebab-akibat.',
+    "Menginterpretasikan perbedaan proporsi tersesuaikan pada tesis tanpa menyebutnya risiko kejadian baru.",
   ],
-  analogy: 'Buku WHO memberikan contoh membandingkan kelompok dengan riwayat merokok yang berbeda untuk mengukur kejadian stroke. Bayangkan dua kelas yang ingin dibandingkan hasil ujiannya: melihat nilai satu kelas saja tidak cukup. Kita perlu kelas pembanding, ukuran kelompok, dan kondisi lain yang dapat memengaruhi nilai.',
+  analogy: "Dua kelas mengikuti ujian. Melihat hasil satu kelas saja belum cukup. Untuk mengetahui apakah hasil berbeda, bandingkan keduanya lalu periksa apakah kondisi belajarnya sebanding.",
   map: [
     'Tentukan paparan dan outcome',
     'Pilih kelompok pembanding',
@@ -82,12 +83,21 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 3 tesis Ivo Yuliana (2026) menunjukkan proporsi tersesuaikan melewatkan sarapan pada laki-laki non-caregiver sebesar 23,3% dan pada caregiver orang tua ≥21 jam/minggu sebesar 39,9% (p tren 0,02). Selisih proporsi model adalah 39,9 − 23,3 = 16,6 poin persentase; rasio dua proporsi tersesuaikan yang dilaporkan sekitar 1,71. Rasio turunan ini bukan RR insidensi atau koefisien langsung model.",
+        "Tesis menggunakan ANCOVA untuk estimasi mean atau proporsi tersesuaikan dan regresi linear untuk menilai tren kategori; uraian Metode dan judul tabel berbeda dalam penyebutan penyesuaian usia/jenis kelamin, sehingga spesifikasi model asli perlu diperiksa sebelum replikasi. P tren menguji bentuk tren yang ditetapkan, bukan otomatis beda pasangan dua kelompok.",
+        "Pengayaan S3: tentukan estimand dan skala (selisih prevalensi atau prevalence ratio), estimasi interval kepercayaan, dan pertimbangkan regresi Poisson dengan varians robust atau standardisasi prediksi untuk outcome biner potong lintang. Ini pengayaan metodologis, bukan metode yang dinyatakan telah digunakan dalam tesis.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 2, hlm. 20–22 dan 34–36 (ukuran insidensi dan perbandingan); Bab 3, hlm. 44–58 (rancangan dan kesalahan); Bab 4, hlm. 70–72 (inferensi).',
         'FAO. Dietary Assessment (2018). Bab 4, hlm. 79–85 (tujuan, desain, dan pemilihan metode).',
         'PR, prevalence odds ratio, dan pilihan model untuk outcome numerik merupakan penjelasan metodologis pelengkap, bukan kutipan langsung dari bab tersebut.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -97,6 +107,7 @@ const lesson: StudyLesson = {
     'Pilih RR, RD, IRR, PR, atau OR berdasarkan desain dan outcome.',
     'Odds berbeda dengan risiko.',
     'Laporkan estimasi, interval kepercayaan, dan keterbatasan.',
+    "Ukuran asosiasi dan intervalnya lebih informatif daripada p-value saja; interpretasi harus sesuai desain.",
   ],
   quiz: {
     question: 'Risiko pada kelompok terpapar 20% dan pembanding 10%. Berapa RR dan RD?',

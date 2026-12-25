@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Perancangan Kuesioner',
   englishTitle: 'Questionnaire Design',
@@ -14,10 +17,11 @@ const lesson: StudyLesson = {
     'Menentukan periode ingatan dan pilihan jawaban yang sesuai.',
     'Memahami urutan pertanyaan, uji coba, validitas, dan reliabilitas.',
     'Mengetahui cara menjaga kenyamanan dan kerahasiaan responden.',
+    "Mengadaptasi prinsip instrumen tesis untuk kuesioner caregiver dengan definisi dan validasi yang jelas.",
   ],
 
   analogy:
-    'Kuesioner seperti alat ukur panjang. Penggaris yang bengkok mungkin tetap menunjukkan angka dengan rapi, tetapi hasilnya tidak akurat. Begitu juga kuesioner: pertanyaannya bisa terlihat bagus, tetapi jika responden salah memahami maksudnya, informasi yang dikumpulkan mungkin tidak menggambarkan keadaan sebenarnya. Karena itu, kuesioner harus dirancang dan diuji sebelum digunakan.',
+    "Kuesioner seperti penggaris untuk mengukur hal yang tidak terlihat langsung. Jika garis ukur atau petunjuknya membingungkan, jawaban rapi sekalipun bisa salah.",
 
   map: [
     'Tentukan tujuan dan konsep yang ingin diukur',
@@ -204,6 +208,18 @@ const lesson: StudyLesson = {
         'Kumpulkan hanya informasi yang benar-benar diperlukan.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) menanyakan caregiving melalui kuesioner mandiri untuk orang tua dan pasangan. Studi 1 memakai FFQ satu minggu (jumlah dan frekuensi makanan), diperiksa dietisien, JALSPAQ untuk aktivitas fisik, serta item durasi tidur dari PSQI. Studi 2 menggunakan pertanyaan Japanese Specific Health Checkups dan item tambahan mengenai kebiasaan makan. Tidak semua instrumen mengukur konstruk atau satuan yang sama.",
+        "Contoh item rancangan S3 (ilustratif, bukan wording asli atau instrumen tervalidasi): “Selama tujuh hari terakhir, kira-kira berapa total jam Anda memberikan perawatan kepada orang tua?” Jawaban angka jam, dengan pilihan terpisah tidak merawat/tidak tahu/tidak ingin menjawab. Contoh item outcome: “Selama tujuh hari terakhir, pada berapa hari Anda melewatkan sarapan?” Jawaban 0–7 hari. Definisikan aktivitas perawatan dan sarapan, serta aturan jam tumpang tindih sebelum uji coba. Periode tujuh hari ini merupakan usulan, bukan klaim bahwa item caregiving tesis menggunakan wording tersebut.",
+        "FAO (2018, bab 3) menekankan variasi antarhari, estimasi porsi, data komposisi pangan, reproducibility, dan validity. Lakukan cognitive interview, pilot, review ahli, dan pengujian reliabilitas/validitas sesuai konstruk. Untuk studi longitudinal, samakan periode rujukan tiap kunjungan dan minimalkan beban caregiver. Gunakan FFQ atau recall berulang bila outcome memerlukan data asupan, bukan hanya perilaku.",
+        "Rujukan: tesis, Assessment of caregiving, dietary habits dan lifestyle factors; FAO (2018), bab 2–4; WHO (2006), bab 3, hlm. 54–58.",
+      ],
+      points: [
+        "Latihan S3: buat tabel konstruk → variabel → definisi → item → pilihan jawaban → kode → pemeriksaan validitas. Tandai item baru sebagai belum tervalidasi.",
+      ],
+    },
   ],
 
   example:
@@ -218,6 +234,7 @@ const lesson: StudyLesson = {
     'Validitas berkaitan dengan ketepatan pengukuran, sedangkan reliabilitas berkaitan dengan konsistensi.',
     'Instrumen yang sudah digunakan sebelumnya tetap perlu diperiksa kesesuaiannya dengan bahasa, budaya, populasi, dan tujuan penelitian.',
     'Etika dan perlindungan data merupakan bagian penting dari perancangan kuesioner.',
+    "Kuesioner yang jelas tetap memerlukan evaluasi validitas, reliabilitas dan kesesuaian budaya/populasi.",
   ],
 
   quiz: {

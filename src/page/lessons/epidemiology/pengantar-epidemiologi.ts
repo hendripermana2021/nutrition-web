@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Membedakan pendekatan individu dan populasi.',
     'Memahami distribusi, frekuensi, dan determinan.',
     'Membedakan epidemiologi deskriptif dan analitik.',
+    "Mengidentifikasi populasi, paparan, outcome, dan tujuan penelitian pada tesis S2.",
   ],
-  analogy: 'Bayangkan petugas sekolah menerima laporan banyak siswa sakit perut. Seorang dokter membantu siswa yang sedang sakit. Epidemiolog mencari pola: siapa yang sakit, di kelas mana, kapan mereka sakit, dan makanan apa yang mungkin sama. Seperti penyelidikan John Snow tentang kolera dalam buku WHO, pola dapat menuntun kita pada sumber masalah, tetapi dugaan harus diuji dengan perbandingan.',
+  analogy: "Bayangkan satu kelas sering terlambat. Guru mencatat siapa yang terlambat, kapan, dan seberapa sering. Lalu guru membandingkan kelompok untuk mencari faktor yang berkaitan. Epidemiologi melakukan hal serupa pada populasi, bukan hanya satu orang.",
   map: [
     'Tentukan masalah dan populasi',
     'Gambarkan orang, tempat, dan waktu',
@@ -85,11 +86,20 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, meneliti keterkaitan waktu merawat anggota keluarga (paparan) dengan pola makan dan gaya hidup (outcome). Studi 1 menggunakan data 514 perempuan Jepang usia ≥60 tahun dari Toon Health Study (2015–2018); Studi 2 melaporkan 1.168 peserta dewasa usia 21–69 tahun melalui survei daring (Januari–Februari 2025). Kedua analisisnya potong lintang (Metode Studi 1–2).",
+        "Pengukuran dilakukan pada kelompok, kemudian dibandingkan. Pertanyaan analitiknya bukan apakah semua caregiver mempunyai kebiasaan yang sama, melainkan apakah distribusi perilaku berbeda menurut caregiving. Hal ini menerapkan ruang lingkup epidemiologi menurut WHO (2006, bab 1).",
+        "Pengayaan S3: gunakan PECO untuk merumuskan pertanyaan; P = populasi caregiver yang ditetapkan, E = jam caregiving lebih tinggi, C = kelompok pembanding yang jelas, O = perilaku makan atau perubahan perilaku. Bila meneliti perubahan, tambahkan periode tindak lanjut. Jangan menganggap asosiasi sebagai kausalitas.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 1, hlm. 1–6 (pengertian dan penggunaan; Kotak 1.1, John Snow); Bab 2, hlm. 17–22 (frekuensi); Bab 3, hlm. 39–40 (deskriptif dan analitik).',
         'FAO. Dietary Assessment (2018). Bab 4, hlm. 79–85 (tujuan dan pemilihan metode penilaian asupan).',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -99,6 +109,7 @@ const lesson: StudyLesson = {
     'Frekuensi perlu penyebut yang tepat.',
     'Deskriptif menggambarkan; analitik membandingkan.',
     'Bukti membantu pencegahan, tetapi perlu interpretasi hati-hati.',
+    "Penelitian epidemiologi menghubungkan pertanyaan, populasi, pengukuran, pembanding, dan batas kesimpulan.",
   ],
   quiz: {
     question: 'Sekolah A memiliki 30 kasus dari 300 siswa dan B 20 dari 100. Sekolah mana memiliki proporsi kasus lebih besar?',

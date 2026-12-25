@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Membandingkan Dua Kelompok',
   englishTitle: 'Comparing Two Groups',
@@ -24,10 +27,11 @@ const lesson: StudyLesson = {
     'Membedakan signifikansi statistik dan relevansi praktis.',
     'Memilih metode perbandingan berdasarkan desain penelitian.',
     'Menerapkan perbandingan kelompok dalam penelitian gizi.',
+    "Memilih metode perbandingan berdasarkan jenis outcome dan desain pada kedua studi tesis.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin mengetahui apakah metode belajar A lebih efektif daripada metode belajar B. Jika metode A diberikan kepada kelas pertama dan metode B kepada kelas kedua, guru membandingkan dua kelompok siswa yang berbeda. Namun, jika guru mengukur nilai siswa yang sama sebelum dan sesudah menggunakan metode belajar baru, setiap nilai sebelum memiliki pasangan nilai sesudah. Kedua situasi sama-sama membandingkan dua kondisi, tetapi membutuhkan cara analisis yang berbeda. Guru juga perlu mempertimbangkan apakah perbedaan nilai cukup besar untuk dianggap penting, bukan hanya apakah hasilnya signifikan secara statistik.',
+    "Membandingkan dua kelas berbeda seperti membandingkan dua kelompok independen. Membandingkan siswa yang sama sebelum dan sesudah pelajaran adalah pasangan. Cara analisis harus mengikuti siapa yang diukur.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -343,6 +347,19 @@ const lesson: StudyLesson = {
         'Hindari menyimpulkan bahwa dua kelompok sama hanya karena p-value lebih besar dari 0,05.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 4 tesis Ivo Yuliana (2026), caregiving pasangan dibagi menjadi caregiver dan non-caregiver karena kelompok kecil. Pada laki-laki, proporsi tersesuaikan makan malam larut 55,3% dan 32,2% (p=0,01); selisih 23,1 poin persentase. Pengukuran kedua kelompok bukan pasangan sebelum-sesudah. Outcome biner, sehingga bukan perbandingan mean variabel kontinu. Tesis melaporkan proporsi ANCOVA, bukan uji-t mentah untuk membandingkan persentase tabel.",
+        "Contoh numerik hipotetis: dua kelompok berbeda masing-masing n=40, mean aktivitas 35 versus 37 MET·jam/hari, SD=4 pada kedua kelompok. Jika asumsi Welch t-test sesuai, selisih kelompok kedua minus pertama 2, SE≈0,894, CI 95%≈0,22–3,78, p≈0,028. Data dan hasil tersebut hanya simulasi. Asosiasi kasar masih dapat dipengaruhi perancu.",
+        "Pengembangan S3: untuk outcome numerik sebelum-sesudah pada peserta yang sama, analisis perbedaan dalam individu (paired t-test jika sesuai); untuk membandingkan perubahan dua kelompok observasional gunakan model longitudinal atau baseline-adjusted sesuai estimand. Bila outcome kejadian baru melewatkan sarapan, estimasi risiko pada kedua kelompok dan laporkan kontras yang sesuai. Jangan memakai paired test pada dua kelompok independen.",
+        "Rujukan: WHO (2006), bab 4, hlm. 73–74 (uji-t dan chi-square), bab 3 (desain dan bias); tesis, Tabel 2–4.",
+      ],
+      points: [
+        "Latihan pilih metode: mean aktivitas fisik dua kelompok berbeda → Welch t-test untuk perbandingan kasar bila asumsi memadai; outcome biner → ukuran proporsi dan metode kategorik; mean sebelum-sesudah orang sama → paired test jika sesuai.",
+        "Latihan SAS: PROC TTEST untuk contoh numerik; PROC FREQ untuk tabel biner kasar, bukan mengganti model adjusted tesis.",
+      ],
+    },
   ],
 
   example:
@@ -365,6 +382,7 @@ const lesson: StudyLesson = {
     'Perbandingan kelompok observasional dapat dipengaruhi confounding.',
     'Data hilang dan struktur pengelompokan perlu diperhatikan.',
     'Laporkan estimasi efek, confidence interval, dan karakteristik kelompok.',
+    "Membandingkan data dua kelompok tidak berarti selalu menggunakan t-test; desain, jenis outcome dan estimand menentukan metode.",
   ],
 
   quiz: {

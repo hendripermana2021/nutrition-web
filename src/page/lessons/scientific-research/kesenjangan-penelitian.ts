@@ -15,10 +15,11 @@ export default createStudyLesson({
     'Mengevaluasi pentingnya suatu research gap.',
     'Merumuskan research gap dalam bahasa akademik.',
     'Menghubungkan research gap dengan tujuan dan desain penelitian.',
+    "Merumuskan kandidat research gap S3 yang berasal dari keterbatasan tesis, tetapi masih harus divalidasi melalui pencarian bukti baru.",
   ],
 
   analogy:
-    'Bayangkan sebuah puzzle bergambar pemandangan. Sebagian besar potongan sudah dipasang oleh peneliti sebelumnya, tetapi masih ada bagian yang kosong. Tugas peneliti berikutnya adalah menemukan potongan yang hilang dan menentukan apakah potongan tersebut penting untuk memahami gambar secara keseluruhan. Research gap adalah bagian puzzle yang belum lengkap, sedangkan penelitian baru berusaha mengisi bagian tersebut.',
+    "Research gap seperti potongan puzzle yang belum terpasang. Pastikan bagian itu benar-benar masih kosong dan penting untuk gambar, bukan sekadar karena belum melihat kotak lain. Penelitian baru harus mampu mengisi potongan itu dengan desain yang tepat.",
 
   map: [
     'Pahami topik penelitian',
@@ -30,6 +31,21 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — keterbatasan terdokumentasi versus gap terbukti",
+      "Tesis Ivo mendokumentasikan dua desain potong lintang, sehingga tidak memastikan apakah durasi caregiving mendahului perubahan diet/aktivitas. Studi 1 tidak menganalisis caregiver laki-laki karena jumlah kecil, sementara studi web tidak memiliki ukuran diet/aktivitas kuantitatif yang sebanding.",
+      "Kandidat gap temporal: apakah perubahan durasi caregiving diikuti perubahan diet atau aktivitas pada individu yang sama? Kandidat gap measurement: apakah pola aktivitas total berbeda dari exercise dan bagaimana hasilnya bila penilaian berulang? Kandidat gap populasi: apakah hubungan berbeda menurut penerima care, usia atau jenis kelamin?",
+      "Hiyoshi et al. (2023; PMID 36930838) telah memakai desain longitudinal untuk caregiver dan kesehatan di Eropa. Karena itu, jangan mengklaim penelitian longitudinal tentang caregiving belum pernah ada. Pertanyaan spesifik durasi, outcome kuantitatif dan konteks Jepang perlu ditelusuri ulang.",
+      "WHO Basic Epidemiology bab 3 mendasari pemilihan desain; FAO Dietary Assessment §3.6–3.9 mendasari instrumentasi, measurement error dan validitas. Keterbatasan suatu studi adalah petunjuk gap, bukan bukti kebaruan literatur global."
+    ],
+    [
+      "Latihan S3 — dari gap menjadi PECO dan rencana pengukuran",
+      "Kandidat pertanyaan: Among Japanese women aged 60 years or older, is a change in weekly family caregiving time associated with subsequent changes in dietary intake or total physical activity?",
+      "P = perempuan Jepang ≥60; E = perubahan durasi caregiving (jam/minggu, berulang); C = durasi stabil/lebih rendah sesuai estimand; O = perubahan asupan atau total aktivitas (tetapkan satu outcome primer). Pertimbangkan kelompok lain jika pertanyaan dan ukuran sampel mendukung.",
+      "Desain usulan: kohort dengan repeated measures atau analisis data kohort yang sesuai, jika tersedia dan disetujui. Ukur paparan sebelum outcome, rencanakan kovariat berdasarkan DAG/teori, missing, validitas instrumen dan analisis sensitivitas; kebutuhan data, etik, kelayakan dan ukuran sampel diperiksa bersama supervisor.",
+      "Contoh gap draft: “The cross-sectional analyses could not determine whether changes in caregiving time preceded changes in dietary or activity patterns. A longitudinal analysis with repeated, comparable measures could help address this question.” Ini usulan lanjutan tesis, bukan klaim novelty absolut.",
+      "Latihan: bedakan (a) keterbatasan yang dinyatakan tesis, (b) pertanyaan yang belum dijawab dua seed papers, (c) gap yang telah dibuktikan dari penelusuran terbaru. Isi (c) hanya setelah pencarian dan sintesis selesai."
+    ],
     [
       'Apa Itu Research Gap?',
 
@@ -922,5 +938,6 @@ Seluruh temuan literatur dalam simulasi ini bersifat hipotetis. Research gap yan
     'Desain penelitian menentukan jenis pertanyaan yang dapat dijawab.',
     'Research gap, novelty, dan contribution memiliki fungsi yang berbeda.',
     'Jangan membuat klaim kebaruan sebelum melakukan pencarian literatur yang memadai.',
+    "Gap yang baik harus penting, didukung literatur, dapat dijawab dengan desain yang layak dan tidak mengklaim “yang pertama” tanpa bukti.",
   ],
 })

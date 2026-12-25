@@ -18,10 +18,11 @@ const lesson: StudyLesson = {
     'Melakukan recoding variabel.',
     'Menangani missing value dalam proses transformasi.',
     'Memvalidasi hasil transformasi menggunakan prosedur SAS.',
+    "Membuat variabel turunan yang mempertahankan nilai asli, kode missing, dan definisi kategori caregiver.",
   ],
 
   analogy:
-    'Bayangkan kamu memiliki resep makanan yang menggunakan satuan gram, tetapi timbanganmu menggunakan kilogram. Kamu perlu mengubah satuannya agar dapat digunakan. Jumlah makanan sebenarnya tidak berubah, hanya cara menyatakan jumlah tersebut. Transformasi variabel bekerja dengan prinsip serupa: mengubah representasi data agar lebih sesuai dengan tujuan tertentu.',
+    "Seperti mengubah satu minggu menjadi tujuh hari: 14 jam per minggu setara dengan rata-rata 2 jam per hari, tetapi tidak berarti setiap hari persis 2 jam. Mengubah satuan atau membuat kelompok seperti menempel label baru tanpa membuang catatan asli.",
 
   map: [
     'Periksa data asli',
@@ -286,6 +287,18 @@ else age_group = 3;`,
         'Jangan melakukan transformasi hanya untuk mendapatkan p-value yang signifikan.',
       ],
     },
+    {
+      "title": "Penerapan tesis S2: satuan dan kategori waktu caregiving",
+      "paragraphs": [
+        "Tesis Ivo Yuliana menggunakan durasi caregiving dalam jam/minggu, dengan tiga kategori pada Studi 1. Studi 2 memakai empat kategori waktu caregiving orang tua (non, positif <7, 7–<21, ≥21) serta caregiving pasangan biner. Jangan menerapkan definisi yang sama otomatis pada populasi lain.",
+        "FAO Dietary Assessment bab 3–4 menekankan satuan, periode dan interpretasi pengukuran. WHO Basic Epidemiology bab 3–4 menekankan definisi operasional serta potensi salah klasifikasi. Transformasi harus berdasarkan rencana analisis dan dicatat."
+      ],
+      "points": [
+        "Gunakan nilai durasi bersih, bukan kode negatif invalid. Bagikan jam/minggu dengan 7 hanya untuk rata-rata harian; nol tetap nol, missing tetap missing.",
+        "Pertahankan durasi kontinu untuk analisis dose-response. Kategori tiga tingkat didefinisikan secara eksplisit, bukan hasil membagi data sembarangan.",
+        "Jika membuat perbandingan biner high versus non, kategori rendah sengaja dikeluarkan (missing pada variabel turunan), bukan dikodekan sebagai non-caregiver. Jangan menyamakan MET·jam/hari dengan kcal."
+      ]
+    },
   ],
 
   example:
@@ -302,6 +315,7 @@ else age_group = 3;`,
     'Recoding membantu menyiapkan variabel kategorik.',
     'Missing dan nilai tidak valid harus ditangani sebelum transformasi.',
     'Selalu validasi hasil dan pertahankan data asli.',
+    "Transformasi yang transparan mempertahankan data asal serta mendokumentasikan unit, ambang dan alasan pengecualian.",
   ],
 
   quiz: {
@@ -1065,6 +1079,52 @@ run;`,
             'LOG_BIOMARKER peserta 2 menjadi 0 dan jumlah nilai logaritma valid bertambah satu.',
         },
       ],
+    },
+    {
+      "id": "phd-caregiver-transform",
+      "title": "Lab tesis: konversi jam dan kategori caregiving",
+      "description": "Turunkan rata-rata jam sehari serta variabel biner untuk kontrast high versus non.",
+      "initialCode": "/* Data sintetis; bukan data individu tesis. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* ID 3 adalah duplikat identik yang sudah diaudit pada latihan. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\ndata care_transform;\n  set care_clean;\n  care_hours_day_avg=care_hours_week/7;\n  care_high_vs_non=.;\n  if care_group=0 then care_high_vs_non=0;\n  else if care_group=2 then care_high_vs_non=1;\nrun;\nproc print data=care_transform;\n  var id care_hours_week care_hours_day_avg care_group care_high_vs_non;\nrun;\nproc freq data=care_transform;\n  tables care_group care_high_vs_non / missing;\nrun;",
+      "codeExplanations": [
+        {
+          "code": "care_hours_day_avg=care_hours_week/7;",
+          "explanation": "Konversi ke rata-rata harian; missing aritmetika SAS tetap missing."
+        },
+        {
+          "code": "care_high_vs_non=.;",
+          "explanation": "Mulai dengan missing untuk kategori yang tidak masuk kontrast."
+        },
+        {
+          "code": "IF care_group=0 ... ELSE IF care_group=2 ...",
+          "explanation": "Hanya non-caregiver=0 dan high=1; kategori rendah tidak digabung."
+        },
+        {
+          "code": "TABLES ... / MISSING;",
+          "explanation": "Audit seluruh kategori dan missing."
+        }
+      ],
+      "interpretation": [
+        "ID 15: 28 jam/minggu → 4 jam/hari rata-rata; ID 11: 7 → 1; non-caregiver 0 → 0.",
+        "care_high_vs_non: 0=6 orang, 1=6 orang, missing=7 orang (5 caregiving rendah, 2 kelompok missing). Total 19.",
+        "Nilai jam asli tetap tersimpan pada care_raw; care_clean menyimpan hasil audit. Variabel baru memiliki definisi berbeda dari care_group."
+      ],
+      "exercises": [
+        {
+          "title": "Cek batas",
+          "instruction": "Periksa ID 11, care_hours_week=7.",
+          "expectedResult": "Termasuk kategori 2 (≥7), care_high_vs_non=1."
+        },
+        {
+          "title": "Cek missing",
+          "instruction": "Periksa ID 16 dan 17.",
+          "expectedResult": "Durasi bersih missing, hasil konversi dan kategori biner juga missing."
+        },
+        {
+          "title": "Definisikan studi 2",
+          "instruction": "Tulis aturan kategori orang tua empat tingkat.",
+          "expectedResult": "0, positif <7, 7–<21, ≥21; missing sebagai missing, tidak otomatis digunakan pada Studi 1."
+        }
+      ]
     },
   ],
 }

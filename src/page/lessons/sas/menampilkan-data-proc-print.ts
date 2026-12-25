@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Menampilkan Data (PROC PRINT)',
   title: 'Menampilkan dan Memeriksa Isi Dataset',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Memeriksa nilai hilang dan kesalahan data.',
     'Memahami pengaruh FORMAT terhadap tampilan data.',
     'Membedakan pemeriksaan visual dan analisis statistik.',
+    "Menggunakan PROC PRINT untuk mengidentifikasi nilai yang membutuhkan validasi, tanpa menghapus data.",
   ],
 
   analogy:
-    'Bayangkan dataset seperti buku absensi sekolah. PROC CONTENTS memberi tahu berapa halaman dan kolom yang tersedia, sedangkan PROC PRINT membuka halaman tersebut agar kita dapat membaca nama, usia, dan kehadiran setiap siswa. Membuka buku tidak mengubah tulisan di dalamnya.',
+    "PROC PRINT seperti membuka lembar kerja dan melihat baris per baris. Kita bisa memilih kolom dan baris yang ingin diperiksa tanpa mengubah data sumber.",
 
   map: [
     'Pilih dataset',
@@ -146,6 +151,15 @@ run;`,
         'PROC FREQ: memeriksa kategori dan frekuensi.',
         'PROC SGPLOT: melihat pola data melalui grafik.',
         'Gunakan data anonim ketika membagikan hasil pemeriksaan.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis menyebut dietisien meninjau pengisian FFQ untuk menjaga mutu. Pemeriksaan manual seperti itu berbeda dari penampilan tabel SAS; PRINT membantu menemukan nilai tidak sesuai, tetapi penentuan apakah data benar tetap memerlukan instrumen dan kamus data.",
+        "Pada CARE_RAW sintetis, tampilkan baris missing durasi atau aktivitas, durasi negatif dan kode outcome 2. Baris ID 16, 17, 18, 19 memenuhi kondisi tersebut. Duplikat ID 3 merupakan masalah terpisah dan harus diperiksa berdasarkan kunci. Dalam SAS, numeric missing diurutkan lebih kecil daripada angka biasa, sehingga missing diperlakukan eksplisit.",
+        "Pengembangan S3: gunakan laporan kontrol kualitas dari data tanpa identitas, batasi kolom yang ditampilkan, dan simpan alasan koreksi. PROC PRINT tidak mendiagnosis bias atau menggantikan analisis statistik.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
       ],
     },
   ],
@@ -513,6 +527,43 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-print",
+      "title": "Mini Lab PhD — Menemukan baris bermasalah",
+      "description": "Tampilkan dataset dan subset baris yang perlu diperiksa. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\nproc print data=care_raw;\n  var id age care_hours_week activity_mets_h_day skip_breakfast;\nrun;\n\nproc print data=care_raw;\n  where care_hours_week = . or care_hours_week < 0\n    or activity_mets_h_day = . or skip_breakfast = 2;\n  var id care_hours_week activity_mets_h_day skip_breakfast;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "input id age care_hours_week activity_mets_h_day skip_breakfast;",
+          "explanation": "Lima kolom data simulasi. Caregiving dicatat per minggu; aktivitas dalam MET·jam/hari; outcome melewatkan sarapan 0/1."
+        },
+        {
+          "code": "where care_hours_week = . or care_hours_week < 0",
+          "explanation": "Mendeteksi missing dan durasi negatif; keduanya dipisahkan secara konseptual dengan kamus data."
+        },
+        {
+          "code": "or activity_mets_h_day = . or skip_breakfast = 2;",
+          "explanation": "Menampilkan missing aktivitas dan kode outcome tidak valid."
+        }
+      ],
+      "interpretation": [
+        "Hasil PRINT pertama menunjukkan 20 baris.",
+        "Subset filter berisi 4 baris: ID 16, 17, 18, 19.",
+        "CARE_RAW masih 20 baris; WHERE pada prosedur hanya memilih observasi untuk keluaran."
+      ],
+      "exercises": [
+        {
+          "title": "Cari baris invalid",
+          "instruction": "Catat nilai yang menyebabkan tiap ID masuk subset.",
+          "expectedResult": "16 durasi missing; 17 durasi −2; 18 aktivitas missing; 19 outcome kode 2."
+        },
+        {
+          "title": "Ubah tampilan",
+          "instruction": "Gunakan VAR id skip_breakfast pada output subset.",
+          "expectedResult": "Hanya dua kolom tampil, filter tetap diterapkan."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -522,6 +573,7 @@ run;`,
     'FORMAT mengubah tampilan tanpa mengubah nilai dasar.',
     'PROC PRINT membantu menemukan missing value dan kesalahan data.',
     'Pemeriksaan visual perlu dilengkapi dengan PROC CONTENTS, MEANS, dan FREQ.',
+    "PROC PRINT membantu menemukan masalah, tetapi nilai tidak boleh otomatis dihapus hanya karena tampak tidak biasa.",
   ],
 
   quiz: {

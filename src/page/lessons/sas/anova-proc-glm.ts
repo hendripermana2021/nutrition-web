@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'ANOVA / GLM (PROC GLM)',
   title: 'Membandingkan Rata-Rata Antar Kelompok',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Menafsirkan F-value dan p-value.',
     'Memahami fungsi uji lanjutan Tukey.',
     'Mengenali asumsi dasar ANOVA.',
+    "Membedakan ANOVA, ANCOVA dan p tren serta membaca mean kasar dan LS-means menggunakan PROC GLM.",
   ],
 
   analogy:
-    'Bayangkan ada tiga kelas yang mengikuti ujian matematika. Kelas A memiliki rata-rata 80, kelas B 75, dan kelas C 60. Apakah perbedaan tersebut benar-benar menunjukkan kemampuan yang berbeda, atau hanya karena nilai setiap siswa memang bervariasi? ANOVA membantu menjawab pertanyaan tersebut dengan membandingkan perbedaan rata-rata antarkelas dengan variasi nilai siswa di dalam masing-masing kelas.',
+    "Tiga kelas memiliki mean nilai berbeda. ANOVA membandingkan variasi antar kelas dengan variasi di dalam kelas. ANCOVA juga mempertimbangkan kovariat, misalnya usia.",
 
   map: [
     'Tentukan outcome numerik',
@@ -189,6 +194,16 @@ quit;`,
         'Pr > F: p-value untuk uji F.',
         'R-Square: proporsi variasi outcome yang dijelaskan model.',
         'Tukey: hasil perbandingan pasangan kelompok.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana menggunakan ANCOVA untuk mean dan proporsi tersesuaikan menurut kategori caregiving, serta regresi linear untuk uji tren. Tabel 2 Studi 1 melaporkan aktivitas fisik 35,4; 34,9; 37,1 MET·jam/hari (p tren <0,01). P tren bukan F omnibus ANOVA, bukan uji setiap pasangan, dan tidak membuktikan pola monoton. Metode menyebut age-adjusted; judul tabel tertentu menyebut usia dan jenis kelamin, sehingga spesifikasi model asli harus dikonfirmasi dari code SAS.",
+        "Latihan CARE_CLEAN menggunakan aktivitas fisik sebagai outcome kontinu. Untuk model tanpa usia, 16 baris memiliki care_group dan activity; mean kasar kelompok 0/1/2 adalah 35,33 / 34,80 / 37,60. F(2,13)≈3,214, p≈0,0734. Model dengan usia sebagai kovariat pada 16 peserta menghasilkan LS-means pada mean age analisis 69,3125 sekitar 35,42 / 34,89 / 37,41; F kategori tersesuaikan (2,12)≈4,973, p≈0,0267. Angka simulasi diverifikasi melalui OLS, bukan hasil tesis dan bukan output SAS yang telah dieksekusi.",
+        "PROC GLM: CLASS menentukan kategori; MODEL mendefinisikan outcome dan prediktor; MEANS adalah mean aritmetika kelompok, LSMEANS menghitung mean berdasarkan model; PDIFF CL menyediakan perbandingan dan interval terkait. Periksa residual, homogenitas varians, linearitas hubungan usia dan outcome, kesesuaian slope, serta independensi. Untuk p tren, definisikan skor kategori melalui protokol. File workflow menyertakan skor ordinal 0/1/2 hanya untuk latihan; tidak merekonstruksi skor median yang dipakai tesis.",
+        "Pengembangan S3: jika outcome biner atau pengukuran berulang gunakan model dan SE sesuai desain/estimand, bukan otomatis PROC GLM klasik. Tidak signifikan bukan bukti mean sama; hasil signifikan tidak membuktikan kausalitas.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data). Dokumentasi SAS: PROC GLM MEANS (https://support.sas.com/documentation/cdl/en/statug/68162/HTML/default/statug_glm_syntax15.htm) dan LSMEANS/PDIFF (https://support.sas.com/kb/24/984.html).",
       ],
     },
   ],
@@ -435,6 +450,48 @@ quit;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-glm",
+      "title": "Mini Lab PhD — ANOVA dan ANCOVA caregiving",
+      "description": "Bandingkan mean aktivitas fisik sebelum dan sesudah mempertimbangkan usia. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* Hanya pada simulasi ini duplikat ID 3 sudah terkonfirmasi identik. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\n/* Simpan raw. Koreksi hanya kode yang diketahui tidak valid pada latihan. */\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\n/* ANOVA kasar untuk outcome kontinu. */\nproc glm data=care_clean;\n  class care_group;\n  model activity_mets_h_day = care_group;\n  means care_group;\nrun;\nquit;\n\n/* ANCOVA contoh: mempertimbangkan usia. */\nproc glm data=care_clean;\n  class care_group;\n  model activity_mets_h_day = care_group age;\n  lsmeans care_group / pdiff cl;\nrun;\nquit;\n",
+      "codeExplanations": [
+        {
+          "code": "class care_group;",
+          "explanation": "Memperlakukan kelompok 0, 1, 2 sebagai kategori."
+        },
+        {
+          "code": "model activity_mets_h_day = care_group;",
+          "explanation": "ANOVA satu faktor: uji kesamaan mean kasar kelompok."
+        },
+        {
+          "code": "model activity_mets_h_day = care_group age;",
+          "explanation": "ANCOVA menambahkan usia sebagai kovariat numerik."
+        },
+        {
+          "code": "lsmeans care_group / pdiff cl;",
+          "explanation": "Meminta LS-means, uji perbandingan, serta interval; opsi lanjutan memerlukan PROC GLM SAS yang sesuai."
+        }
+      ],
+      "interpretation": [
+        "N model = 16: 6 non-caregiver, 5 <7 jam, 5 ≥7 jam; yang hilang pada outcome/paparan tidak terpakai.",
+        "Mean kasar 35,33 / 34,80 / 37,60 MET·jam/hari; p omnibus≈0,0734.",
+        "LS-means pada age analitik rata-rata: 35,42 / 34,89 / 37,41; p kategori tersesuaikan≈0,0267.",
+        "Perhitungan referensi OLS pada simulasi; bukan output asli SAS, bukan angka tesis. Interpreter playground mungkin belum mendukung ANCOVA/LSMEANS."
+      ],
+      "exercises": [
+        {
+          "title": "Bandingkan mean",
+          "instruction": "Jalankan model kasar lalu model age-adjusted di SAS nyata jika simulator tidak mendukung.",
+          "expectedResult": "Mean kasar dan LS-means berbeda; interpretasikan dengan model dan kovariat yang jelas."
+        },
+        {
+          "title": "Bedakan p-value",
+          "instruction": "Apakah p kategori ANCOVA ini sama dengan p tren <0,01 dari tesis?",
+          "expectedResult": "Tidak. Data, model, dan hipotesis berbeda."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -446,6 +503,7 @@ quit;`,
     'ANOVA yang signifikan tidak berarti seluruh kelompok berbeda.',
     'Tukey membantu mengidentifikasi pasangan kelompok yang berbeda.',
     'Periksa asumsi dan besarnya perbedaan sebelum menarik kesimpulan.',
+    "ANCOVA memperhitungkan kovariat; mean kasar, LS-means, p omnibus, p kontras dan p tren menjawab pertanyaan berbeda.",
   ],
 
   quiz: {

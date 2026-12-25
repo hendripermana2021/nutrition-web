@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Statistik Deskriptif',
   englishTitle: 'Descriptive Statistics',
@@ -13,10 +16,11 @@ const lesson: StudyLesson = {
     'Memahami ukuran pusat dan ukuran sebaran.',
     'Memilih tabel dan grafik yang sesuai.',
     'Menafsirkan hasil statistik deskriptif dengan benar.',
+    "Meringkas data caregiving dan outcome tanpa menyamakan persentase sampel dengan estimasi model.",
   ],
 
   analogy:
-    'Bayangkan seorang guru memiliki nilai ujian dari 100 siswa. Membaca seluruh nilai satu per satu tentu melelahkan. Dengan mengetahui rata-rata, nilai tengah, nilai tertinggi, nilai terendah, dan melihat grafik nilai, guru dapat memahami kondisi kelas dengan lebih cepat. Itulah fungsi statistik deskriptif.',
+    "Bayangkan guru memegang daftar nilai satu kelas. Rata-rata, nilai tengah, rentang dan persentase membantu melihat gambaran seluruh kelas tanpa membaca setiap nilai. Statistik deskriptif meringkas data, bukan menjelaskan penyebab.",
 
   map: [
     'Kumpulkan data',
@@ -136,10 +140,23 @@ const lesson: StudyLesson = {
         'Untuk menilai hubungan, ketidakpastian, dan kemungkinan sebab-akibat, diperlukan metode analisis serta desain penelitian yang sesuai.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Tabel 1) melaporkan 514 perempuan usia ≥60 tahun dalam Toon Health Study. Untuk total caregiving, jumlahnya 460 non-caregiver, 22 caregiver <7 jam/minggu dan 32 caregiver ≥7 jam/minggu. Proporsi mentah dari jumlah itu sekitar 89,5%, 4,3% dan 6,2%. Sebanyak 54/514≈10,5% melaporkan caregiving dalam sampel ini; tidak otomatis mewakili semua perempuan Jepang.",
+        "Outcome kontinu seperti energi (kcal/hari), konsumsi kelompok pangan (g/hari), dan aktivitas fisik (MET·jam/hari) dapat diringkas dengan mean (SD) dan/atau median (IQR). Outcome kategorik seperti melewatkan sarapan diringkas n/N dan persentase. Tabel 2–4 tesis juga menyajikan mean/proporsi tersesuaikan menurut model; jangan menyebutnya mean/proporsi mentah atau menebak hitungan dari persentase adjusted.",
+        "Pengembangan S3: buat tabel deskriptif karakteristik baseline menurut kategori jam caregiving; tampilkan n, missing, pembilang dan penyebut per variabel. Periksa distribusi dengan histogram atau boxplot. Metode Studi 2 melaporkan 1.168 peserta, sedangkan kategori orang tua di Tabel 3 berjumlah 1.120; periksa alur peserta, jangan langsung menyimpulkan penyebab selisih 48.",
+        "Rujukan: WHO Basic Epidemiology (2006), bab 2 dan bab 4, hlm. 63–69 (tabel, grafik, ukuran pemusatan/sebaran); FAO Dietary Assessment (2018), bab 3.9 (mutu data); tesis, Metode dan Tabel 1–4.",
+      ],
+      points: [
+        "Latihan SAS pada data simulasi: PROC MEANS untuk n, nmiss, mean, SD, median dan kuartil; PROC FREQ untuk n dan persentase kategori.",
+        "Jangan memakai nilai kosong sebagai 0 atau menyajikan persentase tanpa penyebut yang sesuai.",
+      ],
+    },
   ],
 
   example:
-    'Seorang peneliti mengukur konsumsi protein harian lima perempuan lanjut usia. Hasilnya adalah 40, 50, 50, 60, dan 70 gram. Mean adalah 54 gram, median 50 gram, modus 50 gram, dan rentang 30 gram. Ringkasan ini membantu peneliti memahami pusat dan variasi konsumsi protein tanpa harus membaca seluruh data satu per satu.',
+    'Dalam contoh hipotetis, seorang peneliti mengukur konsumsi protein harian lima perempuan lanjut usia. Hasilnya adalah 40, 50, 50, 60, dan 70 gram. Mean adalah 54 gram, median 50 gram, modus 50 gram, dan rentang 30 gram. Ringkasan ini membantu peneliti memahami pusat dan variasi konsumsi protein tanpa harus membaca seluruh data satu per satu.',
 
   takeaways: [
     'Statistik deskriptif mengubah data mentah menjadi informasi yang mudah dipahami.',
@@ -149,6 +166,7 @@ const lesson: StudyLesson = {
     'Nilai ekstrem dapat memengaruhi hasil ringkasan.',
     'Grafik membantu melihat pola distribusi.',
     'Statistik deskriptif tidak membuktikan hubungan sebab-akibat.',
+    "Statistik deskriptif menjelaskan sampel; mean dan proporsi tersesuaikan adalah hasil model dan harus dilabeli berbeda.",
   ],
 
   quiz: {

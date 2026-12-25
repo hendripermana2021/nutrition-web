@@ -14,10 +14,11 @@ export default createStudyLesson({
     'Menilai kualitas pertanyaan menggunakan prinsip FINER.',
     'Menyesuaikan pertanyaan dengan desain dan ketersediaan data.',
     'Menyusun pertanyaan penelitian dalam bahasa Inggris akademik.',
+    "Merumuskan PECO dan pertanyaan longitudinal lanjutan yang spesifik, terukur, netral dan layak diuji.",
   ],
 
   analogy:
-    'Bayangkan kamu membuka Google Maps dan hanya mengetik “Saya ingin pergi ke tempat yang bagus”. Aplikasi akan kesulitan menentukan rute yang tepat. Namun, ketika kamu memasukkan tujuan yang jelas seperti Ehime University, aplikasi dapat menentukan jalan, jarak, dan waktu perjalanan. Pertanyaan penelitian bekerja seperti tujuan tersebut. Semakin jelas pertanyaannya, semakin mudah menentukan metode untuk menjawabnya.',
+    "Pertanyaan penelitian seperti menentukan alamat tujuan sebelum memakai peta. “Pergi ke tempat bagus” terlalu luas; alamat jelas membantu memilih jalan. Dalam penelitian, tentukan siapa, paparan apa, hasil apa dan kapan pengukuran dilakukan.",
 
   map: [
     'Temukan masalah penelitian',
@@ -72,6 +73,19 @@ is longer caregiving time associated with
 a lower frequency of vegetable consumption?`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — dari topik menjadi pertanyaan",
+      "Tesis Ivo Yuliana (2026) melihat asosiasi caregiving time dengan dietary habits dan lifestyle pada dua studi potong lintang. Studi 1: 514 perempuan Jepang usia ≥60 tahun, Toon Health Study 2015–2018. Paparan = caregiving jam/minggu; outcome meliputi asupan dari FFQ satu minggu dan aktivitas total dari JALSPAQ (MET·jam/hari).",
+      "Studi 2 menggunakan survei web 2025, metode menyebut 1.168 peserta usia 21–69; item perilaku kategorik. Dua populasi terpisah. WHO Basic Epidemiology bab 3–4 menjelaskan perbedaan pertanyaan deskriptif, asosiasi dan inferensi kausal.",
+      "Temuan aktivitas Studi 1 tidak menetapkan apakah caregiving mendahului aktivitas. Kandidat pertanyaan S3: apakah perubahan jam caregiving antara awal dan bulan ke-6 berasosiasi dengan aktivitas total bulan ke-12, setelah mempertimbangkan aktivitas awal dan kovariat baseline? Ini usulan longitudinal, bukan klaim bahwa data atau gap sudah tersedia."
+    ],
+    [
+      "Capstone 1 — susun PECO + waktu",
+      "P = perempuan Jepang usia ≥60 pada baseline dari populasi rekrutmen yang akan ditentukan. E = perubahan durasi total family caregiving dari baseline ke bulan 6 (jam/minggu). C = nilai perubahan yang berbeda; bandingkan tambahan +7 jam/minggu terhadap perubahan yang 7 jam/minggu lebih rendah pada kondisi baseline sama; ΔX=0 sebagai contoh referensi tanpa perubahan.",
+      "O primer = aktivitas total bulan 12 (MET·jam/hari), dengan aktivitas baseline diperhitungkan; asupan diet dari metode yang konsisten dapat menjadi outcome sekunder yang didefinisikan lebih lanjut. T = bulan 0, 6, 12; tentukan jendela kunjungan, kelayakan dan ketersediaan pengukuran.",
+      "Draft English: “Among Japanese women aged 60 years or older at baseline, is a change in weekly family caregiving time over six months associated with total physical activity at 12 months, accounting for baseline activity and prespecified baseline covariates?”",
+      "Latihan: apakah ingin menguji apakah caregiving “menyebabkan” aktivitas meningkat? Tidak; estimand awal adalah asosiasi longitudinal conditional, bukan efek kausal yang teridentifikasi. Validasi gap melalui pencarian literatur, dan konsultasikan desain dengan supervisor."
+    ],
     [
       '1. Apa itu pertanyaan penelitian?',
       'Pertanyaan penelitian atau research question adalah pertanyaan utama yang ingin dijawab melalui proses penelitian ilmiah. Pertanyaan ini menentukan informasi yang perlu dikumpulkan, siapa yang perlu diteliti, dan bagaimana data akan dianalisis.',
@@ -427,5 +441,6 @@ a lower frequency of vegetable consumption?`,
     'Tentukan outcome utama sebelum melakukan analisis.',
     'Sesuaikan bahasa pertanyaan dengan kemampuan desain penelitian.',
     'Jaga konsistensi pertanyaan, tujuan, hipotesis, metode, dan kesimpulan.',
+    "Pertanyaan yang baik mendefinisikan populasi, exposure, pembanding, outcome, jangka waktu dan jenis estimand sebelum memilih analisis.",
   ],
 })

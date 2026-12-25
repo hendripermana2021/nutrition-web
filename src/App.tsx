@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -11,12 +11,14 @@ import {
   Code2,
   FileText,
   FlaskConical,
+  Focus,
   FolderKanban,
   Heart,
   Home,
   Library,
   Leaf,
   Menu,
+  Minimize2,
   Microscope,
   Search,
   Sparkles,
@@ -287,12 +289,24 @@ function App() {
   const [selectedTopic, setSelectedTopic] = useState(modules[0].topics[0])
   const [activeTab, setActiveTab] = useState<'overview' | 'outline' | 'resources'>('overview')
   const [search, setSearch] = useState('')
+  const [isFocusMode, setIsFocusMode] = useState(false)
 
   const activeModule = selectedModuleId === journalLibraryModule.id
     ? journalLibraryModule
     : modules.find((module) => module.id === selectedModuleId) ?? modules[0]
   const ActiveModuleIcon = activeModule.icon
   const normalizedSearch = search.trim().toLocaleLowerCase()
+
+  useEffect(() => {
+    if (!isFocusMode) return
+
+    function exitFocusMode(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsFocusMode(false)
+    }
+
+    window.addEventListener('keydown', exitFocusMode)
+    return () => window.removeEventListener('keydown', exitFocusMode)
+  }, [isFocusMode])
 
   const visibleModules = useMemo(
     () =>
@@ -343,9 +357,16 @@ function App() {
     setActiveTab('overview')
   }
 
+  function enterFocusMode() {
+    setActiveTab('overview')
+    setSidebarOpen(false)
+    setIsFocusMode(true)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
-    <div className="min-h-screen bg-background">
-      <PomodoroTimer />
+    <div className={`min-h-screen bg-background ${isFocusMode ? 'focus-mode' : ''}`}>
+      <PomodoroTimer focusMode={isFocusMode} />
       <FlowerGarden />
       <StudyNotes
         activePageKey={`${selectedModuleId}::${selectedTopic}`}
@@ -364,7 +385,7 @@ function App() {
         />
       )}
 
-      <aside className={`fixed inset-y-0 left-0 z-30 flex w-[276px] flex-col border-r bg-white p-4 transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`${isFocusMode ? 'hidden' : `fixed inset-y-0 left-0 z-30 flex w-[276px] flex-col border-r bg-white p-4 transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}`}>
         <div className="mb-8 flex items-center gap-3 px-1">
           <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800"><Sparkles size={20} /></div>
           <div className="flex flex-col leading-tight">
@@ -466,40 +487,60 @@ function App() {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 lg:ml-[276px]">
-        <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-3 border-b bg-white/90 px-4 backdrop-blur-md md:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <Button aria-label="Buka navigasi" className="lg:hidden" onClick={() => setSidebarOpen(true)} size="icon" variant="ghost">
-              <Menu />
-            </Button>
-            <div className="flex items-center gap-2 truncate text-sm">
-              <span className="truncate text-muted-foreground">Ruang ilmu</span>
-              <ChevronRight className="size-4 text-muted-foreground" />
-              <strong>Dashboard</strong>
+      <main className={`min-w-0 flex-1 ${isFocusMode ? '' : 'lg:ml-[276px]'}`}>
+        {isFocusMode ? (
+          <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-3 border-b bg-white/95 px-3 backdrop-blur-md sm:px-6">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold tracking-[0.14em] text-emerald-800">MODE FOKUS</p>
+              <p className="truncate text-sm font-medium text-emerald-950">{selectedTopic}</p>
             </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2 md:gap-4">
-            <label className="relative block w-[min(48vw,20rem)]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                aria-label="Cari modul atau topik"
-                className="h-9 bg-background pl-9 pr-8 text-sm"
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Cari modul atau topik..."
-                value={search}
-              />
-              <kbd className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border bg-white px-1.5 py-0.5 text-[10px] text-muted-foreground sm:block">/</kbd>
-            </label>
-            <Button aria-label="Notifikasi" className="relative text-muted-foreground" size="icon" variant="ghost">
-              <Bell />
-              <span className="absolute right-2 top-2 size-2 rounded-full bg-amber-500 ring-2 ring-white" />
+            <Button
+              aria-label="Keluar dari mode fokus"
+              className="shrink-0 gap-2"
+              onClick={() => setIsFocusMode(false)}
+              size="sm"
+              variant="outline"
+            >
+              <Minimize2 className="size-4" />
+              <span className="hidden sm:inline">Keluar fokus</span>
+              <span className="sm:hidden">Keluar</span>
             </Button>
-            <div className="flex size-9 items-center justify-center rounded-full bg-emerald-800 text-sm font-semibold text-white">S</div>
-          </div>
-        </header>
+          </header>
+        ) : (
+          <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-3 border-b bg-white/90 px-4 backdrop-blur-md md:px-8">
+            <div className="flex min-w-0 items-center gap-3">
+              <Button aria-label="Buka navigasi" className="lg:hidden" onClick={() => setSidebarOpen(true)} size="icon" variant="ghost">
+                <Menu />
+              </Button>
+              <div className="flex items-center gap-2 truncate text-sm">
+                <span className="truncate text-muted-foreground">Ruang ilmu</span>
+                <ChevronRight className="size-4 text-muted-foreground" />
+                <strong>Dashboard</strong>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2 md:gap-4">
+              <label className="relative block w-[min(48vw,20rem)]">
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  aria-label="Cari modul atau topik"
+                  className="h-9 bg-background pl-9 pr-8 text-sm"
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Cari modul atau topik..."
+                  value={search}
+                />
+                <kbd className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border bg-white px-1.5 py-0.5 text-[10px] text-muted-foreground sm:block">/</kbd>
+              </label>
+              <Button aria-label="Notifikasi" className="relative text-muted-foreground" size="icon" variant="ghost">
+                <Bell />
+                <span className="absolute right-2 top-2 size-2 rounded-full bg-amber-500 ring-2 ring-white" />
+              </Button>
+              <div className="flex size-9 items-center justify-center rounded-full bg-emerald-800 text-sm font-semibold text-white">S</div>
+            </div>
+          </header>
+        )}
 
-        <div className="mx-auto w-full max-w-[1440px] space-y-7 px-4 py-6 md:px-8 md:py-8">
-          <section className="flex flex-wrap items-end justify-between gap-4">
+        <div className={`mx-auto w-full space-y-7 px-4 py-6 sm:px-6 md:py-8 ${isFocusMode ? 'max-w-4xl' : 'max-w-[1440px] md:px-8'}`}>
+          {!isFocusMode && <section className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="mb-2 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">{formattedDate} <span className="px-1 text-emerald-700">✦</span> YOUR LEARNING SPACE</p>
               <h1 className="font-heading text-3xl font-normal leading-tight text-emerald-950 sm:text-4xl">Selamat datang kembali, Sayang <span>🌿</span></h1>
@@ -509,9 +550,9 @@ function App() {
               <span className="text-lg">🔥</span>
               <span><strong className="block text-sm">5 hari</strong><small className="text-xs text-muted-foreground">streak belajar</small></span>
             </div>
-          </section>
+          </section>}
 
-          <section aria-label="Ringkasan modul belajar">
+          {!isFocusMode && <section aria-label="Ringkasan modul belajar">
             <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-emerald-950 via-emerald-900 to-green-800 text-white ring-0">
               <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 size-72 rounded-full border-[40px] border-white/5" />
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-40 size-64 rounded-full bg-emerald-400/10 blur-2xl" />
@@ -530,7 +571,7 @@ function App() {
                 </div>
               </CardContent>
             </Card>
-          </section>
+          </section>}
 
           {/* <section aria-label="Ringkasan progres belajar" className="stats-grid">
             <article className="stat-card">
@@ -599,30 +640,39 @@ function App() {
           </section> */}
 
           <section className="space-y-4" id="lesson-content">
-            <div className="flex flex-wrap items-end justify-between gap-3">
+            {!isFocusMode && <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="mb-1 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">{activeModule.subtitle.toLocaleUpperCase('en')}</p>
                 <h2 className="font-heading text-3xl font-normal text-emerald-950">{activeModule.title}</h2>
               </div>
-              <Badge className="gap-1.5 bg-white px-3 py-1.5 text-muted-foreground" variant="outline">
-                <BookOpen size={14} /> {activeModule.id === journalLibraryModule.id ? 'PDF & gambar' : `${activeModule.topics.length} topics`}
-              </Badge>
-            </div>
+              <div className="flex items-center gap-2">
+                <Badge className="gap-1.5 bg-white px-3 py-1.5 text-muted-foreground" variant="outline">
+                  <BookOpen size={14} /> {activeModule.id === journalLibraryModule.id ? 'PDF & gambar' : `${activeModule.topics.length} topics`}
+                </Badge>
+                {activeModule.id !== journalLibraryModule.id && (
+                  <Button className="gap-2" onClick={enterFocusMode} size="sm" variant="outline">
+                    <Focus className="size-4" />
+                    <span className="hidden sm:inline">Mode fokus</span>
+                    <span className="sm:hidden">Fokus</span>
+                  </Button>
+                )}
+              </div>
+            </div>}
             {activeModule.id === journalLibraryModule.id ? (
               <Suspense fallback={<div className="rounded-xl border bg-white p-8 text-center text-sm text-muted-foreground">Memuat perpustakaan jurnal...</div>}>
                 <JournalLibraryPage />
               </Suspense>
             ) : (
-            <Card className="overflow-hidden">
-              <CardHeader className="flex flex-row items-center gap-3 space-y-0 border-b bg-white px-4 py-4 sm:px-6">
+            <Card className={`overflow-hidden ${isFocusMode ? 'border-0 shadow-none sm:border sm:shadow-sm' : ''}`}>
+              {!isFocusMode && <CardHeader className="flex flex-row items-center gap-3 space-y-0 border-b bg-white px-4 py-4 sm:px-6">
                 <div className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${moduleToneClasses[activeModule.tone]}`}><ActiveModuleIcon size={19} /></div>
                 <div className="min-w-0 flex-1">
                   <CardTitle className="truncate text-base">{activeModule.title}</CardTitle>
                   <p className="mt-1 text-xs text-muted-foreground">{activeModule.subtitle} · {activeModule.topics.length} learning topics</p>
                 </div>
                 {activeModule.id === 'thesis' && <Badge className="hidden gap-1 sm:inline-flex" variant="secondary"><FolderKanban size={13} /> Thesis workspace</Badge>}
-              </CardHeader>
-              <CardContent className="p-4 sm:p-6">
+              </CardHeader>}
+              <CardContent className={isFocusMode ? 'p-0 sm:p-2' : 'p-4 sm:p-6'}>
                 <Tabs
                   className="gap-5"
                   onValueChange={(value) => {
@@ -630,11 +680,11 @@ function App() {
                   }}
                   value={activeTab}
                 >
-                  <TabsList aria-label="Jenis tampilan materi" className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b bg-transparent p-0">
+                  {!isFocusMode && <TabsList aria-label="Jenis tampilan materi" className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b bg-transparent p-0">
                     <TabsTrigger className="flex-none rounded-none px-2 py-2 text-xs sm:px-3 sm:text-sm" value="overview">Overview</TabsTrigger>
                     <TabsTrigger aria-label="Topic outline" className="flex-none gap-2 rounded-none px-2 py-2 text-xs sm:px-3 sm:text-sm" value="outline"><span className="sm:hidden">Outline</span><span className="hidden sm:inline">Topic outline</span><span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px]">{activeModule.topics.length}</span></TabsTrigger>
                     <TabsTrigger className="flex-none rounded-none px-2 py-2 text-xs sm:px-3 sm:text-sm" value="resources">Resources</TabsTrigger>
-                  </TabsList>
+                  </TabsList>}
 
                   <TabsContent className="m-0" value="overview">
                     {activeModule.id === 'nutrition' && selectedTopic === 'Introduction to Human Nutrition' ? (
@@ -715,10 +765,10 @@ function App() {
             )}
           </section>
 
-          <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
+          {!isFocusMode && <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">Built with care for your learning journey <Heart size={13} className="text-rose-500" /></span>
             <span>One topic at a time.</span>
-          </footer>
+          </footer>}
         </div>
       </main>
     </div>

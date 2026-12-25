@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Variabel Independen',
   englishTitle: 'Independent Variables',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Memahami definisi operasional dan kategorisasi variabel.',
     'Memahami pengodean data dan kategori acuan.',
     'Menghindari kesimpulan sebab-akibat yang tidak didukung bukti.',
+    "Mendefinisikan caregiving time sebagai paparan kontinu maupun kategori tanpa salah menyatakan kausalitas.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin mengetahui apakah jumlah cahaya matahari berkaitan dengan pertumbuhan tanaman. Kamu menempatkan beberapa tanaman sejenis di tempat yang mendapatkan jumlah cahaya berbeda. Setelah empat minggu, kamu mengukur tinggi tanaman. Durasi paparan cahaya merupakan variabel independen, sedangkan tinggi tanaman merupakan variabel dependen. Namun, pertumbuhan tanaman juga dapat dipengaruhi oleh air, pupuk, dan jenis tanah. Oleh karena itu, mengetahui variabel independen saja belum cukup untuk membuktikan penyebab suatu hasil.',
+    "Dalam penelitian hubungan waktu belajar dan nilai ujian, jam belajar adalah paparan yang dibandingkan. Nilai adalah hasil. Jam belajar bukan otomatis penyebab nilai karena faktor lain juga berperan.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -236,6 +240,18 @@ const lesson: StudyLesson = {
         'Penelitian observasional dapat mendukung inferensi kausal jika desain, bukti, dan asumsi yang diperlukan memadai.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Assessment of caregiving) menanyakan rata-rata jam per minggu yang digunakan untuk merawat orang tua dan pasangan secara terpisah. Studi 1 menggunakan kategori non-caregiver, <7, dan ≥7 jam/minggu; Studi 2 untuk orang tua non-caregiver, <7, 7–<21, dan ≥21 jam/minggu. Untuk pasangan Studi 2 hanya caregiver/non-caregiver karena jumlah terbatas.",
+        "Usulan data dictionary S3: care_parent_h_week = jam merawat orang tua per minggu, numerik; care_spouse_h_week = jam merawat pasangan per minggu, numerik. Kategori dibuat dari nilai valid, bukan dari data hilang; 0 berarti benar-benar tidak memberikan perawatan sesuai definisi instrumen. Aturan jika seseorang merawat dua penerima harus ditentukan agar tidak menjumlahkan jam yang tumpang tindih.",
+        "Usulan analisis: simpan data jam asli dan kategori yang ditetapkan sebelum melihat hasil; kelompok acuan adalah non-caregiver bila sesuai estimand. Untuk hubungan kontinu, pertimbangkan nonlinieritas agar kategori tidak menghilangkan informasi. Pada kohort, tentukan kapan paparan diukur dan apakah paparan berubah selama follow-up.",
+        "Rujukan: tesis, Assessment of caregiving Studi 1–2; WHO (2006), bab 3 dan 4 (pengukuran dan model). Nama variabel adalah usulan coding, bukan nama kolom asli tesis.",
+      ],
+      points: [
+        "Latihan: kodekan 0, 6, 7, 20, 21 dan data hilang menurut kategori orang tua Studi 2; jangan memasukkan missing ke non-caregiver.",
+      ],
+    },
   ],
 
   example:
@@ -254,6 +270,7 @@ const lesson: StudyLesson = {
     'Satu penelitian dapat memiliki beberapa variabel independen.',
     'Kualitas pengukuran dan pemeriksaan data sangat penting sebelum analisis.',
     'Variabel independen tidak otomatis menunjukkan hubungan sebab-akibat.',
+    "Definisi paparan harus menentukan penerima care, satuan, periode, kategori, acuan dan aturan data hilang.",
   ],
 
   quiz: {

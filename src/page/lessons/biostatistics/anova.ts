@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'ANOVA',
   englishTitle: 'Analysis of Variance (ANOVA)',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Mengenali jenis dan asumsi ANOVA.',
     'Memahami post hoc test dan ukuran efek.',
     'Menafsirkan hasil ANOVA dengan benar.',
+    "Membedakan ANOVA kasar, ANCOVA tersesuaikan, dan uji tren yang digunakan pada penelitian caregiving.",
   ],
 
   analogy:
-    'Bayangkan tiga kelas menggunakan metode belajar berbeda: membaca buku, menonton video, dan praktik langsung. Setelah ujian, rata-rata nilai mereka adalah 60, 75, dan 90. Apakah metode belajar berkaitan dengan perbedaan nilai? Kita perlu melihat bukan hanya rata-rata setiap kelas, tetapi juga seberapa beragam nilai siswa di dalam kelas. ANOVA membantu membandingkan kedua jenis variasi tersebut.',
+    "Tiga kelas memiliki rata-rata ujian berbeda. Sebelum menyimpulkan ada perbedaan nyata, bandingkan jarak rata-rata kelas dengan variasi nilai di dalam kelas. ANOVA mengerjakan perbandingan itu.",
 
   map: [
     'Tentukan kelompok',
@@ -196,10 +200,23 @@ const lesson: StudyLesson = {
         'Signifikansi statistik berbeda dari kepentingan praktis.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Studi 1 tesis Ivo Yuliana (2026, Metode) memakai ANCOVA untuk menghitung mean atau proporsi tersesuaikan dan regresi linear untuk menguji tren kategori. Untuk total caregiving, Tabel 2 mencantumkan mean aktivitas fisik 35,4; 34,9; 37,1 MET·jam/hari pada non-caregiver, <7, dan ≥7 jam/minggu. Nilai p tren <0,01 bukan nilai p omnibus F dari one-way ANOVA, sehingga jangan mengartikan keduanya sama.",
+        "Contoh ANOVA simulasi: tiga kelompok independen, masing-masing n=20, mean aktivitas fisik 34, 36, 38 MET·jam/hari dengan SD sampel 4 pada setiap kelompok. Mean keseluruhan 36; SS_between = 20×[(34−36)²+(36−36)²+(38−36)²]=160; SS_within=3×19×16=912. df_between=2, df_within=57. F=(160/2)/(912/57)=5, p≈0,010. Ini hasil ilustrasi, bukan ANOVA asli tesis.",
+        "Hasil simulasi menguji apakah tidak semua mean sama; tidak menyatakan bahwa semua pasangan berbeda. Untuk menilai selisih kelompok tertentu, tetapkan kontras dan penyesuaian multipel bila relevan. Jika menambahkan usia, model ANCOVA memerlukan pemeriksaan hubungan kovariat dengan outcome, interaksi kelompok × usia bila sesuai, residual dan varians.",
+        "Pengembangan S3: gunakan model yang sesuai outcome dan struktur follow-up. Jika beberapa pengukuran pada individu, pertimbangkan model longitudinal daripada ANOVA independen. Rujukan: WHO (2006), bab 4 (inferensi dan regresi); tesis, Statistical analysis dan Tabel 2. Perhitungan ANOVA merupakan pengayaan metode.",
+      ],
+      points: [
+        "Latihan SAS: pada data simulasi, jalankan PROC GLM dengan CLASS care_group; MODEL activity = care_group; lalu model dengan penambahan age. Bandingkan estimasi kasar dan tersesuaikan.",
+        "Penting: uji keseluruhan kategori, kontras pasangan, dan p tren harus dibedakan.",
+      ],
+    },
   ],
 
   example:
-    'Seorang peneliti membandingkan aktivitas fisik perempuan lanjut usia berdasarkan durasi caregiving rendah, sedang, dan tinggi. Rata-rata aktivitas fisik ketiga kelompok adalah 210, 160, dan 100 menit per minggu. Peneliti menggunakan one-way ANOVA. Jika p-value adalah 0,003, terdapat bukti bahwa tidak semua rata-rata populasi kelompok sama. Post hoc test dapat membantu mengetahui pasangan kelompok yang berbeda. Namun, usia dan kondisi kesehatan mungkin menjadi faktor perancu sehingga hasil tersebut tidak membuktikan hubungan sebab-akibat.',
+    'Dalam contoh hipotetis, seorang peneliti membandingkan aktivitas fisik perempuan lanjut usia berdasarkan durasi caregiving rendah, sedang, dan tinggi. Rata-rata aktivitas fisik ketiga kelompok adalah 210, 160, dan 100 menit per minggu. Peneliti menggunakan one-way ANOVA. Jika p-value adalah 0,003, terdapat bukti bahwa tidak semua rata-rata populasi kelompok sama. Post hoc test dapat membantu mengetahui pasangan kelompok yang berbeda. Namun, usia dan kondisi kesehatan mungkin menjadi faktor perancu sehingga hasil tersebut tidak membuktikan hubungan sebab-akibat.',
 
   takeaways: [
     'ANOVA digunakan untuk membandingkan rata-rata kelompok.',
@@ -209,6 +226,7 @@ const lesson: StudyLesson = {
     'Post hoc test membantu memeriksa pasangan kelompok.',
     'Effect size menggambarkan besarnya perbedaan.',
     'ANOVA tidak otomatis membuktikan sebab-akibat.',
+    "ANCOVA dalam tesis tidak sama dengan ANOVA tanpa kovariat, dan p tren bukan bukti uji omnibus F.",
   ],
 
   quiz: {

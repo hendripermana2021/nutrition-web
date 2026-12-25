@@ -1,6 +1,9 @@
 
 import type { CoreLesson } from '../lessonTypes'
 
+// Dasar pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 bersifat hipotesis, bukan hasil tesis atau kesimpulan kausal.
+
 const lesson: CoreLesson = {
   topic: 'Nutrition and Aging',
   title: 'Gizi dan Proses Penuaan',
@@ -22,10 +25,11 @@ const lesson: CoreLesson = {
     'Mengenali perubahan yang dapat memengaruhi asupan pada usia lanjut.',
     'Memahami perhatian umum terkait protein, cairan, kesehatan tulang, dan keamanan pangan.',
     'Mengetahui kapan hambatan makan perlu dibicarakan dengan tenaga kesehatan.',
+    "Menjelaskan temuan penelitian caregiver lanjut usia dan merancang hipotesis longitudinal tanpa menggeneralisasi berlebihan.",
   ],
 
   analogy:
-    'Tubuh yang menua seperti rumah yang telah lama digunakan: bukan berarti semua bagian rusak, tetapi kebutuhan pemeliharaannya bisa berubah. Pintu yang lebih sulit dibuka, lampu yang perlu diganti, atau akses ke dapur yang tidak nyaman dapat memengaruhi kegiatan sehari-hari. Dalam gizi, hambatan kecil seperti gigi sakit, sulit membuka kemasan, atau kesepian saat makan dapat berdampak pada asupan.',
+    "Penuaan seperti rumah yang telah lama ditempati. Rumah masih dapat berfungsi baik, tetapi kebutuhan pemeliharaannya mungkin berubah. Begitu juga orang lanjut usia: kemampuan makan, bergerak dan mengurus diri berbeda-beda, sehingga kebutuhan dan hambatannya tidak selalu sama.",
 
   sections: [
     {
@@ -100,10 +104,19 @@ const lesson: CoreLesson = {
         "WHO (2006, hlm. 44, 51–58) menjelaskan batasan studi potong lintang dan perancu. Hubungan waktu caregiving dan kebiasaan makan pada satu waktu pengamatan tidak memastikan hubungan sebab-akibat.",
       ],
     },
+    {
+      title: "6. Studi kasus tesis S2: caregiver perempuan lanjut usia",
+      paragraphs: [
+        "Pada Toon Health Study, 514 perempuan Jepang usia ≥60 tahun menjadi responden. Mereka adalah calon atau pelaku caregiver yang diteliti, bukan otomatis orang yang menerima perawatan. Analisisnya potong lintang walaupun Toon Health Study merupakan kohort prospektif (Ivo Yuliana, 2026, Metode Studi 1).",
+        "Tesis melaporkan tidak ada asosiasi signifikan antara waktu caregiving dan asupan makanan, tetapi aktivitas fisik total lebih tinggi pada kelompok ≥7 jam/minggu dibanding non-caregiver. Tidak adanya hasil signifikan tidak membuktikan bahwa semua kelompok memiliki asupan identik. Jumlah caregiver laki-laki pada Studi 1 terlalu kecil sehingga mereka tidak dianalisis.",
+        "Temuan survei daring pada orang dewasa 21–69 tahun berbeda, terutama pada pola makan laki-laki. Dua studi itu memakai populasi dan pengukuran berbeda; hasilnya tidak otomatis menunjukkan bahwa usia atau jenis kelamin menyebabkan perbedaan efek.",
+        "Pengembangan S3 (usulan): ikuti caregiver dari waktu ke waktu untuk menilai perubahan pola makan, fungsi fisik dan aktivitas. Pertimbangkan kondisi kesehatan awal, perubahan beban perawatan, dukungan sosial dan kehilangan peserta selama tindak lanjut. Pilih instrumen yang sesuai untuk lansia; MDD-W bukan indikator tervalidasi untuk perempuan usia ≥60 tahun hanya karena mereka perempuan (FAO, 2018, bab 2.4).",
+      ],
+    },
   ],
 
   example:
-    'Jika seseorang mulai menghindari daging karena sulit dikunyah, tanyakan apa yang membuat makan tidak nyaman. Pemeriksaan gigi atau penyesuaian tekstur yang aman mungkin membantu; pilihan lain seperti telur, ikan lembut, tahu, atau kacang yang diolah sesuai kemampuan dapat dipertimbangkan. Pilihan akhir perlu sesuai kesukaan dan kondisi kesehatannya.',
+    "Contoh ilustratif: dua perempuan berusia 65 tahun memiliki jam caregiving sama. Salah satunya aktif dan mendapat bantuan keluarga, sedangkan yang lain memiliki keterbatasan mobilitas. Waktu caregiving yang sama belum tentu berarti beban, aktivitas atau perubahan pola makan yang sama.",
 
   takeaways: [
     'Penuaan beragam; kebutuhan dan kemampuan makan tidak sama untuk setiap orang.',
@@ -111,6 +124,7 @@ const lesson: CoreLesson = {
     'Protein, cairan, kalsium, dan vitamin D merupakan beberapa perhatian penting dalam gizi lansia.',
     'Keamanan makanan dan kemampuan mengunyah serta menelan perlu diperhatikan.',
     'Kesulitan makan atau penurunan berat yang tidak direncanakan perlu dinilai secara profesional.',
+    "Temuan Toon Health Study berlaku pada konteks sampel dan desainnya; penelitian longitudinal dapat menguji perubahan yang belum dijawab oleh tesis S2.",
   ],
 
   references: [

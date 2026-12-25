@@ -12,8 +12,9 @@ const lesson: StudyLesson = {
     'Membedakan perancu, mediator, dan collider.',
     'Memahami pengendalian pada desain dan analisis.',
     'Membaca perbandingan kasar dan terstratifikasi.',
+    "Memilih calon perancu pada penelitian caregiving dengan mempertimbangkan urutan waktu dan kerangka kausal.",
   ],
-  analogy: 'Bayangkan membandingkan penjualan es krim dari toko A dan B. Toko A berada di tempat yang lebih panas, sedangkan B di tempat sejuk. Jika A menjual lebih banyak, belum tentu produknya lebih menarik. Lokasi yang panas bisa lebih sering dipilih penjual es krim tertentu dan sekaligus membuat pembeli lebih ingin membeli es krim. Sama seperti ilustrasi kopi dan merokok dalam WHO, ada faktor ketiga yang membuat perbandingan tidak setara.',
+  analogy: "Jika penjualan es krim dan penggunaan kipas meningkat bersama, cuaca panas bisa menjelaskan keduanya. Tidak berarti es krim menyebabkan orang memakai kipas. Cuaca panas menjadi contoh calon perancu.",
   map: [
     'Tentukan pertanyaan kausal',
     'Identifikasi faktor sebelum paparan',
@@ -67,11 +68,20 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Metode dan Tabel 1–4) melaporkan estimasi tersesuaikan melalui ANCOVA. Metode menyebut penyesuaian usia, sedangkan judul tabel tertentu menyebut usia dan jenis kelamin. Studi 1 hanya perempuan; pada Studi 2 terdapat stratifikasi jenis kelamin. Untuk replikasi, verifikasi kode SAS dan variabel aktual per model, jangan menebak.",
+        "Contoh hipotesis: pekerjaan sebelum seseorang mulai merawat keluarga dapat memengaruhi jam caregiving sekaligus jadwal makan. Sebaliknya, keterbatasan waktu yang muncul akibat caregiving mungkin berada pada jalur caregiving → waktu makan → perilaku. Jika targetnya total effect, penyesuaian variabel mediator dapat mengubah estimand. Peran variabel ditentukan kerangka kausal dan waktu, bukan hanya p-value.",
+        "Pengayaan S3: buat DAG sebelum memilih kovariat, catat keadaan awal kesehatan, pekerjaan, kondisi sosial dan dukungan. Bedakan perancu awal, mediator, collider, dan faktor yang berubah sepanjang waktu. Bandingkan estimasi kasar dan tersesuaikan beserta interval; sisa perancuan tetap mungkin (WHO, 2006, bab 3, hlm. 55–57; DAG adalah pengayaan metodologis).",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 55–57, Gambar 3.10 dan Kotak 3.7 (perancu kopi, rokok, penyakit jantung; metode pengendalian); Bab 5, hlm. 85–89 (jalur sebab-akibat).',
         'DAG, mediator, collider, dan ilustrasi numerik merupakan pengayaan; buku WHO memberikan dasar perancu, bukan panduan lengkap pemilihan adjustment set modern.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -81,6 +91,7 @@ const lesson: StudyLesson = {
     'Tentukan variabel berdasarkan mekanisme dan urutan waktu.',
     'Mediator dan collider tidak otomatis perlu disesuaikan.',
     'Stratifikasi dan regresi membantu, tetapi perancu tersisa mungkin tetap ada.',
+    "Penyesuaian statistik hanya menangani faktor terukur yang dimodelkan dengan tepat, bukan menghilangkan semua perancu.",
   ],
   quiz: {
     question: 'Menurut contoh WHO, merokok berkaitan dengan konsumsi kopi dan penyakit jantung. Dalam hubungan kopi dengan penyakit jantung, apa peran yang mungkin dimainkan merokok?',

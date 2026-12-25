@@ -20,10 +20,11 @@ export default createStudyLesson({
     'Menghindari visualisasi yang menyesatkan.',
     'Menggunakan SAS untuk menghasilkan tabel dan grafik.',
     'Menyusun tabel dan grafik untuk tesis atau publikasi ilmiah.',
+    "Membuat tabel deskriptif dan grafik aktivitas yang memperlihatkan denominator, unit dan ketidakpastian secara jujur.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin menjelaskan nilai ujian dari 100 siswa. Jika seluruh nilai dituliskan satu per satu, pembaca dapat mengetahui nilai setiap siswa, tetapi sulit melihat pola keseluruhannya. Sebuah tabel ringkasan dapat menunjukkan rata-rata, nilai tertinggi, dan nilai terendah. Histogram dapat memperlihatkan apakah sebagian besar siswa memperoleh nilai tinggi atau rendah. Boxplot dapat menunjukkan variasi dan nilai ekstrem. Tabel seperti daftar informasi yang memberikan angka secara tepat, sedangkan grafik seperti peta yang membantu kita melihat gambaran besar dengan cepat.',
+    "Tabel seperti daftar harga di pasar: angka tepat bisa dicari. Grafik seperti peta pasar: pola dan perbedaan lebih cepat terlihat. Keduanya harus mempunyai label jelas supaya orang tidak salah membaca satuan, kelompok, maupun banyaknya data.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -332,6 +333,20 @@ proc print data=work.regression_results;
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: tabel dan grafik sebagai bukti",
+      "WHO Basic Epidemiology bab 4 menekankan tabel dan grafik yang dapat dimengerti tanpa penjelasan panjang: judul informatif, satuan, kelompok dan sumber. FAO Dietary Assessment §3.6–3.9 membantu menjelaskan metode, kesalahan pengukuran dan quality control pada laporan diet.",
+      "Untuk Studi 1, tampilkan tiga kategori durasi (0, positif <7, ≥7 jam/minggu). Tabel 2 tesis melaporkan adjusted mean aktivitas total 35,4 / 34,9 / 37,1 MET·jam/hari dan p tren <0,01. Jika hanya memakai angka yang tersedia, tampilkan mean tanpa error bar rekaan; jelaskan CI tidak tersedia di tabel tersebut.",
+      "Untuk data individu, boxplot atau dot plot memperlihatkan variasi dan ukuran kelompok; scatterplot sesuai durasi kontinu dan aktivitas. Untuk estimasi model, tampilkan titik dan CI bila tersedia, bukan menyamakan SD dengan CI. P-value tren tidak boleh ditempel sebagai hasil perbandingan dua kelompok.",
+      "Table 1 dan hasil model sebaiknya terpisah: n, missing, mean/SD atau median dan IQR untuk deskriptif; adjusted effect dan interval untuk model. Pada grafik persentase, gunakan denominator valid dan skala wajar."
+    ],
+    [
+      "Lab terpadu 9 — tabel dan visual yang dapat dibaca",
+      "Bagian 9 analysis_lab_workflow.sas membuat PROC SUMMARY serta boxplot aktivitas menurut care_group dan scatterplot durasi–aktivitas. Sumber adalah simulasi 19 individu yang bersih; grafik model memakai kasus yang lengkap.",
+      "Tabel ringkasan: grup 0 _FREQ_=6, N aktivitas=6, mean 35,33, SD 1,63; grup 1 _FREQ_=5, N=5, mean 34,80, SD 1,92; grup 2 _FREQ_=6, N=5, mean 37,60, SD 2,07. Dua orang tanpa kategori dikeluarkan dari rekap. Kategori 2 mempunyai satu aktivitas missing.",
+      "Judul grafik: Aktivitas fisik menurut kategori durasi caregiving (data simulasi). Sumbu durasi jam/minggu atau kategori 0/positif <7/≥7; sumbu aktivitas MET·jam/hari; cantumkan N valid 6/5/5. Jangan membuat garis tren kausal dari tiga mean.",
+      "Latihan: bandingkan tabel kasar simulasi dengan angka adjusted tesis. Apakah keduanya boleh diberi label sama? Tidak: simulasi berbeda peserta dan model; jelaskan crude versus age-adjusted."
+    ],
     [
       '1. Apa itu Tabel dan Visualisasi?',
 
@@ -1445,5 +1460,6 @@ run;`,
     'Grafik tidak membuktikan hubungan sebab-akibat.',
     'Pastikan angka dalam tabel, grafik, dan narasi hasil konsisten.',
     'Tujuan visualisasi ilmiah adalah menyampaikan informasi secara akurat dan transparan.',
+    "Pilih visual sesuai pertanyaan; tampilkan data yang tersedia, unit, N dan ketidakpastian, tanpa menciptakan CI atau mengaburkan kelompok.",
   ],
 })

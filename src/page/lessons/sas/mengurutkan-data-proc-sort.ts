@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Mengurutkan Data (PROC SORT)',
   title: 'Mengurutkan Data dan Memeriksa Duplikasi',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Memahami pengurutan berdasarkan beberapa variabel.',
     'Membedakan duplikasi dan pengukuran berulang.',
     'Menyiapkan dataset sebelum MERGE.',
+    "Membedakan pengurutan, duplikasi identik dan pengukuran berulang pada dataset caregiver.",
   ],
 
   analogy:
-    'Bayangkan sebuah perpustakaan memiliki ratusan buku yang tersusun secara acak. Petugas kemudian menyusun buku berdasarkan nama penulis, lalu tahun terbit. Isi setiap buku tidak berubah, tetapi buku menjadi lebih mudah ditemukan dan dibandingkan. PROC SORT bekerja dengan cara yang sama terhadap baris dataset.',
+    "PROC SORT seperti mengurutkan kartu nama menurut nomor peserta. Kartu dengan nomor sama dapat ditemukan berdekatan, tetapi belum tentu boleh dibuang karena mungkin berasal dari kunjungan berbeda.",
 
   map: [
     'Pilih dataset',
@@ -152,6 +157,15 @@ run;`,
         'Periksa apakah ID memiliki duplikasi.',
         'Gabungkan dataset menggunakan MERGE dan BY.',
         'Periksa jumlah observasi setelah penggabungan.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Kedua analisis tesis potong lintang. Pada CARE_RAW latihan, tiap ID semestinya mewakili satu responden pada satu periode. ID 3 muncul dua kali dengan isi identik. Pada S3 longitudinal, beberapa baris ID sama dapat benar karena kunjungan berbeda; kunci dapat berupa id dan visit/time.",
+        "Gunakan OUT= untuk mempertahankan dataset asli. NODUPKEY menyimpan satu observasi per kombinasi variabel BY, bukan memastikan seluruh kolom identik; DUPOUT= dapat menyimpan baris yang tidak diteruskan. Lab ini membuang satu baris hanya karena duplikat identik sudah diketahui. Jika data nyata memuat nilai berbeda pada ID sama, telusuri sumber dan aturan retensi sebelum menghapus.",
+        "Pengembangan S3: verifikasi satuan analisis, identitas unik, waktu pengukuran, dan sorting sebelum MERGE; hindari many-to-many merge tanpa tujuan dan pemeriksaan. Catat jumlah raw, duplikat dan unique.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data). Dokumentasi SAS: Base SAS 9.4 Procedures Guide, SORT Procedure (https://documentation.sas.com/api/docsets/proc/9.4/content/proc.pdf?locale=en#page=2430).",
       ],
     },
   ],
@@ -523,6 +537,43 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-sort",
+      "title": "Mini Lab PhD — Sort dan audit duplikasi",
+      "description": "Urutkan berdasarkan ID dan simpan baris duplikat ke dataset tersendiri. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* Periksa raw; ID 3 adalah duplikat identik pada data latihan ini. */\nproc sort data=care_raw out=care_sorted;\n  by id;\nrun;\n\nproc sort data=care_sorted out=care_unique nodupkey dupout=care_duplicates;\n  by id;\nrun;\n\nproc print data=care_unique;\nrun;\n\nproc print data=care_duplicates;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "proc sort data=care_raw out=care_sorted;",
+          "explanation": "Mengurutkan ke dataset baru tanpa mengubah raw."
+        },
+        {
+          "code": "by id;",
+          "explanation": "Memakai id sebagai kunci satu kali pengukuran dalam latihan."
+        },
+        {
+          "code": "nodupkey dupout=care_duplicates",
+          "explanation": "Mempertahankan satu baris per ID dan menyimpan baris lain; butuh dukungan opsi pada SAS."
+        }
+      ],
+      "interpretation": [
+        "CARE_RAW tetap 20 baris.",
+        "CARE_UNIQUE berisi 19 ID, CARE_DUPLICATES berisi 1 baris ID 3 yang identik.",
+        "Pada SAS nyata, DUPOUT dapat diaudit. Simulator mungkin belum mendukung DUPOUT; bila demikian, gunakan SAS atau periksa tabel ID terlebih dahulu."
+      ],
+      "exercises": [
+        {
+          "title": "Cek baris duplikat",
+          "instruction": "Bandingkan ID 3 di raw dan duplikat.",
+          "expectedResult": "Kedua baris identik pada kelima kolom."
+        },
+        {
+          "title": "Pikirkan format longitudinal",
+          "instruction": "Jika ID 3 muncul pada baseline dan follow-up, apakah BY id NODUPKEY masih tepat?",
+          "expectedResult": "Tidak; verifikasi unit pengamatan dan gunakan kunci id + visit/time jika memang pengukuran berulang."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -534,6 +585,7 @@ run;`,
     'NODUPKEY harus digunakan dengan definisi kunci yang benar.',
     'ID yang berulang belum tentu merupakan duplikasi.',
     'Pengurutan penting sebelum MERGE berdasarkan BY.',
+    "Jangan menyamakan semua ID berulang dengan kesalahan; definisi kunci dan bukti duplikasi menentukan tindakan.",
   ],
 
   quiz: {

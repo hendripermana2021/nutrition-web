@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Uji Chi-kuadrat',
   englishTitle: 'Chi-square',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Memahami derajat kebebasan dan p-value.',
     'Mengenali asumsi dan keterbatasan uji chi-kuadrat.',
     'Menafsirkan hasil dalam penelitian kesehatan dan gizi.',
+    "Menghitung Pearson chi-square dari hitungan mentah simulasi dan membedakannya dari proporsi adjusted tesis.",
   ],
 
   analogy:
-    'Bayangkan sebuah sekolah memiliki dua kelas dengan jumlah siswa yang sama. Guru ingin mengetahui apakah pilihan buah favorit berhubungan dengan kelas siswa. Jika tidak ada hubungan, proporsi pilihan buah di kedua kelas seharusnya relatif mirip. Jika perbedaannya sangat besar, guru mulai menduga adanya hubungan. Uji chi-kuadrat membantu menilai apakah perbedaan tersebut cukup besar dibandingkan variasi yang mungkin terjadi secara kebetulan.',
+    "Bayangkan dua kelas memilih buah favorit. Jika pilihan tidak terkait dengan kelas, jumlah per kategori seharusnya mendekati jumlah yang diharapkan dari total baris dan kolom. Chi-square menilai seberapa jauh jumlah teramati dari harapan itu.",
 
   map: [
     'Tentukan hipotesis',
@@ -176,10 +180,23 @@ const lesson: StudyLesson = {
         'Pada penelitian yang membutuhkan pengendalian kovariat, metode seperti regresi logistik dapat dipertimbangkan sesuai jenis hasil dan desain penelitian.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Tabel 3) menyajikan proporsi tersesuaikan melewatkan sarapan pada laki-laki non-caregiver 23,3% dan caregiver orang tua ≥21 jam/minggu 39,9% (p tren 0,02). Persentase itu bukan tabel hitungan mentah. Mengalikan persentase adjusted dengan n tidak menghasilkan jumlah kasus sesungguhnya. Tesis melaporkan ANCOVA dan regresi tren, bukan Pearson chi-square untuk p tersebut.",
+        "Contoh tabel 2×2 simulasi: caregiver tinggi 35 melewatkan sarapan dan 65 tidak; non-caregiver 25 melewatkan dan 75 tidak. Tiap baris n=100, total kejadian 60 dan non-kejadian 140. Expected count setiap baris adalah 30 dan 70. Χ²=(35−30)²/30+(65−70)²/70+(25−30)²/30+(75−70)²/70≈2,381; df=1; p≈0,123 tanpa koreksi kontinuitas. Nilai tersebut berbeda dari p tren tesis karena data dan hipotesis berbeda.",
+        "PR simulasi=35%/25%=1,40; POR≈1,62; selisih prevalensi 10 poin persentase. Chi-square menguji independensi kategori, tidak mengukur besar efek dengan sendirinya. Jika expected count kecil pertimbangkan Fisher exact test pada tabel yang sesuai. Pada S3, jika ingin mengendalikan perancu atau menangani follow-up, pilih model yang sesuai outcome, estimand dan struktur data.",
+        "Rujukan: WHO (2006), bab 4, hlm. 74 (chi-square); bab 2 (perbandingan); tesis, Statistical analysis dan Tabel 3. PR/POR adalah pengayaan.",
+      ],
+      points: [
+        "Latihan SAS: buat empat baris kombinasi kategori dengan count 35,65,25,75; PROC FREQ; TABLES care_group*skip_breakfast / CHISQ; WEIGHT count; RUN; periksa expected counts dan uji Pearson.",
+        "Latihan kritis: jelaskan mengapa p≈0,123 dalam simulasi tidak membantah p tren 0,02 yang berasal dari tesis.",
+      ],
+    },
   ],
 
   example:
-    'Seorang peneliti mengamati 100 perempuan lanjut usia. Pada kelompok caregiving pendek, 15 dari 50 peserta memiliki aktivitas fisik rendah. Pada kelompok caregiving panjang, 35 dari 50 peserta memiliki aktivitas fisik rendah. Frekuensi harapan setiap sel adalah 25. Setelah dihitung, diperoleh χ² = 16, df = 1, p-value sekitar 0,000063, dan Cramér’s V = 0,40. Hasil ini memberikan bukti adanya asosiasi antara kategori durasi caregiving dan aktivitas fisik, tetapi tidak membuktikan hubungan sebab-akibat.',
+    'Dalam contoh hipotetis, seorang peneliti mengamati 100 perempuan lanjut usia. Pada kelompok caregiving pendek, 15 dari 50 peserta memiliki aktivitas fisik rendah. Pada kelompok caregiving panjang, 35 dari 50 peserta memiliki aktivitas fisik rendah. Frekuensi harapan setiap sel adalah 25. Setelah dihitung, diperoleh χ² = 16, df = 1, p-value sekitar 0,000063, dan Cramér’s V = 0,40. Hasil ini memberikan bukti adanya asosiasi antara kategori durasi caregiving dan aktivitas fisik, tetapi tidak membuktikan hubungan sebab-akibat.',
 
   takeaways: [
     'Uji chi-kuadrat digunakan untuk data kategorik.',
@@ -191,6 +208,7 @@ const lesson: StudyLesson = {
     'Cramér’s V membantu mengukur kekuatan asosiasi.',
     'Fisher’s Exact Test dapat digunakan untuk tabel 2 × 2 dengan data jarang.',
     'Asosiasi tidak sama dengan hubungan sebab-akibat.',
+    "Chi-square memerlukan frekuensi teramati, bukan persentase tersesuaikan dari model.",
   ],
 
   quiz: {

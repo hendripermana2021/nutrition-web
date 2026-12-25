@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'PICO / PECO',
   englishTitle: 'PICO / PECO',
@@ -14,10 +17,11 @@ const lesson: StudyLesson = {
     'Memahami pentingnya kelompok pembanding dan hasil penelitian.',
     'Mengubah topik yang luas menjadi pertanyaan penelitian yang spesifik.',
     'Menerapkan PICO dan PECO dalam penelitian kesehatan dan gizi.',
+    "Menyusun P(E/I)CO dan waktu untuk analisis tesis dan calon penelitian S3.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin mengetahui apakah pupuk membuat tanaman tumbuh lebih tinggi. Kamu menyiapkan dua kelompok tanaman sejenis. Kelompok pertama diberi pupuk, sedangkan kelompok kedua tidak. Setelah empat minggu, kamu mengukur tinggi tanaman. Tanaman adalah Population (P), pemberian pupuk adalah Intervention (I), tanaman tanpa pupuk adalah Comparison (C), dan tinggi tanaman adalah Outcome (O). Ini adalah contoh PICO. Namun, jika kamu hanya mengamati tanaman yang secara alami mendapatkan jumlah sinar matahari berbeda tanpa mengatur paparannya, kamu menggunakan pendekatan PECO.',
+    "PICO seperti membandingkan dua cara belajar yang sengaja diberikan. PECO seperti membandingkan kebiasaan belajar yang terjadi secara alami. Keduanya membutuhkan kelompok dan hasil yang jelas.",
 
   map: [
     'Tentukan topik penelitian',
@@ -207,6 +211,18 @@ const lesson: StudyLesson = {
         'Tidak perlu memaksakan unsur yang tidak relevan.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "PECO Studi 2 tesis Ivo Yuliana (2026): P = dewasa Jepang usia 21–69 tahun; E = caregiving orang tua dengan durasi tertentu; C = non-caregiver sebagai pembanding; O = perilaku seperti melewatkan sarapan. T = periode survei Januari–Februari 2025. Paparan diamati, bukan diberikan oleh peneliti.",
+        "PECO(T) usulan S3 untuk kohort: P = orang dewasa Jepang usia 21–69 tahun tanpa kebiasaan melewatkan sarapan pada baseline; E = caregiving orang tua ≥21 jam/minggu pada baseline; C = tidak merawat orang tua; O = kejadian baru kebiasaan melewatkan sarapan berdasarkan definisi yang ditetapkan; T = 12 bulan. Kelompok caregiving lain sebaiknya ditetapkan cara analisisnya, bukan dihapus setelah melihat hasil.",
+        "PICO(T) alternatif intervensi: P = caregiver keluarga yang memenuhi kriteria; I = program dukungan penyiapan makanan yang terdefinisi; C = layanan biasa; O = keteraturan sarapan; T = enam bulan. Bila layak, bandingkan melalui pengacakan program, bukan dengan mengacak jam perawatan keluarga.",
+        "Rujukan: tesis, Metode Studi 2; WHO (2006), bab 3 dan 5; FAO (2018), bab 4. PICO/PECO merupakan kerangka praktis pengayaan.",
+      ],
+      points: [
+        "Latihan S3: jelaskan mengapa PECO cocok untuk studi S2 dan PICO cocok untuk evaluasi suatu program dukungan.",
+      ],
+    },
   ],
 
   example:
@@ -223,6 +239,7 @@ const lesson: StudyLesson = {
     'PICO umumnya digunakan untuk pertanyaan intervensi.',
     'PECO umumnya digunakan untuk pertanyaan paparan.',
     'Pertanyaan yang jelas membantu peneliti merencanakan penelitian, tetapi tidak membuktikan hubungan sebab-akibat dengan sendirinya.',
+    "PECO membantu merumuskan paparan observasional; PICO membantu merumuskan intervensi yang benar-benar diberikan.",
   ],
 
   quiz: {

@@ -1,6 +1,9 @@
 
 import type { CoreLesson } from '../lessonTypes'
 
+// Dasar pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 bersifat hipotesis, bukan hasil tesis atau kesimpulan kausal.
+
 const lesson: CoreLesson = {
   topic: 'Nutritional Status',
   title: 'Status Gizi dan Cara Menilainya',
@@ -24,10 +27,11 @@ const lesson: CoreLesson = {
     'Memahami cara menghitung dan keterbatasan IMT.',
     'Membedakan skrining dengan diagnosis.',
     'Memahami pentingnya menilai kondisi seseorang secara menyeluruh.',
+    "Menentukan apakah variabel outcome penelitian menggambarkan asupan, perilaku makan, atau status gizi.",
   ],
 
   analogy:
-    'Bayangkan kita ingin mengetahui apakah sebuah kebun tumbuh dengan baik. Kita tidak cukup hanya mengukur tinggi tanamannya. Kita juga perlu memeriksa kondisi tanah, air, daun, dan akarnya. Begitu juga dengan manusia. Berat dan tinggi badan saja belum cukup untuk mengetahui status gizi. Kita perlu melihat hasil pengukuran tubuh, pemeriksaan kesehatan, kondisi fisik, dan makanan yang dikonsumsi.',
+    "Menilai status gizi seperti memeriksa tanaman. Tinggi tanaman saja tidak cukup; kita juga perlu melihat daun, tanah dan akarnya. Begitu pula berat badan, pemeriksaan tubuh, hasil laboratorium dan asupan makanan saling melengkapi.",
 
   sections: [
     {
@@ -144,10 +148,18 @@ const lesson: CoreLesson = {
         "Pada survei populasi, definisi indikator dan prosedur pengukuran perlu ditetapkan sebelum analisis. WHO (2006, hlm. 15–18 dan 51–58) membahas definisi kondisi kesehatan, kesalahan pengukuran dan validitas.",
       ],
     },
+    {
+      title: "8. Penerapan tesis S2: dari asupan menuju status gizi",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) berfokus pada waktu caregiving, asupan makanan dan perilaku hidup. Tabel 1 melaporkan konsumsi kelompok pangan dan energi, sedangkan Tabel 2–4 melaporkan aktivitas dan perilaku gaya hidup. Tabel tersebut tidak menyajikan diagnosis malnutrisi sebagai outcome.",
+        "FFQ menggambarkan estimasi makanan yang masuk ke tubuh. Status gizi menggambarkan kondisi tubuh. Dua orang dengan konsumsi yang serupa dapat memiliki kondisi berbeda karena kebutuhan, penyakit, penyerapan, obat atau aktivitas yang berbeda (FAO, 2018, hlm. 3).",
+        "Pengembangan S3 (usulan): apabila ingin mempelajari status gizi caregiver, definisikan outcome baru secara eksplisit, misalnya perubahan berat badan atau indikator antropometri yang sesuai. Apabila menilai komposisi tubuh atau status mikronutrien, gunakan ukuran yang sesuai dan hindari menyamakan satu indikator dengan diagnosis seluruh status gizi.",
+      ],
+    },
   ],
 
   example:
-    'Andi dan Budi memiliki berat dan tinggi badan yang sama sehingga IMT mereka juga sama. Namun, Andi aktif berolahraga, sedangkan Budi memiliki kondisi kesehatan yang berbeda. Pola makan dan hasil pemeriksaan mereka juga tidak sama. Karena itu, meskipun IMT keduanya sama, status gizi dan kebutuhan kesehatannya belum tentu sama. Kita perlu melihat informasi lain sebelum membuat kesimpulan.',
+    "Contoh ilustratif: dua caregiver memiliki IMT yang sama dan frekuensi makan yang mirip, tetapi perubahan berat badan, massa otot atau kondisi kesehatannya berbeda. Peneliti tidak dapat menyatakan status gizi keduanya sama hanya berdasarkan IMT dan FFQ.",
 
   takeaways: [
     'Status gizi menggambarkan keadaan tubuh berdasarkan asupan, kebutuhan, dan penggunaan zat gizi.',
@@ -155,6 +167,7 @@ const lesson: CoreLesson = {
     'IMT membantu skrining, tetapi tidak dapat menjelaskan seluruh kondisi tubuh.',
     'Skrining bukan diagnosis. Hasil yang menunjukkan risiko perlu dinilai lebih lanjut.',
     'Penilaian status gizi harus mempertimbangkan kondisi individu secara menyeluruh.',
+    "Tesis S2 tidak menetapkan status gizi klinis caregiver; penelitian lanjutan memerlukan outcome dan instrumen tambahan.",
   ],
 
   references: [

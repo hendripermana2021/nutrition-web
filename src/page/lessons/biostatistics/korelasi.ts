@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Korelasi',
   englishTitle: 'Correlation',
@@ -23,10 +26,11 @@ const lesson: StudyLesson = {
     'Menafsirkan confidence interval dan p-value korelasi.',
     'Membedakan korelasi dari hubungan sebab-akibat.',
     'Menerapkan analisis korelasi dalam penelitian kesehatan dan gizi.',
+    "Menghitung korelasi dari data individual simulasi serta mengenali mengapa mean per kategori tesis tidak cukup.",
   ],
 
   analogy:
-    'Bayangkan kamu mengamati dua orang yang sedang berjalan. Ketika orang pertama mempercepat langkahnya, orang kedua juga cenderung mempercepat langkahnya. Ini menggambarkan korelasi positif. Jika orang pertama mempercepat langkahnya sementara orang kedua memperlambat langkahnya, ini menggambarkan korelasi negatif. Jika kecepatan mereka berubah tanpa pola hubungan yang jelas, korelasinya mungkin mendekati nol. Namun, meskipun keduanya bergerak bersama, kita belum mengetahui apakah salah satu memimpin yang lain atau keduanya mengikuti aba-aba dari orang ketiga. Korelasi menggambarkan pola hubungan, bukan penyebab hubungan tersebut.',
+    "Jika jam belajar dan nilai ujian cenderung meningkat bersama, kedua variabel memiliki hubungan positif. Korelasi mengukur arah dan kekuatan pola tersebut, bukan siapa yang menyebabkan siapa.",
 
   map: [
     'Tentukan dua variabel',
@@ -362,6 +366,19 @@ const lesson: StudyLesson = {
         'Kesimpulan kausal membutuhkan desain penelitian, urutan waktu, asumsi, dan bukti tambahan yang sesuai.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Studi 1) mengukur waktu caregiving dalam jam per minggu dan aktivitas fisik dalam MET·jam/hari. Metode yang dilaporkan adalah ANCOVA dan regresi linear untuk tren kategori, bukan koefisien Pearson atau Spearman dari pasangan data individu. Mengorelasikan tiga mean kelompok di Tabel 2 bukan korelasi antarindividu dan berisiko menyamakan pola agregat dengan pola individu.",
+        "Contoh simulasi lima responden (x = jam caregiving/minggu; y = MET·jam/hari): (0,32), (7,36), (14,33), (21,39), (28,40). Dari data ini Pearson r≈0,850 dan Spearman r_s=0,90. Scatterplot menunjukkan kecenderungan positif dengan pola yang tidak persis lurus. Ini angka latihan, tidak mewakili hasil atau data peserta tesis.",
+        "Walaupun r besar pada lima responden simulasi, p-value Pearson dua sisi≈0,068 dan ketidakpastian tetap besar. Rancang penelitian dengan sampel memadai dan pertimbangkan pembatasan rentang, data nol, pencilan dan error kedua variabel. Bila hubungan nonlinear atau monoton, pilih ukuran berdasarkan pertanyaan dan bentuk data.",
+        "Pengembangan S3: plot jam caregiving kontinu versus aktivitas atau asupan dari data individu yang sah; evaluasi Pearson/Spearman dan interval yang tepat. Jika ingin menilai asosiasi tersesuaikan, pilih regresi sesuai outcome dan confounder. Rujukan: WHO (2006), bab 4, hlm. 75 (correlation); FAO (2018), bab 3.6–3.8; tesis, Metode dan Tabel 2.",
+      ],
+      points: [
+        "Latihan SAS: masukkan lima pasang nilai simulasi dan gunakan PROC CORR PEARSON SPEARMAN; lihat scatterplot terlebih dahulu.",
+        "Jangan membuat korelasi individu dari angka mean kelompok tersesuaikan; diperlukan data berpasangan pada individu.",
+      ],
+    },
   ],
 
   example:
@@ -386,6 +403,7 @@ const lesson: StudyLesson = {
     'Partial correlation dapat merangkum asosiasi yang disesuaikan secara linear.',
     'Correlation matrix membantu mengeksplorasi hubungan beberapa variabel.',
     'Korelasi tidak secara otomatis membuktikan hubungan sebab-akibat.',
+    "Korelasi harus mengikuti unit analisis dan tidak membuktikan sebab-akibat atau menggantikan uji tren kategori.",
   ],
 
   quiz: {

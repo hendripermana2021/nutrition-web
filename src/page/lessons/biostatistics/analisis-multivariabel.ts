@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Analisis Multivariabel',
   englishTitle: 'Multivariable Analysis',
@@ -16,10 +19,11 @@ const lesson: StudyLesson = {
     'Memilih variabel dan metode analisis yang sesuai.',
     'Mengenali overfitting dan multikolinearitas.',
     'Menafsirkan hasil analisis dengan benar.',
+    "Menginterpretasikan penyesuaian model tesis dan merancang analisis yang mengukur estimand S3 secara eksplisit.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin mengetahui mengapa nilai ujian siswa berbeda. Apakah karena lama belajar? Bisa jadi, tetapi waktu tidur, kesehatan, dan pengetahuan awal juga berperan. Jika guru hanya melihat lama belajar, kesimpulannya mungkin kurang tepat. Analisis multivariabel seperti mempertimbangkan beberapa petunjuk sekaligus untuk mendapatkan gambaran yang lebih lengkap.',
+    "Nilai ujian dipengaruhi banyak hal: jam belajar, pengetahuan awal, dan tidur. Membandingkan hanya satu faktor bisa menyesatkan. Model multivariabel melihat beberapa prediktor terhadap satu outcome.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -101,7 +105,7 @@ const lesson: StudyLesson = {
 
         'Adjusted analysis adalah analisis yang mempertimbangkan variabel lain dalam model.',
 
-        'Misalnya, tambahan satu jam caregiving per hari awalnya berkaitan dengan aktivitas fisik yang lebih rendah sebesar 25 menit per minggu.',
+        'Dalam contoh hipotetis (bukan hasil tesis), tambahan satu jam caregiving per hari awalnya berkaitan dengan aktivitas fisik yang lebih rendah sebesar 25 menit per minggu.',
 
         'Setelah mempertimbangkan usia dan kondisi kesehatan awal, hubungan tersebut menjadi 15 menit per minggu lebih rendah.',
 
@@ -206,6 +210,19 @@ const lesson: StudyLesson = {
         'Bedakan asosiasi dari sebab-akibat.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) menggunakan ANCOVA untuk mean atau proporsi tersesuaikan dan regresi linear untuk p tren, menggunakan SAS 9.4. Uraian Metode menyebut penyesuaian usia, sedangkan judul tabel tertentu menyebut usia dan jenis kelamin. Studi 1 hanya perempuan; Studi 2 melaporkan strata laki-laki dan perempuan. Verifikasi kode SAS asli, coding kategori, sampel analisis dan model yang benar sebelum menyatakan spesifikasi persisnya.",
+        "Model ilustratif ANCOVA untuk aktivitas fisik: activity = β0 + β1 I(care_group=<7) + β2 I(care_group=≥7) + β3 age + ε. Dengan non-caregiver sebagai acuan, β2 menaksir selisih mean bersyarat menurut asumsi model; mean tersesuaikan dapat dihitung dengan prosedur yang didefinisikan. Model ini merupakan contoh pembelajaran, bukan program persis yang dinyatakan digunakan dalam tesis.",
+        "Usulan S3 yang terhubung dengan modul metodologi: pada dewasa bebas kebiasaan melewatkan sarapan di awal, estimasi risk ratio 12 bulan bagi caregiving orang tua ≥21 jam/minggu versus non-caregiver. Pilih perancu berdasarkan kerangka kausal dan keadaan baseline; model log-link/modified Poisson dengan SE robust dapat dipertimbangkan untuk outcome biner dengan follow-up lengkap dan model yang sesuai. Regresi logistik menghasilkan odds ratio, bukan otomatis risk ratio. Untuk follow-up bervariasi atau data hilang, pertimbangkan estimand dan metode waktu-ke-kejadian atau strategi missing data yang sesuai.",
+        "Laporkan model kasar dan tersesuaikan, n tiap analisis, kontras/CI, asumsi dan sensitivitas. Jangan memilih kovariat hanya dari p-value atau mengendalikan mediator/collider tanpa alasan. Rujukan: WHO (2006), bab 3, hlm. 55–57 dan bab 4, hlm. 75–80; tesis, Metode–Diskusi, Tabel 1–4. Pendekatan modern adalah pengayaan S3.",
+      ],
+      points: [
+        "Latihan SAS: tulis model ANCOVA simulasi dengan CLASS care_group; MODEL activity = care_group age; LSMEANS care_group / PDIFF CL; hasilnya harus diberi label simulasi.",
+        "Latihan telaah: pada model biner jelaskan perbedaan mean tersesuaikan, prevalence ratio, risk ratio dan odds ratio; jangan memanggil semuanya RR.",
+      ],
+    },
   ],
 
   example:
@@ -220,6 +237,7 @@ const lesson: StudyLesson = {
     'Overfitting dan multikolinearitas perlu diperhatikan.',
     'Koefisien harus dibaca bersama satuan dan ketidakpastiannya.',
     'Asosiasi tidak otomatis berarti sebab-akibat.',
+    "Penyesuaian tidak menghapus seluruh perancu dan tidak otomatis mengubah temuan potong lintang menjadi hubungan kausal.",
   ],
 
   quiz: {

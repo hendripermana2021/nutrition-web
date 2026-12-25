@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Pembersihan Data',
   title: 'Membersihkan dan Memvalidasi Data Penelitian',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Memeriksa konsistensi kategori dan antarvariabel.',
     'Memperbaiki data berdasarkan bukti dari sumber.',
     'Menjaga data mentah dan mendokumentasikan perubahan.',
+    "Membentuk dataset clean yang diaudit dan mendokumentasikan perubahan raw ke analysis.",
   ],
 
   analogy:
-    'Bayangkan seorang guru sedang memeriksa daftar nilai siswa. Ada siswa yang mendapat nilai 800, nama yang tercatat dua kali, dan beberapa nilai yang kosong. Sebelum menghitung rata-rata kelas, guru harus memeriksa apakah nilai tersebut benar, salah ketik, atau memang belum tersedia. Data Cleaning bekerja dengan cara yang sama.',
+    "Pembersihan data seperti memeriksa daftar belanja: cari item ganda, harga yang belum diisi, dan angka yang tidak masuk akal. Simpan daftar asli serta alasan setiap koreksi.",
 
   map: [
     'Simpan data mentah',
@@ -164,6 +169,15 @@ run;`,
         'Audit Trail: catatan riwayat perubahan.',
         'Reproducibility: kemampuan mengulang proses dengan aturan yang sama.',
         'Clean Data tidak berarti seluruh missing value harus dihilangkan.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis S2 melaporkan pemeriksaan FFQ oleh dietisien dan penggunaan data lengkap terkait caregiving/gaya hidup untuk Studi 2. Dokumen tidak menyediakan program cleaning asli atau alasan selisih antara 1.168 peserta dalam Metode dan 1.120 yang tercantum pada kategori orang tua di Tabel 3. Periksa alur peserta dan log sebelum menyimpulkan penyebab selisih tersebut.",
+        "CARE_RAW simulasi sengaja berisi satu duplikat identik ID 3, satu durasi negatif (ID 17), satu kode outcome tidak valid (ID 19), dan dua missing awal (ID 16 jam, ID 18 aktivitas). Setelah duplikat terkonfirmasi dihapus dari salinan, invalid dikodekan missing dan diberi flag, sehingga CARE_CLEAN berisi 19 individu, bukan 20.",
+        "Pengembangan S3: definisikan rule validasi dalam data dictionary, catat flag dan alasan, jangan menghapus pencilan hanya karena ekstrem, serta jangan mengubah nilai asli tanpa bukti. CARE_CLEAN tetap menyimpan peserta yang memiliki missing; pemilihan sampel analisis ditentukan per outcome dan model, bukan menghapus semua baris secara menyeluruh.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
       ],
     },
   ],
@@ -695,6 +709,48 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-clean",
+      "title": "Mini Lab PhD — Cleaning dan audit trail",
+      "description": "Terapkan aturan simulasi dan bandingkan data raw dengan clean. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* Hanya pada simulasi ini duplikat ID 3 sudah terkonfirmasi identik. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\n/* Simpan raw. Koreksi hanya kode yang diketahui tidak valid pada latihan. */\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc print data=care_clean;\n  var id care_hours_week skip_breakfast flag_bad_care flag_bad_skip care_group;\nrun;\n\nproc freq data=care_clean;\n  tables flag_bad_care flag_bad_skip care_group / missing;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "proc sort data=care_raw out=care_unique nodupkey;",
+          "explanation": "Membuat dataset baru; satu duplikat ID 3 sudah dikonfirmasi identik dalam latihan ini. Pada data nyata periksa isi duplikat dan kunci dahulu."
+        },
+        {
+          "code": "if flag_bad_care = 1 then care_hours_week = .;",
+          "explanation": "Mengubah durasi negatif yang tidak valid menjadi missing. Simpan flag dan data raw."
+        },
+        {
+          "code": "if flag_bad_skip = 1 then skip_breakfast = .;",
+          "explanation": "Kode outcome 2 pada simulasi tidak valid karena kamus hanya 0/1."
+        },
+        {
+          "code": "if care_hours_week = . then care_group = .;",
+          "explanation": "Nilai hilang diproses sebelum kondisi <7 karena SAS mengurutkan numeric missing lebih kecil dari bilangan biasa."
+        }
+      ],
+      "interpretation": [
+        "CARE_RAW tetap 20; CARE_UNIQUE dan CARE_CLEAN masing-masing 19 baris.",
+        "ID 17 flag_bad_care=1; durasi menjadi missing. ID 19 flag_bad_skip=1; outcome menjadi missing.",
+        "Group 0=6, group 1=5, group 2=6, missing=2.",
+        "Tidak ada imputasi mean atau penghapusan semua observasi missing."
+      ],
+      "exercises": [
+        {
+          "title": "Audit perubahan",
+          "instruction": "Temukan dua baris dengan flag=1.",
+          "expectedResult": "ID 17 untuk durasi; ID 19 untuk outcome."
+        },
+        {
+          "title": "Jaga data mentah",
+          "instruction": "Bandingkan CARE_RAW dengan CARE_CLEAN dan perhatikan 20 vs 19.",
+          "expectedResult": "Raw tetap menyimpan semua nilai asli. Clean menghapus satu duplikat identik dan mengubah dua kode invalid menjadi missing."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -706,6 +762,7 @@ run;`,
     'Periksa sumber sebelum memperbaiki nilai.',
     'Pertahankan dataset mentah dan buat dataset baru.',
     'Dokumentasikan perubahan agar dapat diperiksa dan diulang.',
+    "Cleaning dapat diaudit: data raw tidak ditimpa, duplikat dikonfirmasi, kode invalid diberi flag dan penyebut dilaporkan.",
   ],
 
   quiz: {

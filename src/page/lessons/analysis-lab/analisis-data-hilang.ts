@@ -17,10 +17,11 @@ export default createStudyLesson({
     'Mengenali berbagai metode penanganan missing data.',
     'Mengidentifikasi dan menganalisis missing data menggunakan SAS.',
     'Melaporkan penanganan missing data secara transparan.',
+    "Membedakan denominator data valid untuk tiap variabel, complete-case per model, dan asumsi mekanisme missing.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin mengetahui rata-rata nilai ujian dari 30 siswa. Namun, lima siswa tidak mengikuti ujian. Jika kelima siswa tersebut tidak hadir karena alasan acak, rata-rata 25 siswa mungkin masih cukup mewakili kelas. Tetapi jika kelima siswa sengaja tidak mengikuti ujian karena merasa belum siap dan takut mendapatkan nilai rendah, rata-rata 25 siswa kemungkinan terlihat lebih tinggi daripada kemampuan seluruh kelas. Data yang hilang bukan hanya mengurangi jumlah informasi, tetapi juga dapat mengubah gambaran sebenarnya.',
+    "Bayangkan 19 formulir sekolah. Dua anak tidak menulis waktu belajar dan seorang tidak mengisi nilai ujian. Kotak kosong bukan angka nol. Untuk menghitung rata-rata nilai, gunakan yang terisi; untuk hubungan waktu belajar dan nilai, periksa kedua kolom sekaligus.",
 
   map: [
     'Identifikasi data yang hilang',
@@ -135,6 +136,20 @@ proc mianalyze data=work.estimates;
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: mengapa jumlah peserta bisa berbeda",
+      "Metode Studi 2 menyebut 1.168 peserta; total kategori caregiving orang tua pada Tabel 3 adalah 1.120 (700+232+115+73). Selisih 48 belum dijelaskan secara pasti oleh materi yang tersedia. Jangan menyimpulkan bahwa seluruh 48 peserta memiliki missing tanpa flow diagram, definisi denominator dan kode asli.",
+      "Pada FFQ, jawaban frekuensi tidak diketahui berbeda dari tidak pernah mengonsumsi. FAO Dietary Assessment §3.6–3.9: error pengukuran, validitas, dan prosedur penjaminan kualitas penting. Bedakan non-response item dari kesalahan nilai.",
+      "MCAR: missing tidak bergantung pada data teramati maupun tak teramati; MAR: setelah mempertimbangkan data teramati, tidak lagi bergantung pada nilai yang hilang; MNAR: masih terkait nilai tak teramati. Mekanisme tidak dapat disimpulkan hanya dari persentase. Bandingkan karakteristik, pelajari proses pengumpulan dan lakukan sensitivitas.",
+      "Untuk studi S3, tetapkan populasi analitik per outcome, alasan pengecualian, model imputasi jika diperlukan, dan sensitivitas terhadap asumsi. Multiple imputation bukan otomatis cocok; tidak dipaksakan pada sampel simulasi kecil."
+    ],
+    [
+      "Lab terpadu 3 — denominator yang berbeda",
+      "Bagian 3 di analysis_lab_workflow.sas menggunakan PROC MEANS N NMISS serta flag kelengkapan. Pada care_clean N=19: usia lengkap 19, durasi valid 17 (2 missing), aktivitas valid 18 (1 missing), sarapan valid 18 (1 missing).",
+      "Model caregiving–aktivitas dengan penyesuaian usia memiliki 16 complete cases; model caregiving–sarapan memiliki 16 kasus lengkap; semua variabel sekaligus hanya 15. Jangan menghapus peserta karena variabel yang tidak digunakan modelnya missing.",
+      "Latihan: ID 19 memiliki kode sarapan invalid, tetapi durasi 0 dan aktivitas 37 valid. Ia boleh masuk analisis aktivitas jika kriteria lain terpenuhi. ID 18 kurang aktivitas, tetapi kategori caregiving dan sarapan valid.",
+      "Hasil missing tersebut adalah simulasi, bukan tingkat missing tesis. Catat N awal, excluded per model dan N akhir; jangan mengklaim complete-case pasti tidak bias."
+    ],
     [
       '1. Apa itu Missing Data?',
 
@@ -756,5 +771,6 @@ run;`,
     'Sensitivity Analysis membantu menilai kestabilan kesimpulan.',
     'Laporkan metode, asumsi, jumlah missing, dan keterbatasan secara transparan.',
     'Mencegah kehilangan data lebih baik daripada memperkirakan informasi yang sudah hilang.',
+    "Analisis missing berawal dari alasan hilangnya data, bukan hanya jumlahnya; siapkan denominator per analisis dan evaluasi sensitivitas.",
   ],
 })

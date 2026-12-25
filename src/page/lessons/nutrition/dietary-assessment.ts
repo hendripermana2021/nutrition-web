@@ -1,6 +1,9 @@
 
 import type { CoreLesson } from '../lessonTypes'
 
+// Dasar pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 bersifat hipotesis, bukan hasil tesis atau kesimpulan kausal.
+
 const lesson: CoreLesson = {
   topic: 'Dietary Assessment',
   title: 'Penilaian Asupan Makanan',
@@ -19,10 +22,11 @@ const lesson: CoreLesson = {
     'Membedakan metode penilaian asupan yang umum digunakan.',
     'Mengenali kelebihan, keterbatasan, dan sumber kesalahan dalam data makanan.',
     'Memahami mengapa metode dan rentang waktu harus sesuai dengan pertanyaan penilaian.',
+    "Menjelaskan cara pengukuran FFQ pada tesis S2 dan memilih instrumen yang cocok untuk penelitian lanjutan.",
   ],
 
   analogy:
-    'Menilai pola makan seperti mencoba memahami sebuah film dari beberapa cuplikan. Ingatan 24 jam adalah satu cuplikan yang rinci, kuesioner kebiasaan adalah ringkasan alur dalam waktu panjang, dan catatan makan adalah rekaman saat kejadian. Tiap cuplikan memberi sudut pandang berbeda; menggabungkannya dapat memberi gambaran lebih utuh, tetapi tetap tidak membuat pengukuran menjadi sempurna.',
+    "Recall 24 jam seperti mengingat foto kemarin. FFQ seperti merangkum album selama periode tertentu. Food record seperti menulis buku harian saat kejadian berlangsung. Ketiganya membantu melihat pola makan, tetapi masing-masing bisa melewatkan informasi.",
 
   sections: [
     {
@@ -109,15 +113,25 @@ const lesson: CoreLesson = {
         "Bila menggunakan desain potong lintang, hasil menunjukkan hubungan pada periode pengamatan, bukan bukti bahwa caregiving menyebabkan perubahan pola makan. Pertimbangkan usia, kondisi kesehatan dan faktor sosial sebagai calon perancu berdasarkan kerangka kausal (WHO, 2006, hlm. 44 dan 51–58).",
       ],
     },
+    {
+      title: "8. Studi kasus tesis S2: dua cara mengukur diet",
+      paragraphs: [
+        "Studi 1 menggunakan data Toon Health Study tahun 2015–2018 pada 514 perempuan Jepang usia ≥60 tahun. Waktu caregiving dilaporkan sendiri dan dikelompokkan menjadi non-caregiver, <7 jam/minggu dan ≥7 jam/minggu. FFQ menanyakan jumlah dan frekuensi konsumsi selama satu minggu; dietisien terlatih memeriksa kelengkapan dan ketepatan pengisian (Ivo Yuliana, 2026, Metode Studi 1).",
+        "Studi 2 menggunakan survei daring Januari–Februari 2025 terhadap 1.168 orang berusia 21–69 tahun. Kuesioner menilai perilaku makan, seperti melewatkan sarapan, makan malam larut dan konsumsi makanan instan. Survei ini tidak menyediakan jumlah asupan zat gizi atau aktivitas fisik kuantitatif seperti Studi 1 (Metode dan Diskusi Studi 2).",
+        "FAO (2018, bab 2–4) menekankan bahwa instrumen dipilih sesuai tujuan, populasi, periode rujukan, validitas dan sumber daya. Pemeriksaan oleh dietisien membantu mutu pengisian, tetapi tidak menghilangkan seluruh kesalahan ingatan, porsi atau pelaporan.",
+        "Pengembangan S3 (usulan): validasi FFQ untuk populasi caregiver dengan metode pembanding yang sesuai, misalnya recall berulang pada hari yang berbeda. Pertimbangkan perubahan asupan antarhari, kesalahan pengukuran yang berkorelasi, serta beban responden.",
+      ],
+    },
   ],
 
   example:
-    'Seseorang mengingat makan nasi, telur, dan sayur kemarin, tetapi lupa menyebut kopi bergula dan camilan sore. Pewawancara yang bertanya secara netral tentang minuman, waktu makan, tambahan, dan ukuran porsi mungkin membantu melengkapi ingatan. Namun, hasil itu tetap hanya gambaran satu hari, bukan otomatis pola makannya sepanjang bulan.',
+    "Contoh ilustratif: seorang caregiver menjawab sering makan makanan instan. Jawaban itu menggambarkan frekuensi perilaku, tetapi belum memberi jumlah gram, energi atau natrium yang dikonsumsi. FFQ yang memuat porsi atau recall terperinci dapat membantu menjawab pertanyaan kuantitatif yang berbeda.",
 
   takeaways: [
     'Recall 24 jam, catatan makan, kuesioner frekuensi, penimbangan, dan biomarker menjawab pertanyaan yang berbeda.',
     'Ingatan, perkiraan porsi, perubahan perilaku, dan basis data pangan dapat menimbulkan kesalahan.',
     'Satu pengukuran tidak cukup untuk memperkirakan asupan biasa individu; kebutuhan pengulangan bergantung pada tujuan penelitian.',
+    "FFQ kuantitatif Studi 1 dan pertanyaan perilaku Studi 2 mengukur aspek diet yang berbeda; hasilnya tidak dapat dipertukarkan.",
   ],
 
   references: [

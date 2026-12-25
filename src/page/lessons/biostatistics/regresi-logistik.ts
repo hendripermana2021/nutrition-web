@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Regresi Logistik',
   englishTitle: 'Logistic Regression',
@@ -29,10 +32,11 @@ const lesson: StudyLesson = {
     'Memahami asumsi dan keterbatasan regresi logistik.',
     'Mengenali separation, multikolinearitas, dan overfitting.',
     'Menafsirkan hasil regresi logistik dalam penelitian epidemiologi dan gizi.',
+    "Menghitung odds ratio dari model biner simulasi dan membedakan POR, PR, serta risk ratio dalam penelitian S2/S3.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin memperkirakan kemungkinan seorang siswa lulus ujian berdasarkan jumlah jam belajar. Hasil ujian hanya memiliki dua kategori, yaitu lulus atau tidak lulus. Jika seorang siswa belajar lebih lama, kemungkinan lulus mungkin meningkat, tetapi probabilitasnya tidak dapat melebihi 100 persen. Regresi logistik menggunakan kurva berbentuk huruf S untuk menggambarkan hubungan tersebut. Pada bagian tertentu, tambahan satu jam belajar dapat meningkatkan probabilitas secara cukup besar. Namun, ketika probabilitas sudah mendekati 100 persen, tambahan jam belajar mungkin hanya menghasilkan perubahan probabilitas yang kecil. Model bekerja pada skala log-odds agar prediksi probabilitas selalu berada antara nol dan satu.',
+    "Bayangkan memprediksi apakah seorang siswa lulus atau tidak. Prediksinya berupa peluang 0–100 persen, bukan nilai bebas tanpa batas. Regresi logistik memodelkan log-odds agar prediksi tetap berada antara nol dan satu.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -627,6 +631,19 @@ const lesson: StudyLesson = {
         'Hindari kesimpulan kausal apabila desain dan asumsi penelitian tidak mendukungnya.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Studi 2) melaporkan perilaku biner seperti melewatkan sarapan; proporsi tersesuaikan pada laki-laki non-caregiver 23,3%, caregiver orang tua ≥21 jam/minggu 39,9% (Tabel 3). Metode yang dilaporkan adalah ANCOVA dan regresi linear tren, bukan regresi logistik. Jangan menyebut angka 39,9/23,3 sebagai OR regresi logistik atau menganggap model biner tertentu sudah digunakan.",
+        "Contoh simulasi potong lintang: caregiver tinggi memiliki 35/100 peserta melewatkan sarapan; non-caregiver 25/100. Untuk x=1 caregiver tinggi dan x=0 non-caregiver, model logistik sederhana tanpa kovariat: logit(p)≈−1,09861+0,47957x. p(x=0)=0,25 dan p(x=1)=0,35. POR=exp(0,47957)≈1,615; CI Wald 95%≈[0,877;2,977]. PR=0,35/0,25=1,40 dan selisih prevalensi=10 poin persentase. OR sekitar 1,62 berarti odds lebih tinggi, bukan probabilitas 62 poin lebih tinggi. Seluruh nilai ini simulasi, bukan hasil model tesis.",
+        "Usulan S3: outcome kejadian baru melewatkan sarapan selama 12 bulan pada peserta bebas outcome di baseline. Regresi logistik dapat menghasilkan odds ratio kejadian, bukan otomatis risk ratio. Jika estimand adalah RR, pertimbangkan log-link/modified Poisson dengan SE robust atau standardisasi dari prediksi model (asumsi dan desain harus sesuai). Laporkan kelompok acuan, coding event, estimasi, CI, n, kovariat, missing, dan pemeriksaan model. Untuk prediksi, evaluasi kalibrasi dan diskriminasi; untuk asosiasi, tujuan dan interpretasi model berbeda.",
+        "Rujukan: WHO (2006), bab 4, hlm. 78 (regresi logistik), bab 2 (ukuran asosiasi) dan bab 3 (perancu); tesis, Metode dan Tabel 3–4. Model logistik, CI simulasi dan alternatif S3 merupakan pengayaan.",
+      ],
+      points: [
+        "Latihan SAS: gunakan tabel simulasi empat baris dengan outcome 1/0 dan count; PROC LOGISTIC DATA=simulated; MODEL skip_breakfast(EVENT='1')=care_high; FREQ count; RUN; pastikan care_high numerik 0/1 dan coding event benar.",
+        "Latihan: bandingkan OR 1,615 dengan PR 1,40; jangan mengganti istilah odds dengan risiko tanpa memeriksa desain dan estimand.",
+      ],
+    },
   ],
 
   example:
@@ -662,6 +679,7 @@ const lesson: StudyLesson = {
     'Laporkan odds ratio bersama interval kepercayaan.',
     'Validasi diperlukan untuk mengevaluasi generalisasi model prediksi.',
     'Desain penelitian menentukan interpretasi ukuran asosiasi.',
+    "Logistic regression menghasilkan OR, bukan RR secara otomatis; metode tesis dan metode alternatif S3 harus dibedakan.",
   ],
 
   quiz: {

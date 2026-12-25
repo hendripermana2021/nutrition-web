@@ -20,10 +20,11 @@ export default createStudyLesson({
     'Menggunakan SAS untuk pemeriksaan dan pembersihan data.',
     'Mendokumentasikan setiap perubahan data.',
     'Menghasilkan dataset yang siap digunakan untuk analisis.',
+    "Membuat jejak audit dan kategori durasi caregiving dari data mentah tanpa menghapus nilai valid.",
   ],
 
   analogy:
-    'Bayangkan seorang guru memiliki daftar nilai dari 30 siswa. Ketika diperiksa, terdapat siswa yang namanya tercatat dua kali, nilai ujian sebesar 850 padahal nilai maksimum adalah 100, beberapa nilai kosong, dan nama kelas yang ditulis dengan format berbeda. Jika guru langsung menghitung rata-rata, hasilnya dapat menjadi salah. Guru harus memeriksa daftar tersebut, membandingkannya dengan lembar ujian asli, memperbaiki kesalahan yang telah dikonfirmasi, dan mencatat setiap perubahan. Proses inilah yang disebut Data Cleaning. Peneliti melakukan hal yang sama terhadap dataset penelitian sebelum menjalankan analisis statistik.',
+    "Membersihkan data seperti memeriksa daftar nilai sebelum rapor dicetak. Jika satu nama muncul dua kali atau nilai tertulis 850 dari maksimum 100, cari bukti pada catatan asli. Nilai tinggi yang benar tetap dipertahankan; nilai kosong tidak diubah menjadi nol.",
 
   map: [
     'Simpan data mentah',
@@ -422,6 +423,20 @@ run;
    ===================================== */`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: bersihkan sesuai instrumen, bukan harapan",
+      "Pada Studi 1, FFQ satu minggu ditinjau oleh dietisien terlatih. Ini contoh quality control instrumen; prosedur detail cleaning SAS asli tidak tersedia. FAO Dietary Assessment §3.6–3.9 mengingatkan kesalahan pengukuran dan validitas informasi konsumsi.",
+      "Definisikan aturan sebelum mengolah data. Untuk konteks Studi 1, 0 jam/minggu = non-caregiver, 0 < jam < 7 = kategori 1, ≥7 = kategori 2. Ambang 7 berasal dari median waktu caregiver dalam populasi itu, bukan ambang klinis. Untuk Studi 2 waktu orang tua dibagi 0, positif <7, 7–<21, ≥21; caregiver pasangan biner. Aturan kedua studi jangan disamakan.",
+      "Pada data latihan, negatif durasi dan kode sarapan=2 tidak valid. Jika sumber asli belum dapat mengonfirmasi nilai yang benar, flag dan tandai missing pada dataset bersih; pertahankan raw. Dalam SAS, missing numerik lebih kecil dari bilangan; periksa missing terlebih dahulu sebelum IF care_hours_week < 7.",
+      "Nilai 28 jam/minggu adalah valid dalam latihan; jangan dibuang hanya karena relatif besar. Bedakan kesalahan pencatatan dan nilai ekstrem yang benar."
+    ],
+    [
+      "Lab terpadu 2 — dari care_raw ke care_clean",
+      "Jalankan bagian 2 di analysis_lab_workflow.sas. Gunakan PROC SORT dan daftar duplikat, setelah ID 3 dikonfirmasi identik. Pertahankan satu baris; data mentah tidak ditimpa.",
+      "Hasil acuan: 20 → 19 individu, flag_bad_care=1 pada ID 17, flag_bad_skip=1 pada ID 19. Durasi missing=2 (ID 16 dan 17), sarapan missing=1 (ID 19), aktivitas missing=1 (ID 18).",
+      "care_group: 0 sejumlah 6, 1 sejumlah 5, 2 sejumlah 6, missing sejumlah 2. Catat perubahan dan denominator dalam log.",
+      "Latihan: ID 11 merawat 7 jam per minggu; kategori 2, bukan 1. ID 16 missing tidak menjadi non-caregiver. ID 15 tetap 28 jam/minggu."
+    ],
     [
       '1. Apa itu Data Cleaning?',
 
@@ -1722,5 +1737,6 @@ run;
     'Simpan kode pembersihan agar proses dapat direproduksi.',
     'Jangan melakukan pembersihan untuk memaksakan hasil penelitian yang diinginkan.',
     'Tujuan Data Cleaning adalah meningkatkan kualitas dan integritas penelitian.',
+    "Data cleaning yang baik menghasilkan data dan catatan keputusan yang dapat diaudit; tidak menjamin bebas bias pengukuran.",
   ],
 })

@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Membedakan studi deskriptif dan analitik.',
     'Menghitung prevalensi, PR, dan POR.',
     'Mengenali keterbatasan temporality dan perancu.',
+    "Menjelaskan cara membaca proporsi dan p tren dari analisis potong lintang tesis.",
   ],
-  analogy: 'Bayangkan satu foto kelas yang memperlihatkan siapa hadir dan siapa memakai jaket. Kita bisa menghitung berapa yang memakai jaket dan melihat hubungannya dengan posisi duduk. Namun foto itu tidak menjelaskan siapa yang memakai jaket lebih dulu atau mengapa memilih tempat duduk. Seperti skema studi potong lintang WHO, paparan dan hasil dinilai pada periode yang sama.',
+  analogy: "Foto kelas menunjukkan siapa yang hadir dan siapa memakai jaket pada saat itu. Foto tidak menunjukkan kapan mereka mulai memakai jaket. Survei potong lintang bekerja seperti foto.",
   map: [
     'Tentukan populasi dan periode',
     'Ambil sampel dan ukur paparan serta outcome',
@@ -83,12 +84,21 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) mengukur caregiving dan perilaku pada periode studi, bukan kemunculan outcome baru selama follow-up. Studi 1 mengelompokkan total caregiving sebagai non-caregiver, <7, dan ≥7 jam/minggu. Studi 2 membagi caregiving orang tua menjadi non-caregiver, <7, 7–<21, dan ≥21 jam/minggu; caregiving pasangan dibagi menjadi caregiver dan non-caregiver karena keterbatasan jumlah.",
+        "Pada Tabel 4, proporsi laki-laki yang makan malam larut adalah 32,2% pada non-caregiver dan 55,3% pada caregiver pasangan (p = 0,01). Selisih proporsi tersesuaikan adalah 23,1 poin persentase. Ini perbandingan proporsi model pada satu survei, bukan perubahan 23,1 poin pada individu atau risiko masa depan.",
+        "Pengayaan S3: jika mengulang survei, dokumentasikan periode rujukan, sumber populasi, nonrespons, definisi variabel, pembanding, serta model penyesuaian. Jika ingin menguji perubahan individu setelah caregiving dimulai, gunakan data longitudinal (WHO, 2006, bab 3; FAO, 2018, bab 4).",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 44 (cross-sectional); hlm. 49–58 (perbandingan desain, kesalahan dan validitas); Bab 2, hlm. 19–20 (prevalensi).',
         'FAO. Dietary Assessment (2018). Bab 4, hlm. 79–85, Tabel 15–16 (metode asupan menurut desain).',
         'PR/POR dan kausalitas terbalik dijelaskan sebagai pengayaan untuk interpretasi survei modern.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -98,6 +108,7 @@ const lesson: StudyLesson = {
     'PR dan POR bukan ukuran yang sama.',
     'Desain ini biasanya tidak menentukan urutan sebab dan akibat.',
     'Representativitas, kualitas data, dan perancu penting.',
+    "Studi potong lintang tesis mengukur asosiasi, tidak menentukan arah waktu atau insidensi.",
   ],
   quiz: {
     question: 'Studi mengukur caregiving dan aktivitas fisik pada satu survei. Kesimpulan mana yang paling tepat?',

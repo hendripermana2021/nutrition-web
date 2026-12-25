@@ -19,10 +19,11 @@ export default createStudyLesson({
     'Melakukan analisis deskriptif menggunakan SAS.',
     'Menyusun tabel karakteristik peserta penelitian.',
     'Menafsirkan hasil analisis tanpa membuat klaim berlebihan.',
+    "Menyusun Table 1 dengan N valid, mean/SD atau median dan ukuran sebaran, serta persentase dengan denominator jelas.",
   ],
 
   analogy:
-    'Bayangkan seorang kepala sekolah ingin mengetahui kondisi 500 siswanya. Daripada membaca seluruh informasi setiap siswa, ia membuat ringkasan berupa rata-rata nilai ujian, jumlah siswa laki-laki dan perempuan, nilai tertinggi, nilai terendah, serta persentase siswa yang lulus. Dengan ringkasan tersebut, kepala sekolah dapat memahami kondisi sekolah secara keseluruhan. Namun, ringkasan itu belum menjelaskan mengapa sebagian siswa mendapatkan nilai tinggi atau rendah. Analisis deskriptif bekerja dengan cara yang sama: menggambarkan apa yang terdapat dalam data, bukan langsung menjelaskan penyebabnya.',
+    "Dari 19 peserta, melihat satu per satu memerlukan waktu. Seperti merangkum nilai ujian: rata-rata memberi gambaran pusat, median menunjukkan titik tengah, SD memberi tahu variasi, dan N menjelaskan berapa nilai benar-benar terisi. Ringkasan tidak menjelaskan penyebab perbedaannya.",
 
   map: [
     'Kumpulkan dan periksa data',
@@ -158,6 +159,20 @@ proc print data=work.summary;
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: mengenali karakteristik peserta",
+      "Studi 1 mencakup 514 perempuan ≥60 tahun; kategori caregiving 0, positif <7, dan ≥7 jam/minggu. Tabel karakteristik dan outcome harus mengidentifikasi kelompok, satuan, ukuran sampel, dan metode estimasi.",
+      "WHO Basic Epidemiology bab 4 membahas ringkasan numerik dan kategorik, tabel, grafik dan variasi. FAO Dietary Assessment §3.6–3.9: distribusi asupan dari FFQ tetap dapat mengandung misreporting; nilai rata-rata tidak membuktikan pengukuran tanpa kesalahan.",
+      "Deskripsi kasar: mean/SD untuk pusat dan variasi, median/IQR ketika distribusi miring sesuai tujuan, n (%) untuk kategori. Untuk data hilang, laporkan denominator masing-masing variabel. Mean kasar bukan age-adjusted mean ANCOVA yang dilaporkan tesis.",
+      "Bedakan MET·jam/hari (ukuran volume aktivitas fisik) dengan menit olahraga atau kcal; definisi dan unit harus sama ketika membandingkan kelompok."
+    ],
+    [
+      "Lab terpadu 4 — Table 1 data simulasi",
+      "Jalankan PROC MEANS serta PROC FREQ pada care_clean (bagian 4). Total: mean usia 69,32 tahun (SD 4,19; N=19); median durasi caregiving 4 jam/minggu (mean 6,47; SD 8,09; N=17); mean aktivitas 35,83 MET·jam/hari (SD 2,01; N=18).",
+      "Kategori 0: 6 peserta, mean aktivitas 35,33 (SD 1,63; N=6); kategori 1: 5 peserta, mean 34,80 (SD 1,92; N=5); kategori 2: 6 peserta, mean 37,60 (SD 2,07; N=5; NMISS=1). Kategori missing 2 orang; total peserta 19.",
+      "Sarapan: pada kategori 0, 2/5 atau 40% dari peserta dengan jawaban valid melewatkan sarapan; kategori 1 2/5 (40%); kategori 2 3/6 (50%). Dua peserta tanpa kategori tidak masuk tabel silang.",
+      "Latihan: mengapa kelompok 2 berjumlah enam tetapi N aktivitas lima? Satu outcome aktivitas missing. Jangan mengubah denominator menjadi enam saat menghitung mean aktivitas."
+    ],
     [
       '1. Apa itu Analisis Deskriptif?',
 
@@ -1021,5 +1036,6 @@ run;`,
     'Table 1 digunakan untuk menggambarkan karakteristik peserta penelitian.',
     'PROC MEANS, PROC FREQ, PROC UNIVARIATE, dan PROC SGPLOT merupakan prosedur SAS yang berguna untuk analisis deskriptif.',
     'Perbedaan deskriptif tidak otomatis membuktikan hubungan sebab-akibat.',
+    "Ringkasan deskriptif menjelaskan apa yang teramati; tampilkan ukuran penyebaran, jumlah valid dan missing, bukan hanya mean.",
   ],
 })

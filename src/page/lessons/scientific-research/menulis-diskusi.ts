@@ -18,10 +18,11 @@ export default createStudyLesson({
     'Mengidentifikasi kekuatan dan keterbatasan penelitian.',
     'Merumuskan implikasi dan rekomendasi penelitian lanjutan.',
     'Menyusun paragraf diskusi dalam bahasa Inggris akademik.',
+    "Membangun Discussion dari temuan utama, bukti pembanding, penjelasan alternatif, keterbatasan dan agenda S3.",
   ],
 
   analogy:
-    'Discussion seperti seorang detektif yang telah mengumpulkan berbagai bukti. Results adalah seluruh bukti yang ditemukan, seperti foto, catatan, dan kesaksian. Discussion adalah proses menyusun bukti tersebut, mencari kemungkinan penjelasan, membandingkannya dengan informasi lain, dan mempertimbangkan hal-hal yang belum diketahui. Seorang detektif yang baik tidak langsung menyimpulkan sesuatu hanya karena menemukan satu petunjuk. Begitu juga seorang peneliti.',
+    "Discussion seperti detektif yang menjelaskan bukti setelah kejadian diperiksa: kaitkan dengan bukti lain, pertimbangkan beberapa penjelasan, akui yang belum diketahui dan sarankan penyelidikan berikutnya. Jangan mengubah kemungkinan menjadi fakta.",
 
   map: [
     'Identifikasi temuan utama',
@@ -34,6 +35,21 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — dari temuan ke interpretasi",
+      "Temuan utama Studi 1: mean aktivitas total tersesuaikan usia lebih tinggi pada kategori caregiving ≥7 vs non-caregiver (37,1 vs 35,4 MET·jam/hari; p tren <0,01); asupan diet tidak menunjukkan asosiasi signifikan. Studi 2 mengidentifikasi beberapa kebiasaan kurang menguntungkan pada caregiver laki-laki, misalnya melewatkan sarapan pada care orang tua.",
+      "Mekanisme yang mungkin, bukan hasil yang diukur: tugas merawat dapat melibatkan berjalan, pekerjaan rumah atau bantuan mobilitas, sementara keterbatasan waktu dapat mengganggu jadwal makan. Tetapi orang yang lebih sehat/aktif juga mungkin lebih mampu memberi care; confounding dan reverse causation bisa menjelaskan asosiasi.",
+      "Bandingkan artikel Hiyoshi 2023 (PMID 36930838; longitudinal Eropa): perilaku berubah berbeda menurut jenis/konteks caregiver. Lim 2020 (PMID 32215356) menilai stress dan diet caregiver–anak, bukan durasi caregiving lansia. Gunakan sebagai konteks, jangan menyatakan desain, outcome atau populasinya sama.",
+      "Kekuatan: Studi 1 mengukur diet dan aktivitas secara kuantitatif; Studi 2 memperluas umur dan jenis kelamin. Keterbatasan: cross-sectional, pengukuran self-report, keterbatasan generalisasi, male caregiver kecil pada Studi 1, dan instrumen web tidak kuantitatif seperti Studi 1. FAO Dietary Assessment §3.6–3.9 dan WHO Basic Epidemiology bab 3–4 mendasari pembahasan error, bias, serta inferensi."
+    ],
+    [
+      "Latihan S3 — susun tiga paragraf Discussion dalam English",
+      "Main finding: “Longer caregiving time was associated with higher total physical activity in older Japanese women, whereas several less favorable eating behaviors were observed among male caregivers in the web-based survey.” Ini merangkum dua studi terpisah.",
+      "Possible explanation: “Caregiving-related tasks and time constraints may partly explain these patterns. However, the different populations and measures limit direct comparisons between the two datasets.” Jelaskan kemungkinan reverse causation, confounding, dan bahwa mekanisme tidak diuji langsung.",
+      "Implications and limits: “Because the analyses were cross-sectional, the temporal sequence of caregiving and lifestyle behaviors could not be determined. Longitudinal studies with repeated, comparable measurements could clarify these associations.” Implikasi penelitian, bukan efektivitas intervensi yang sudah dibuktikan.",
+      "Latihan: koreksi “Caregiving affected men more than women because men were significant and women were not.” Jawaban: perbedaan signifikansi antar-subkelompok bukan bukti perbedaan efek; perlu uji interaksi/contrast, estimasi dan CI, serta populasi yang sebanding.",
+      "Akhiri dengan rekomendasi penelitian yang proporsional, bukan klaim sebab-akibat atau saran intervensi yang tidak diuji. Tambahkan referensi yang benar-benar dibaca untuk setiap klaim eksternal."
+    ],
     [
       'Apa Itu Discussion?',
 
@@ -1016,5 +1032,6 @@ Paragraf perbandingan literatur merupakan template, bukan sintesis penelitian ny
     'Rumuskan implikasi yang sepadan dengan kekuatan bukti.',
     'Usulkan penelitian lanjutan yang menjawab keterbatasan spesifik.',
     'Kesimpulan tidak boleh melebihi hasil dan desain penelitian.',
+    "Discussion menjelaskan makna dan alternatif berdasarkan seluruh bukti, memperjelas batas desain, dan menghubungkan hasil dengan penelitian lanjutan.",
   ],
 })

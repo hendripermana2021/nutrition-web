@@ -17,10 +17,11 @@ const lesson: StudyLesson = {
     'Menggunakan CLASS dan BY untuk pengelompokan.',
     'Mendeteksi missing value dan pencilan.',
     'Menyimpan statistik ke dataset baru.',
+    "Membaca mean, SD, median, N dan NMISS untuk variabel caregiving dan aktivitas dari data bersih.",
   ],
 
   analogy:
-    'Bayangkan seorang guru memiliki nilai ujian dari 100 siswa. Membaca seluruh nilai satu per satu membutuhkan waktu lama. Guru kemudian membuat ringkasan berupa rata-rata, nilai tertinggi, nilai terendah, dan seberapa beragam nilai siswa. PROC MEANS bekerja seperti asisten guru yang membuat ringkasan tersebut secara otomatis.',
+    "Bayangkan membandingkan tinggi tanaman dari tiga kebun. Rata-rata menunjukkan tinggi tipikal, simpangan baku menunjukkan seberapa beragam, N mengatakan berapa tanaman diukur, dan NMISS berapa yang belum diukur. Kebun dengan satu tanaman belum diukur tidak otomatis memiliki tinggi nol.",
 
   map: [
     'Siapkan dataset',
@@ -205,6 +206,18 @@ run;`,
         'AUTONAME menghasilkan nama statistik secara otomatis.',
         'NOPRINT menyembunyikan tampilan statistik langsung.',
       ],
+    },
+    {
+      "title": "Penerapan tesis S2: ringkasan aktivitas dan durasi caregiving",
+      "paragraphs": [
+        "Studi 1 tesis Ivo Yuliana membandingkan aktivitas di tiga kategori waktu caregiving: non-caregiver, positif <7 jam/minggu, dan ≥7 jam/minggu. PROC MEANS dapat digunakan untuk deskripsi kasar sebelum ANCOVA dan analisis tren. Bukan untuk memperoleh mean tersesuaikan usia.",
+        "FAO Dietary Assessment bab 3–4 membahas pengukuran diet serta keterbatasannya; jumlah jawaban valid dapat berbeda antarvariabel. WHO Basic Epidemiology bab 3–4 menempatkan deskripsi data sebelum inferensi."
+      ],
+      "points": [
+        "Setelah audit, 19 individu; caregiving valid 17, aktivitas valid 18. Kategori caregiving valid 17, tetapi aktivitas valid dengan kategori lengkap hanya 16.",
+        "Rata-rata aktivitas kasar simulasi: 35,33; 34,80; 37,60 MET·jam/hari. Mean tersesuaikan usia tesis (35,4; 34,9; 37,1) bukan keluaran latihan ini.",
+        "Jika durasi caregiving menceng, laporkan median dan ukuran sebaran yang sesuai; jangan menyamakan SD dengan ketidakpastian mean."
+      ]
     },
   ],
 
@@ -707,6 +720,52 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-means",
+      "title": "Lab tesis: ringkasan data aktivitas",
+      "description": "Hitung ringkasan total dan menurut kategori caregiving dengan dataset simulasi konsisten.",
+      "initialCode": "/* Data sintetis; bukan data individu tesis. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* ID 3 adalah duplikat identik yang sudah diaudit pada latihan. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc means data=care_clean n nmiss mean std median maxdec=2;\n  var age care_hours_week activity_mets_h_day;\nrun;\nproc means data=care_clean n nmiss mean std median maxdec=2;\n  class care_group;\n  var activity_mets_h_day;\nrun;",
+      "codeExplanations": [
+        {
+          "code": "N NMISS",
+          "explanation": "Jumlah nilai tidak hilang dan hilang per variabel."
+        },
+        {
+          "code": "MEAN STD MEDIAN",
+          "explanation": "Rata-rata, simpangan baku sampel, titik tengah urutan."
+        },
+        {
+          "code": "CLASS care_group;",
+          "explanation": "Pisahkan hasil menurut kelompok; kategori missing tidak masuk tabel kelompok secara default."
+        },
+        {
+          "code": "MAXDEC=2",
+          "explanation": "Atur presisi tampilan dua desimal."
+        }
+      ],
+      "interpretation": [
+        "Total clean: age N=19, mean 69,32, SD 4,19; care N=17, mean 6,47, SD 8,09, median 4; aktivitas N=18, mean 35,83, SD 2,01, median 36.",
+        "Kelompok 0: N=6, mean 35,33, SD 1,63; kelompok 1: N=5, mean 34,80, SD 1,92; kelompok 2: N=5, mean 37,60, SD 2,07, NMISS=1.",
+        "Aktivitas di ringkasan total N=18, sementara tiga kelompok hanya N=16 karena dua orang tidak punya kategori."
+      ],
+      "exercises": [
+        {
+          "title": "Periksa denominator",
+          "instruction": "Bandingkan output keseluruhan dengan output CLASS.",
+          "expectedResult": "18 aktivitas valid keseluruhan dan 16 aktivitas dengan kategori valid."
+        },
+        {
+          "title": "Tambahkan missing class",
+          "instruction": "Tambahkan opsi MISSING pada PROC MEANS kedua.",
+          "expectedResult": "Kelompok missing terlihat dengan 2 aktivitas valid; mean 35,50."
+        },
+        {
+          "title": "Interpretasi",
+          "instruction": "Apakah mean 37,60 membuktikan caregiving meningkatkan aktivitas?",
+          "expectedResult": "Tidak; mean kasar dari data simulasi, tanpa pengendalian perancu."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -721,6 +780,7 @@ run;`,
     'Median dan IQR sering berguna untuk distribusi miring.',
     'OUTPUT menyimpan statistik ke dataset baru.',
     'Statistik deskriptif tidak membuktikan hubungan sebab-akibat.',
+    "Laporkan N/NMISS bersama mean/median dan SD; mean kasar tidak sama dengan adjusted mean.",
   ],
 
   quiz: {

@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Interval Kepercayaan',
   englishTitle: 'Confidence Intervals',
@@ -20,10 +23,11 @@ const lesson: StudyLesson = {
     'Menafsirkan interval kepercayaan untuk mean, proporsi, selisih, dan rasio.',
     'Membedakan signifikansi statistik dari relevansi praktis.',
     'Mengenali keterbatasan interval kepercayaan dalam penelitian.',
+    "Membedakan selisih estimasi nyata dalam tesis dari CI hipotetis yang memerlukan SE model.",
   ],
 
   analogy:
-    'Bayangkan kamu sedang bermain lempar cincin ke sebuah tiang yang posisinya tidak terlihat jelas. Setiap percobaan menghasilkan perkiraan lokasi tiang yang sedikit berbeda. Kamu kemudian menggambar sebuah lingkaran di sekitar setiap perkiraan. Sebagian lingkaran berhasil mencakup posisi tiang sebenarnya, sedangkan sebagian lainnya tidak. Jika metode yang digunakan memiliki tingkat cakupan 95%, sekitar 95 dari setiap 100 lingkaran dalam pengulangan jangka panjang akan mencakup posisi tiang sebenarnya. Posisi tiang tidak berubah, tetapi perkiraan dan lingkaran yang kamu buat dapat berubah pada setiap percobaan. Begitulah cara memahami interval kepercayaan dalam statistik frekuentis.',
+    "Jika memperkirakan waktu perjalanan, satu angka saja tidak menunjukkan ketidakpastian. Kisaran perkiraan lebih informatif. Interval kepercayaan statistik mengukur ketidakpastian estimasi melalui prosedur yang memiliki cakupan tertentu pada pengulangan penelitian.",
 
   map: [
     'Tentukan parameter populasi',
@@ -279,6 +283,19 @@ const lesson: StudyLesson = {
         'Untuk membandingkan dua kelompok, gunakan interval atau pengujian yang secara langsung mengevaluasi selisih atau rasio antara kelompok tersebut.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 2 tesis Ivo Yuliana (2026) melaporkan mean aktivitas fisik tersesuaikan 35,4 MET·jam/hari pada non-caregiver dan 37,1 pada total caregiving ≥7 jam/minggu. Selisih estimasi adalah 1,7 MET·jam/hari. Tabel mencantumkan p tren <0,01, tetapi tidak memberikan SE atau CI untuk kontras pasangan tersebut. P tren bukan dasar untuk membangun CI 95% pasangan tanpa output model yang sesuai.",
+        "Latihan hipotetis dengan dua kelompok independen: n=40 per kelompok, mean 35 dan 37, SD=4 pada keduanya, satuan MET·jam/hari. Selisih mean = 2. SE selisih = √(4²/40+4²/40)=0,894. Dengan Welch t dan df≈78, nilai kritis≈1,991 sehingga CI 95%≈[0,22; 3,78]. Ini contoh mean kasar dari data simulasi, bukan interval aktivitas fisik dalam tesis.",
+        "CI ini tidak berarti 95% peserta memiliki nilai antara 0,22 dan 3,78; ia mengukur ketidakpastian kontras mean. Jika mengulang prosedur dengan asumsi tepat, sekitar 95% interval yang dibentuk akan mencakup parameter sebenarnya. CI tidak mengoreksi confounding atau bias seleksi.",
+        "Pengembangan S3: minta keluaran estimasi kontras, standard error, df dan interval dari model SAS; untuk outcome biner tetapkan apakah estimand adalah risk difference, risk ratio atau OR, dan gunakan interval pada skala yang sesuai. Rujukan: WHO (2006), bab 4, hlm. 69–71; tesis, Tabel 2.",
+      ],
+      points: [
+        "Latihan SAS: dengan dua kelompok simulasi, PROC TTEST dapat memberi CI mean difference. Untuk mean tersesuaikan, gunakan kontras/LSMEANS model yang ditetapkan.",
+        "Latihan interpretasi: selisih aktual 1,7 MET·jam/hari tidak sama dengan selisih simulasi 2; jangan mengambil CI simulasi untuk hasil tesis.",
+      ],
+    },
   ],
 
   example:
@@ -300,6 +317,7 @@ const lesson: StudyLesson = {
     'Interval yang sempit tidak menjamin penelitian bebas bias.',
     'Signifikansi statistik tidak otomatis menunjukkan relevansi klinis.',
     'Interpretasi interval harus mempertimbangkan desain, asumsi, dan konteks penelitian.',
+    "P-value tren tidak menentukan CI suatu kontras pasangan; gunakan estimasi dan SE kontras dari model yang sama.",
   ],
 
   quiz: {

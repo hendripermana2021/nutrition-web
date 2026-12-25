@@ -450,6 +450,7 @@ export function FlowerGarden() {
       {minimized ? (
         <button
           aria-label="Tampilkan taman bunga"
+          data-focus-hidden
           className="fixed bottom-3 left-3 z-40 flex size-11 items-center justify-center rounded-full border border-emerald-200 bg-white/95 text-emerald-800 shadow-lg transition hover:-translate-y-0.5 lg:left-[292px]"
           onClick={() => setMinimized(false)}
           type="button"
@@ -457,7 +458,7 @@ export function FlowerGarden() {
           <Flower2 className="size-5" />
         </button>
       ) : (
-        <div aria-label="Taman bunga" className="flower-garden fixed bottom-0 left-0 z-40 h-32 w-[min(24rem,100vw)] lg:left-[276px]" role="group">
+        <div aria-label="Taman bunga" data-focus-hidden className="flower-garden fixed bottom-0 left-0 z-40 h-32 w-[min(24rem,100vw)] lg:left-[276px]" role="group">
           <div aria-hidden="true" className="garden-horizon" />
           <div className="garden-meadow" />
 

@@ -21,10 +21,11 @@ export default createStudyLesson({
     'Mengenali kesalahan umum dalam interpretasi statistik.',
     'Membaca dan menerjemahkan output SAS.',
     'Menuliskan hasil statistik dalam kalimat ilmiah.',
+    "Menyusun kalimat hasil yang membedakan estimasi asli tesis, hasil simulasi, p tren, ketidakpastian dan batas desain.",
   ],
 
   analogy:
-    'Bayangkan seorang dokter mengukur suhu tubuh pasien dan mendapatkan hasil 39°C. Angka 39 merupakan hasil pengukuran, tetapi angka tersebut belum menjelaskan seluruh kondisi pasien. Dokter perlu mengetahui suhu normal, gejala pasien, riwayat kesehatan, dan kemungkinan penyebabnya. Statistik juga demikian. SAS menghasilkan angka, tetapi peneliti harus memahami konteks dan keterbatasannya sebelum menarik kesimpulan. Angka adalah informasi awal, sedangkan interpretasi memberikan makna terhadap informasi tersebut.',
+    "Angka statistik seperti angka pada timbangan. Angka baru bermakna jika kita tahu benda yang ditimbang, satuannya, apakah alat tepat, dan tujuan pengukuran. Membaca p saja seperti melihat lampu indikator tanpa tahu isi pengukurannya.",
 
   map: [
     'Pahami pertanyaan penelitian',
@@ -204,6 +205,20 @@ proc print data=work.regression_results;
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: baca tabel tanpa klaim berlebihan",
+      "Tabel 2 Studi 1, total caregiving orang tua/pasangan: mean aktivitas tersesuaikan usia 35,4; 34,9; 37,1 MET·jam/hari menurut durasi 0, positif <7, ≥7; p tren <0,01 (tabel dan hasil tesis). Abstrak membulatkan tingkat signifikansi menjadi <0,05.",
+      "Kalimat ilmiah: pada perempuan ≥60 tahun dalam analisis potong lintang Toon Health Study, kelompok durasi ≥7 jam/minggu mempunyai mean aktivitas tersesuaikan usia lebih tinggi daripada non-caregiver (37,1 vs 35,4 MET·jam/hari); uji tren p<0,01. Selisih mean yang ditampilkan ≈1,7 MET·jam/hari. Ini bukan hasil uji pasangan; CI selisih dan p pasangan tidak dapat diturunkan dari tabel tersebut.",
+      "Tabel 3 Studi 2 pada laki-laki: persentase tersesuaikan melewatkan sarapan menurut caregiving orang tua 23,3 / 37,0 / 39,2 / 39,9%, p tren=0,02. Selisih 39,9−23,3=16,6 poin persentase. Jangan menyatakan OR tersesuaikan dari persentase agregat atau risiko kejadian longitudinal.",
+      "WHO Basic Epidemiology bab 4: interval kepercayaan menyampaikan ketidakpastian; nilai-p bukan probabilitas hipotesis nol benar. Cross-sectional tidak menentukan urutan waktu, dan confounding/bias pengukuran tetap mungkin."
+    ],
+    [
+      "Lab terpadu 8 — kalimat hasil dari data simulasi",
+      "Bagian 8 memakai model kontinu adjusted usia N=16: beta caregiving 0,1203 (CI 95% 0,0143–0,2264) MET·jam/hari per tambahan 1 jam/minggu. Kalimat: dalam data sintetis, tiap tambahan satu jam caregiving per minggu berasosiasi dengan perkiraan mean aktivitas lebih tinggi sebesar 0,12 MET·jam/hari pada usia yang sama menurut model.",
+      "Untuk outcome sarapan pada data sintetis, grup 2 vs 0 mempunyai OR kasar 1,50, CI Wald 95% 0,136–16,54. Interpretasi: estimasi odds lebih tinggi 50%, namun sangat tidak presisi dan CI mencakup 1. Proporsi 50% vs 40%, bukan risiko meningkat 50%.",
+      "Latihan: perbaiki kalimat “caregiving menyebabkan aktivitas meningkat karena p<0,01”. Jawaban: terdapat asosiasi dalam sampel dan model yang dilaporkan, tetapi desain potong lintang tidak mendukung kesimpulan sebab-akibat; p tren bukan nilai-p pasangan.",
+      "Selalu tandai hasil sebagai asli tesis atau simulasi. Laporkan estimasi, unit, CI jika tersedia, model, denominator, serta keterbatasan."
+    ],
     [
       '1. Apa itu Interpretasi Statistik?',
 
@@ -1540,5 +1555,6 @@ run;`,
     'Laporkan estimasi efek, confidence interval, dan p-value secara transparan.',
     'Kesimpulan harus sesuai dengan desain dan populasi penelitian.',
     'Tujuan statistik adalah memahami bukti, bukan sekadar mendapatkan p-value kurang dari 0.05.',
+    "Tuliskan hasil sesuai estimand dan rancangan; jangan mengubah ukuran asosiasi menjadi bukti kausal atau menyamakan p kecil dengan efek besar.",
   ],
 })

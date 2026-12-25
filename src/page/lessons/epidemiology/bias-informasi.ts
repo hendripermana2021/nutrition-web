@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Memahami recall bias, reporting bias, dan salah klasifikasi.',
     'Membedakan salah klasifikasi diferensial dan nondiferensial.',
     'Menentukan langkah pengurangan kesalahan pengukuran.',
+    "Mengevaluasi sumber measurement error pada caregiving, FFQ, dan kuesioner perilaku.",
   ],
-  analogy: 'Bayangkan dua timbangan. Timbangan pertama kadang terbaca sedikit lebih tinggi atau rendah secara tidak teratur. Timbangan kedua selalu menambah 2 kg. Mengulang banyak kali dapat membantu mengurangi variasi acak pertama, tetapi tidak menghilangkan kesalahan tetap timbangan kedua. Ini menyederhanakan perbedaan random error dan systematic error yang dibahas WHO dan FAO.',
+  analogy: "Timbangan kadang naik turun sedikit karena variasi acak, tetapi timbangan yang selalu menambah dua kilogram punya kesalahan sistematis. Mengulang pengukuran tidak otomatis memperbaiki alat yang salah.",
   map: [
     'Tentukan variabel dan instrumen',
     'Periksa kualitas pengukuran',
@@ -77,12 +78,21 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Metode Studi 1) memakai kuesioner waktu caregiving dan FFQ yang menanyakan jumlah serta frekuensi makanan selama satu minggu. Dietisien memeriksa pengisian. JALSPAQ digunakan untuk aktivitas fisik, dan durasi tidur ditanyakan menggunakan item dari PSQI. Studi 2 menggunakan kuesioner daring mengenai perilaku makan dan aktivitas, tanpa penilaian kuantitatif asupan seperti Studi 1.",
+        "Bila caregiver sibuk lebih sering lupa camilan atau salah mengingat durasi merawat, kesalahan pengukuran dapat berbeda menurut kelompok. Ini hipotesis differential measurement error, bukan hasil validasi tesis. Pemeriksaan formulir mengurangi masalah tertentu tetapi tidak menghilangkan semua kesalahan ingatan atau porsi.",
+        "Pengayaan S3: gunakan instrumen yang tervalidasi pada populasi target, uji reproducibility, bandingkan asupan dengan recall berulang atau metode rujukan yang sesuai, dan catat periode rujukan. Pisahkan kesalahan acak dalam individu dari bias sistematis dan pertimbangkan kesalahan berkorelasi pada kedua metode (FAO, 2018, bab 3.6–3.9; WHO, 2006, bab 3).",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 51–55 (random error dan measurement bias); hlm. 57–58 (validitas); Bab 8, hlm. 135–139 (kinerja tes).',
         'FAO. Dietary Assessment (2018). Bab 2, hlm. 18–23 (recall); Bab 3, hlm. 59–76 (variasi, kesalahan, reproduksibilitas dan validitas).',
         'Pembagian misclassification diferensial dan nondiferensial adalah pengayaan untuk menganalisis kesalahan pengukuran; arah bias tidak disederhanakan menjadi satu aturan mutlak.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -92,6 +102,7 @@ const lesson: StudyLesson = {
     'Variasi konsumsi antarhari berbeda dari kesalahan alat.',
     'Salah klasifikasi tidak selalu mengarah ke nilai netral.',
     'Validitas dan reliabilitas perlu diperiksa.',
+    "Instrumen yang konsisten belum tentu valid; kesalahan pengukuran pada caregiver perlu dinilai, bukan diasumsikan.",
   ],
   quiz: {
     question: 'Timbangan menunjukkan angka 2 kg lebih tinggi pada setiap pengukuran. Masalah utamanya adalah?',

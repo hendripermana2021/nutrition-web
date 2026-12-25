@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Membedakan kohort prospektif dan retrospektif.',
     'Menghitung risiko, RR, RD, dan laju insidensi.',
     'Mengenali dampak kehilangan tindak lanjut.',
+    "Merumuskan rancangan longitudinal sebagai kelanjutan studi potong lintang tesis.",
   ],
-  analogy: 'Bayangkan dua kelompok siswa yang awalnya belum memiliki sertifikat kelulusan, satu mengikuti kursus tambahan dan satu tidak. Kita mencatat kondisi awal lalu melihat siapa yang memperoleh sertifikat setelah setahun. Arah penelitiannya seperti Gambar 3.6 WHO: mulai dari paparan, ikuti waktu, lalu lihat outcome. Pilihan mengikuti kursus bukan acak, sehingga faktor seperti waktu belajar bisa memengaruhi hasil.',
+  analogy: "Bayangkan mencatat keadaan dua kelompok siswa pada awal tahun, lalu mengikuti mereka sampai akhir tahun. Kita dapat melihat siapa yang mengalami kejadian baru dan kapan, tetapi kedua kelompok belum tentu sebanding sejak awal.",
   map: [
     'Pilih populasi awal berisiko',
     'Ukur paparan sebelum outcome',
@@ -92,11 +93,20 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Toon Health Study merupakan kohort prospektif menurut Metode Studi 1 tesis Ivo Yuliana (2026). Namun analisis S2 pada 514 perempuan usia ≥60 tahun menggunakan desain potong lintang. Tidak ada RR kejadian baru atau person-time yang bisa diambil langsung dari hasil analisis tersebut.",
+        "Pengayaan S3: tentukan baseline, rekrut caregiver dan pembanding yang layak, ukur jam caregiving dan diet secara berulang, lalu amati perubahan. Jika outcome adalah kejadian baru yang didefinisikan, gunakan peserta bebas outcome pada baseline untuk risiko insidensi; jika outcome adalah perubahan skor atau asupan, gunakan analisis longitudinal yang sesuai, bukan otomatis RR.",
+        "Catat perubahan status caregiving, usia, kesehatan, dan pekerjaan dari waktu ke waktu. Kehilangan peserta dapat berhubungan dengan beban perawatan atau kesehatan. Pertimbangkan strategi menghadapi confounding yang berubah seiring waktu, dropout, dan pengukuran diet berulang. WHO (2006, bab 3) memberikan basis kohort; strategi longitudinal tersebut merupakan pengayaan S3.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 46–50, Gambar 3.6 (kohort dan perbandingan desain); hlm. 53–58 (bias dan perancu); Bab 2, hlm. 20–22 dan 34–36 (ukuran kejadian).',
         'FAO. Dietary Assessment (2018). Bab 4, hlm. 79–85, Tabel 15 (pemilihan metode asupan menurut desain).',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -106,6 +116,7 @@ const lesson: StudyLesson = {
     'Kohort prospektif dan retrospektif sama-sama dapat mengukur insidensi bila data memadai.',
     'RR, RD dan IRR harus sesuai penyebut.',
     'Perancu dan kehilangan tindak lanjut tetap perlu diperiksa.',
+    "Dataset kohort baru memberi informasi kejadian atau perubahan bila analisis menggunakan urutan waktu yang tepat.",
   ],
   quiz: {
     question: 'Manakah ukuran yang menggunakan total waktu berisiko setiap peserta sebagai penyebut?',

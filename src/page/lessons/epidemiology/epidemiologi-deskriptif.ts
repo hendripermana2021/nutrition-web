@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Membedakan jumlah kasus dan proporsi.',
     'Memilih tabel, peta, atau grafik sesuai data.',
     'Menyusun hipotesis dari pola tanpa menyimpulkan kausalitas.',
+    "Menyusun deskripsi orang, tempat, waktu, dan distribusi variabel dari kedua studi tesis.",
   ],
-  analogy: 'Bayangkan guru membuat laporan kehadiran siswa. Ia melihat kelas mana yang sering absen, siswa kelompok usia mana, dan apakah absen meningkat pada hari tertentu. Laporan itu menggambarkan pola, bukan membuktikan alasan siswa absen. Prinsipnya serupa peta kasus kolera John Snow dan grafik perubahan angka kesehatan dalam buku WHO.',
+  analogy: "Laporan absensi sekolah menunjukkan kelas mana, hari apa, dan berapa siswa yang absen. Laporan itu belum menjelaskan mengapa mereka absen. Epidemiologi deskriptif juga memetakan siapa, di mana, dan kapan.",
   map: [
     'Definisikan kasus dan populasi',
     'Kelompokkan menurut orang, tempat, waktu',
@@ -81,11 +82,20 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Pada tesis S2 Ivo Yuliana (2026), orang: perempuan ≥60 tahun pada Studi 1 dan laki-laki serta perempuan usia 21–69 tahun pada Studi 2; tempat: Toon City, Ehime, dan survei daring Jepang; waktu: 2015–2018 dan Januari–Februari 2025. Ini adalah dimensi orang, tempat, waktu menurut pendekatan WHO (2006, bab 1–3).",
+        "Tabel 1 Studi 1 melaporkan jumlah peserta 460 non-caregiver, 22 caregiver total <7 jam/minggu, dan 32 caregiver total ≥7 jam/minggu (jumlah 514). Proporsi kelompok dalam sampel masing-masing sekitar 89,5%, 4,3%, dan 6,2%. Ini adalah distribusi kategori total caregiving dalam sampel, bukan prevalensi caregiver seluruh Jepang.",
+        "Pengayaan S3: buat Tabel 1 karakteristik sampel, tampilkan n dan persentase per penyebut, mean (SD) atau median (IQR), serta data hilang. Bandingkan distribusi sampel dengan populasi yang dituju. Perbedaan dua survei tidak dapat ditafsirkan sebagai tren waktu karena peserta dan pengukurannya berbeda.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 40–43 (studi deskriptif dan ekologis, Gambar 3.1); Bab 2, hlm. 17–22 dan 29–30 (frekuensi dan standardisasi); Bab 4, hlm. 64–67 (tabel, peta, grafik); Bab 7, hlm. 121 dan 126–127 (Gambar 7.5, kejadian kolera menurut waktu; investigasi epidemi).',
         'FAO. Dietary Assessment (2018). Bab 3, hlm. 59–65 (variasi dan konteks pengumpulan data).',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -95,6 +105,7 @@ const lesson: StudyLesson = {
     'Penyebut dan periode harus jelas.',
     'Grafik dipilih berdasarkan jenis data.',
     'Pola menghasilkan hipotesis, bukan bukti sebab-akibat.',
+    "Deskripsi sampel memberi konteks untuk interpretasi; tidak otomatis berlaku bagi populasi nasional.",
   ],
   quiz: {
     question: 'Grafik apa yang paling tepat untuk menampilkan tren prevalensi tahunan?',

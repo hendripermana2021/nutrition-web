@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Regresi Linear',
   englishTitle: 'Linear Regression',
@@ -29,10 +32,11 @@ const lesson: StudyLesson = {
     'Membaca interval kepercayaan koefisien regresi.',
     'Membedakan confidence interval dan prediction interval.',
     'Menginterpretasikan hasil regresi dalam penelitian kesehatan dan gizi.',
+    "Menginterpretasikan slope kontinu dan kontras kategori serta memilih model regresi berdasarkan estimand tesis dan S3.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin mengetahui hubungan antara jumlah jam belajar dan nilai ujian siswa. Setiap siswa memiliki jumlah jam belajar dan nilai yang berbeda. Ketika seluruh data digambarkan sebagai titik pada grafik, terlihat bahwa siswa yang belajar lebih lama cenderung memperoleh nilai lebih tinggi. Regresi linear mencoba menemukan garis yang paling sesuai dengan pola tersebut. Garis ini tidak harus melewati setiap titik, tetapi berusaha meminimalkan keseluruhan kesalahan prediksi berdasarkan aturan tertentu. Kemiringan garis menunjukkan perubahan rata-rata nilai ujian untuk setiap tambahan satu jam belajar. Namun, nilai siswa juga dipengaruhi oleh pengetahuan awal, kualitas belajar, kesehatan, dan faktor lainnya.',
+    "Bayangkan titik-titik jam belajar dan nilai ujian pada grafik. Regresi linear menarik garis yang paling sesuai dengan pola titik. Kemiringannya menunjukkan perubahan nilai prediksi untuk satu unit tambahan jam belajar.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -496,6 +500,19 @@ const lesson: StudyLesson = {
         'Hindari bahasa kausal apabila desain dan asumsi penelitian tidak mendukung kesimpulan tersebut.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) menggunakan ANCOVA untuk mean tersesuaikan dan regresi linear untuk uji tren kategori caregiving. Hasil Tabel 2: aktivitas fisik total caregiving 35,4; 34,9; 37,1 MET·jam/hari, p tren <0,01. Tidak ada koefisien slope untuk jam caregiving kontinu yang dapat langsung dihitung dari tabel. Kategori <7 dan ≥7 tidak mewakili satu angka jam tertentu tanpa data atau pengodean yang jelas.",
+        "Contoh lima individu simulasi, x jam caregiving/minggu = 0, 7, 14, 21, 28; y aktivitas fisik MET·jam/hari = 32, 36, 33, 39, 40. Model OLS sederhana dengan intercept: ŷ=32,2+0,27143x. Tambahan 1 jam/minggu berasosiasi dengan kenaikan rata-rata prediksi 0,271 MET·jam/hari. Untuk x=21, ŷ=37,9 dan residual 39−37,9=1,1. R²=0,722, Pearson r≈0,850, SE slope≈0,09724, t≈2,79, df=3 dan p dua sisi≈0,0683. Data kecil dan ketidakpastian besar; ini simulasi, bukan model tesis.",
+        "Untuk model tersesuaikan, contoh coding: outcome activity = β0 + β1 care_hours + β2 age + ε. Jika kategori, gunakan indikator dengan non-caregiver sebagai kategori acuan. Periksa residual, bentuk hubungan, pengamatan berpengaruh dan independensi. Metode tesis menyebut penyesuaian usia sedangkan judul tabel tertentu menyebut usia dan jenis kelamin; verifikasi program asli sebelum mereplikasi. Untuk S3 longitudinal, gunakan model yang sesuai pengukuran berulang dan jangan mengartikan slope sebagai efek kausal tanpa asumsi identifikasi.",
+        "Rujukan: WHO (2006), bab 4, hlm. 75–78 (regresi dan korelasi); FAO (2018), bab 3.6–3.9 (measurement error dan quality control); tesis, Statistical analysis serta Tabel 2.",
+      ],
+      points: [
+        "Latihan SAS: pada lima pasang data simulasi, PROC REG DATA=simulated; MODEL activity=care_hours; OUTPUT OUT=diagnostics P=pred R=resid; RUN; QUIT; periksa prediksi/residual.",
+        "Latihan S3: tentukan outcome dan unit slope, cek apakah hubungan linear masuk akal, serta pilih kovariat berdasarkan teori bukan signifikansi saja.",
+      ],
+    },
   ],
 
   example:
@@ -527,6 +544,7 @@ const lesson: StudyLesson = {
     'Hindari extrapolation yang tidak didukung data.',
     'Model yang baik pada data pelatihan belum tentu baik pada data baru.',
     'Asosiasi regresi tidak otomatis merupakan hubungan kausal.',
+    "Slope per jam tidak sama dengan kontras kategori maupun koefisien uji tren; interpretasi satuan dan estimand harus jelas.",
   ],
 
   quiz: {

@@ -12,8 +12,9 @@ const lesson: StudyLesson = {
     'Membedakan skala absolut dan relatif.',
     'Membedakan modifikasi efek dari perancu.',
     'Menafsirkan analisis subkelompok dan interaksi secara hati-hati.',
+    "Membedakan temuan strata laki-laki/perempuan pada tesis dari bukti formal interaksi.",
   ],
-  analogy: 'Bayangkan hujan dengan intensitas sama mengenai dua kelompok orang: yang membawa payung dan yang tidak. Dampak hujan terhadap kebasahan dapat berbeda karena keberadaan payung. Buku WHO membahas bahwa dua faktor dapat bekerja bersama sehingga dampaknya tidak sekadar penjumlahan sederhana; contoh payung memudahkan melihat prinsip efek yang berbeda menurut kelompok.',
+  analogy: "Hujan yang sama dapat membuat orang tanpa payung lebih basah daripada orang berpayung. Dampak paparan bisa berbeda menurut kelompok. Ukur perbedaannya pada skala yang ditentukan.",
   map: [
     'Tentukan paparan dan outcome',
     'Pilih modifier dan skala',
@@ -63,11 +64,20 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 3 tesis Ivo Yuliana (2026) mencatat proporsi melewatkan sarapan pada laki-laki non-caregiver 23,3% dan caregiver orang tua ≥21 jam/minggu 39,9%, sedangkan pada perempuan 22,4% dan 13,4%. Selisih proporsi tersesuaikan yang dilaporkan masing-masing +16,6 dan −9,0 poin persentase. Ini perhitungan deskriptif dari estimasi tabel, bukan hasil uji interaksi.",
+        "Perbedaan p-value antarstrata tidak membuktikan efek berbeda. Ketidakpastian pada strata kecil, pemilihan skala, confounding dan banyaknya pengujian dapat memengaruhi kesimpulan. Besarnya kontras dapat berbeda tanpa bukti statistik yang cukup.",
+        "Pengayaan S3: tentukan hipotesis interaksi caregiving × jenis kelamin atau dukungan sosial sebelum analisis. Laporkan estimasi per strata, interval kepercayaan, serta kontras interaksi pada skala absolut dan/atau relatif yang didefinisikan. WHO (2006, bab 5, hlm. 87–89) membahas peran gabungan beberapa penyebab; pengujian interaksi spesifik skala merupakan pengayaan.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 5, hlm. 87–89 (interaksi dan banyak penyebab); Bab 2, hlm. 34–36 (perbandingan absolut dan relatif); Bab 3, hlm. 55–57 (perancu).',
         'Buku WHO membahas interaction secara konseptual. Modifikasi efek spesifik-skala, uji interaksi model, dan interpretasi subkelompok adalah pengayaan metodologis pada materi ini.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -77,6 +87,7 @@ const lesson: StudyLesson = {
     'Skala absolut dan relatif dapat menghasilkan kesimpulan berbeda.',
     'Laporkan estimasi per strata dan ketidakpastian.',
     'Jangan menyimpulkan perbedaan hanya dari p-value tiap kelompok.',
+    "Perbedaan hasil laki-laki dan perempuan dalam tesis memunculkan hipotesis, bukan bukti final modifikasi efek.",
   ],
   quiz: {
     question: 'RR dua strata sama-sama 2, tetapi RD masing-masing 20 dan 5 poin persentase. Apa kesimpulan pada angka ilustratif ini?',

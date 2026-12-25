@@ -1,0 +1,28 @@
+LATIHAN PUBMED — usulan strategi untuk pengembangan S3
+Sumber teknis: NLM PubMed User Guide https://pubmed.ncbi.nlm.nih.gov/help/
+Ini kueri latihan, BELUM dijalankan sebagai pencarian sistematis.
+Salin satu baris kueri utuh ke PubMed; periksa Search Details dan jumlah aktual.
+Jika belum terindeks, istilah title/abstract membantu pelengkap MeSH.
+Jangan gunakan simbol A/B/C secara literal dalam kueri; di bawah ini sudah diekspansi.
+
+1. Caregiving + diet (luas)
+("Caregivers"[MeSH Terms] OR caregiv*[tiab] OR "informal care"[tiab] OR "family care"[tiab]) AND ("Feeding Behavior"[MeSH Terms] OR diet*[tiab] OR "dietary habits"[tiab] OR meal*[tiab] OR breakfast[tiab])
+
+2. Caregiving + physical activity (luas)
+("Caregivers"[MeSH Terms] OR caregiv*[tiab] OR "informal care"[tiab] OR "family care"[tiab]) AND ("Motor Activity"[MeSH Terms] OR "physical activity"[tiab] OR exercise[tiab] OR walking[tiab])
+
+3. Fokus Jepang — alternatif tambahan, bukan pengganti dua kueri luas
+("Caregivers"[MeSH Terms] OR caregiv*[tiab] OR "informal care"[tiab] OR "family care"[tiab]) AND ("Feeding Behavior"[MeSH Terms] OR diet*[tiab] OR "dietary habits"[tiab] OR meal*[tiab] OR breakfast[tiab] OR "Motor Activity"[MeSH Terms] OR "physical activity"[tiab] OR exercise[tiab] OR walking[tiab]) AND (Japan[MeSH Terms] OR Japan*[tiab])
+
+4. Fokus usia lanjut — alternatif tambahan, periksa kehilangan sensitivitas
+("Caregivers"[MeSH Terms] OR caregiv*[tiab] OR "informal care"[tiab] OR "family care"[tiab]) AND ("Feeding Behavior"[MeSH Terms] OR diet*[tiab] OR meal*[tiab] OR breakfast[tiab] OR "Motor Activity"[MeSH Terms] OR "physical activity"[tiab] OR exercise[tiab] OR walking[tiab]) AND ("Aged"[MeSH Terms] OR "older adults"[tiab] OR "older adult"[tiab] OR elderly[tiab])
+
+5. Dua seed articles yang referensinya dikonfirmasi dari PubMed
+36930838[PMID] OR 32215356[PMID]
+
+Catatan: subgroup durasi/jam, desain, penerima care dan kriteria outcome sering lebih baik
+diperiksa melalui screening, karena tidak selalu ada di judul/abstrak. Periksa juga sinonim
+caregiving intensity, caregiver burden, time use, meal timing, food intake jika diperlukan.
+Caregiver burden bukan sinonim jam/minggu pada definisi operasional, meskipun berguna
+sebagai istilah penelusuran latar. Jangan menyatakan jumlah hasil atau novelty sebelum
+menjalankan pencarian aktual, mendokumentasikan strategi, dan membaca literatur.

@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Membedakan potong lintang, kohort, kasus-kontrol, dan ekologis.',
     'Memahami RCT dan kuasi-eksperimen secara sederhana.',
     'Memilih desain berdasarkan tujuan, kelayakan, dan etika.',
+    "Membedakan desain analisis tesis dari desain penelitian sumber dan memilih rancangan S3.",
   ],
-  analogy: 'Bayangkan ingin mengetahui kebiasaan membaca siswa. Kamu dapat memotret keadaan sekarang dengan satu survei, mengikuti siswa setahun untuk melihat perubahan, memilih siswa yang memiliki hasil tertentu lalu memeriksa kebiasaan sebelumnya, atau menguji program baca melalui pembagian kelompok acak. Ini seperti skema desain penelitian dalam Bab 3 WHO: tiap cara menjawab pertanyaan berbeda.',
+  analogy: "Foto memperlihatkan keadaan saat ini. Video memperlihatkan perubahan dari waktu ke waktu. Eksperimen seperti mencoba dua cara yang dibagi secara acak. Pilih cara sesuai pertanyaan yang ingin dijawab.",
   map: [
     'Tentukan pertanyaan populasi, paparan, outcome',
     'Pilih observasional atau eksperimental',
@@ -81,12 +82,21 @@ const lesson: StudyLesson = {
       },
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Kedua analisis tesis Ivo Yuliana (2026) adalah potong lintang. Studi 1 memakai data dari Toon Health Study, sebuah kohort prospektif, tetapi tesis tidak menggunakan tindak lanjut untuk analisis ini. Studi 2 memakai survei daring pada Januari–Februari 2025. Sumber data kohort tidak otomatis menjadikan setiap analisis sebagai analisis kohort.",
+        "WHO (2006, bab 3, hlm. 39–49) membedakan desain observasional berdasarkan cara pemilihan peserta, waktu pengukuran, serta hubungan paparan dan outcome. FAO (2018, bab 4) membantu memilih metode penilaian diet sesuai tujuan dan desain.",
+        "Pengayaan S3: bila pertanyaan menyangkut perubahan setelah caregiving dimulai, kohort dengan pengukuran berulang lebih informatif. Bila ingin menguji program dukungan makan bagi caregiver, pertimbangkan uji intervensi yang layak dan etis. Jangan mengacak beban caregiving yang berpotensi merugikan. Pilih desain berdasarkan estimand, kelayakan, etika, dan anggaran.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 39–51 (jenis, alur dan perbandingan desain; Tabel 3.1–3.4); hlm. 51–59 (kesalahan, validitas dan etika).',
         'FAO. Dietary Assessment (2018). Bab 4, hlm. 79–85, Tabel 14–16 (tujuan, desain dan metode penilaian asupan).',
         'Kuasi-eksperimen merupakan pengayaan ringkas; buku WHO menitikberatkan tipe studi observasional dan eksperimental utama.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -96,6 +106,7 @@ const lesson: StudyLesson = {
     'Observasional mengamati; eksperimen menetapkan intervensi.',
     'Potong lintang, kohort, dan kasus-kontrol memiliki arah pengamatan berbeda.',
     'Kualitas pelaksanaan dan etika sama penting dengan desain.',
+    "Desain yang dipilih ditentukan pertanyaan dan waktu pengukuran, bukan sekadar nama dataset.",
   ],
   quiz: {
     question: 'Peneliti ingin mengetahui kejadian baru selama dua tahun pada peserta yang awalnya bebas kondisi. Rancangan apa yang paling langsung sesuai?',

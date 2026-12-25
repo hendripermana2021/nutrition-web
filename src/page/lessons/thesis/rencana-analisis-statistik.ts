@@ -14,10 +14,11 @@ export default createStudyLesson({
     'Memilih metode statistik berdasarkan jenis data dan desain penelitian.',
     'Merencanakan penanganan missing data dan pemeriksaan asumsi.',
     'Menyusun analisis sensitivitas dan rencana penyajian hasil.',
+    "Menulis SAP dua jalur: simulasi cross-sectional dan rancangan model longitudinal conditional yang belum dijalankan.",
   ],
 
   analogy:
-    'Bayangkan kamu akan mengadakan pertandingan sepak bola. Sebelum pertandingan dimulai, semua peserta harus mengetahui durasi pertandingan, cara menghitung skor, dan aturan pelanggaran. Jika aturan baru dibuat setelah mengetahui siapa yang menang, pertandingan menjadi tidak adil. Rencana analisis statistik bekerja dengan prinsip serupa, yaitu menetapkan cara menilai data sebelum mengetahui hasilnya.',
+    "SAP seperti aturan pertandingan yang disepakati sebelum skor terlihat. Tentukan siapa yang ikut, bagaimana skor dihitung, apa yang dianggap pelanggaran, dan bagaimana hasil dilaporkan. Jangan mengganti aturan untuk mendapatkan juara yang diinginkan.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -71,6 +72,20 @@ Koefisien β, 95% Confidence Interval,
 p-value, dan jumlah peserta yang dianalisis.`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — estimand, model dan denominator",
+      "Tesis Studi 1 melaporkan mean/proporsi tersesuaikan usia dengan ANCOVA dan linear regression untuk tren kategori durasi, menggunakan SAS 9.4. Studi 2 menilai proporsi kategorik dengan ANCOVA dan tren parent-care; metode menyebut usia sedangkan keterangan tabel menyebut usia/jenis kelamin. Detail model sumber perlu dikonfirmasi, bukan diasumsikan.",
+      "WHO Basic Epidemiology bab 4 memberi dasar deskripsi, interval kepercayaan, uji statistik dan interpretasi; FAO Dietary Assessment §3.6–3.9 mendukung pemeriksaan kualitas instrumen dan error sebelum model.",
+      "SAP simulasi (latihan pedagogis, bukan preregistrasi sebenarnya): populasi bersih 19, kasus lengkap paparan kategori/aktivitas/usia 16. Estimand primer = adjusted mean difference grup ≥7 minus non-caregiver (MET·jam/hari) pada usia sama dalam model ANCOVA. Model care_group sebagai CLASS + age; laporkan LS-means, contrast CI 95% dan p, serta uji kategori global terpisah. Sekunder: model durasi kontinu dengan age, eksploratif.",
+      "Laporkan missing per variabel/model; audit ID berpengaruh dan asumsi linear/varians/independensi; analisis sensitivitas bukan menghapus data untuk p kecil. Simulasi kecil bukan metode inferensi yang dapat digeneralisasi."
+    ],
+    [
+      "Capstone 7 — SAP longitudinal usulan",
+      "Populasi target = perempuan Jepang ≥60 pada baseline dalam populasi rekrutmen terdefinisi; E=delta_care_7; O=pa12; pembanding = perubahan durasi 7 jam/minggu lebih rendah pada variabel baseline sama. Model kandidat: PA12 = β0 + β1·delta_care_7 + β2·PA0 + β3·Care0 + β4·Age0 + kovariat baseline prespecified + residual.",
+      "β1 = selisih mean PA12 (MET·jam/hari) yang diperkirakan per +7 jam/minggu perubahan care (0→6), pada kondisi baseline yang sama, dengan asumsi linear. Bukan efek kausal. Pertimbangkan nonlinearitas, pengukuran berulang, cluster/SE, ukuran sampel serta time-varying confounding sesuai tujuan dan data.",
+      "Sebelum melihat hasil, tetapkan kriteria inklusi dan kasus lengkap per outcome; audit loss-to-follow-up; rencanakan strategi missing berdasarkan mekanisme yang masuk akal, misalnya MI/weighting jika asumsi dan data pendukung memadai; sensitivitas terhadap missing, model nonlinier, definisi exposure. Bedakan missing outcome karena meninggal/keadaan yang membuat outcome tidak terdefinisi dari sekadar non-response; pilih estimand sesuai kejadian.",
+      "Tetapkan satu outcome primer; diet sekunder hanya jika metode dan unit dirinci. Rancang dummy tables kosong, contrast arah, CI, presisi, multiplicity, versi SAP serta alasan perubahan. Jangan menulis estimasi longitudinal berdasarkan data simulasi potong lintang."
+    ],
     [
       '1. Apa itu Statistical Analysis Plan?',
       'Statistical Analysis Plan atau SAP adalah dokumen yang menjelaskan bagaimana data penelitian akan diolah, dianalisis, diperiksa, dan dilaporkan untuk menjawab pertanyaan penelitian.',
@@ -535,5 +550,6 @@ p-value, dan jumlah peserta yang dianalisis.`,
     'Gunakan analisis sensitivitas untuk memeriksa kestabilan hasil.',
     'Laporkan ukuran hubungan beserta interval kepercayaannya.',
     'Dokumentasikan perubahan dan bedakan analisis utama dari eksploratif.',
+    "SAP menentukan estimand, data, model, penanganan missing dan penyajian sebelum hasil; revisi dicatat dengan alasan, bukan p-value.",
   ],
 })

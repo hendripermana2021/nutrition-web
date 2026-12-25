@@ -17,10 +17,11 @@ export default createStudyLesson({
     'Memilih informasi penting sesuai batas jumlah kata.',
     'Membedakan abstrak proposal dan abstrak penelitian selesai.',
     'Menghindari kesalahan dan klaim ilmiah berlebihan.',
+    "Menyusun abstrak bahasa Inggris berbasis tesis dengan objective, methods, results dan conclusion serta pemeriksaan angka dan desain.",
   ],
 
   analogy:
-    'Abstrak seperti sebuah peta mini kota. Peta lengkap memperlihatkan seluruh jalan, bangunan, dan gang, sedangkan peta mini hanya menunjukkan lokasi dan jalur yang paling penting. Meskipun lebih sederhana, peta mini tidak boleh menunjukkan jalan yang sebenarnya tidak ada. Begitu juga abstrak: ia merangkum penelitian yang panjang tanpa menghilangkan informasi utama atau menambahkan informasi yang tidak benar.',
+    "Abstrak seperti peta mini: hanya menampilkan jalan penting agar pembaca cepat menemukan tujuan, tetapi tidak boleh menggambar jalan yang sebenarnya tidak ada. Ringkas tanpa mengubah desain, angka, satuan atau makna penelitian.",
 
   map: [
     'Mengapa penelitian dilakukan?',
@@ -32,6 +33,21 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — ringkasan dua studi dengan konteks",
+      "Abstrak tesis membedakan dua studi cross-sectional: 514 perempuan ≥60 tahun (Toon Health Study 2015–2018), serta survei web 2025 (metode menyebut 1.168 orang usia 21–69). Jangan menjumlahkan keduanya menjadi satu populasi. Tabel 3 mencantumkan 1.120 pada kategori orang tua, sehingga denominator analisis perlu diklarifikasi sebelum publikasi.",
+      "Tujuan: menilai asosiasi waktu caregiving dan kebiasaan makan/lifestyles. Metode: questionnaire caregiver, FFQ/JALSPAQ Studi 1; item perilaku Studi 2; ANCOVA dan analisis tren regresi linear. Metode menyebut age adjustment; keterangan tabel Studi 2 age/sex. Klarifikasi model sebelum menyebut kovariat spesifik final.",
+      "Hasil: Tabel 2 mean aktivitas total 35,4 vs 37,1 MET·jam/hari pada non-caregiver vs ≥7 h/week (p tren <0,01); Tabel 3 melewatkan sarapan pada laki-laki 23,3% vs 39,9% (non-caregiver orang tua vs ≥21 h/week, p tren 0,02). Tabel 1 tidak menemukan asosiasi diet signifikan. Abstrak sumber menyatakan p tren aktivitas <0,05, lebih longgar; gunakan batas lebih spesifik dari tabel.",
+      "Kesimpulan: asosiasi bervariasi menurut kondisi, populasi, dan outcome; desain potong lintang tidak memastikan causal relationship. WHO Basic Epidemiology bab 3–4 mendukung interpretasi yang sepadan dengan desain; STROBE meminta ringkasan yang informatif dan seimbang."
+    ],
+    [
+      "Latihan S3 — abstrak terstruktur (draft belajar, bukan submission)",
+      "Objective: To examine associations between caregiving time and dietary habits and lifestyle factors among Japanese adults.",
+      "Methods: Two cross-sectional analyses used data from 514 women aged ≥60 years in the Toon Health Study (2015–2018) and a 2025 web-based survey of adults aged 21–69 years. Caregiving time and lifestyle factors were assessed using questionnaires. Adjusted means or proportions and linear trends were estimated.",
+      "Results: In Study 1, the age-adjusted mean total physical activity was 37.1 MET-hours/day in the ≥7 h/week caregiving group and 35.4 MET-hours/day among non-caregivers (p for trend <0.01). No statistically significant associations with dietary intake were detected. In Study 2, among men, the adjusted proportion of breakfast skipping was 39.9% in the ≥21 h/week parental caregiving group versus 23.3% among non-caregivers (p for trend = 0.02).",
+      "Conclusion: Caregiving time was associated with selected lifestyle behaviors in these populations. Longitudinal research is needed to clarify the temporal relationships.",
+      "Catatan sebelum submission: tambahkan denominator web yang terverifikasi (metode 1.168, tabel parent-care 1.120), detail adjustment, CI jika tersedia, dan hasil primer yang dipra-tentukan. Perhatikan batas kata jurnal. Ini parafrasa latihan dari hasil tesis, bukan abstrak yang telah disetujui atau hasil baru."
+    ],
     [
       'Apa Itu Abstract?',
 
@@ -840,5 +856,6 @@ Seluruh data dan hasil statistik merupakan simulasi untuk pembelajaran, bukan ha
     'Abstrak proposal tidak boleh memuat hasil yang belum diperoleh.',
     'Gunakan keywords yang menggambarkan konsep utama penelitian.',
     'Periksa kembali angka, bahasa, konsistensi, dan batas jumlah kata.',
+    "Abstrak yang kuat menyampaikan desain, hasil dan batas bukti secara akurat, tanpa menambah angka tak diketahui atau klaim kausal.",
   ],
 })

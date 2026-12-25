@@ -1,6 +1,9 @@
 
 import type { CoreLesson } from '../lessonTypes'
 
+// Dasar pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 bersifat hipotesis, bukan hasil tesis atau kesimpulan kausal.
+
 const lesson: CoreLesson = {
   topic: 'Energy Balance',
   title: 'Keseimbangan Energi',
@@ -24,10 +27,11 @@ const lesson: CoreLesson = {
     'Mengenali bagaimana tubuh menggunakan energi.',
     'Memahami hubungan antara energi masuk dan energi keluar.',
     'Mengetahui mengapa kebutuhan energi setiap orang berbeda.',
+    "Membedakan asupan energi dalam kcal/hari, aktivitas fisik dalam MET·jam/hari, dan keseimbangan energi.",
   ],
 
   analogy:
-    'Bayangkan tubuh kita seperti sebuah HP. HP membutuhkan baterai agar bisa digunakan. Ketika baterai diisi, energinya bertambah. Ketika kita bermain game, menonton video, atau membuka aplikasi, baterai digunakan. Tubuh juga seperti itu. Makanan memberikan energi, sedangkan bernapas, berpikir, berjalan, dan bermain menggunakan energi. Bedanya, tubuh manusia memiliki tempat penyimpanan energi yang dapat digunakan ketika diperlukan. Jadi, tubuh bukan hanya menggunakan energi, tetapi juga dapat menyimpan sebagian energi untuk nanti.',
+    "Bayangkan energi seperti saldo tabungan. Makanan menambah saldo, sementara fungsi tubuh dan aktivitas memakai saldo. Jika pemasukan dan penggunaan berbeda terus-menerus, simpanan energi dapat berubah. Tubuh tidak sesederhana kalkulator karena kebutuhan dan pengeluarannya dapat menyesuaikan diri.",
 
   sections: [
     {
@@ -213,10 +217,18 @@ const lesson: CoreLesson = {
         "Durasi aktivitas seperti berjalan atau merawat anggota keluarga tidak otomatis menghasilkan angka pengeluaran energi yang tepat. Jika aktivitas fisik menjadi variabel penelitian, pengukurannya perlu ditetapkan secara terpisah.",
       ],
     },
+    {
+      title: "9. Penerapan tesis S2: energi dan aktivitas caregiver",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Tabel 1–2) pada 514 perempuan usia ≥60 tahun menggunakan FFQ untuk memperkirakan asupan energi dan JALSPAQ untuk menilai aktivitas fisik. Pada kategori total caregiving, rata-rata aktivitas fisik tersesuaikan usia adalah 35,4 MET·jam/hari pada non-caregiver dan 37,1 pada caregiver ≥7 jam/minggu (p tren <0,01 menurut Tabel 2).",
+        "MET menggambarkan intensitas aktivitas relatif terhadap keadaan istirahat. MET·jam menggabungkan intensitas dan durasi aktivitas. Ini bukan satuan kcal/hari dan tidak dapat langsung dikurangkan dari asupan energi FFQ. Asupan energi pada Tabel 1 tidak menunjukkan tren signifikan pada total caregiving (p tren = 0,43).",
+        "Pengembangan S3 (usulan): ukur perubahan aktivitas dan asupan secara terpisah pada beberapa waktu, misalnya dengan instrumen diet tervalidasi dan akselerometer. Kegiatan merawat keluarga dapat menambah aktivitas rutin tanpa berarti lebih banyak olahraga terstruktur. Hasil potong lintang S2 tidak membuktikan defisit energi atau perubahan berat badan.",
+      ],
+    },
   ],
 
   example:
-    'Andi dan Budi adalah dua siswa SMP. Andi menghabiskan sebagian besar waktunya untuk belajar dan membaca, sedangkan Budi mengikuti kegiatan olahraga setelah sekolah. Keduanya membutuhkan energi untuk bernapas, berpikir, dan menjalankan aktivitas sehari-hari. Namun, Budi mungkin menggunakan lebih banyak energi karena aktivitas fisiknya lebih tinggi. Keduanya tetap membutuhkan makanan yang cukup dan bergizi agar tubuh dapat tumbuh dan berfungsi dengan baik. Dari contoh ini, kita belajar bahwa kebutuhan energi setiap orang bisa berbeda.',
+    "Contoh ilustratif: seorang caregiver sering berjalan dan membantu pekerjaan rumah, namun jarang berolahraga terjadwal. Kuesioner dapat menangkap aktivitas rutinnya. Untuk mengetahui keseimbangan energi, data aktivitas saja tidak cukup; peneliti juga memerlukan informasi asupan dan pengeluaran energi yang sesuai.",
 
   takeaways: [
     'Tubuh mendapatkan energi terutama dari karbohidrat, protein, dan lemak.',
@@ -225,6 +237,7 @@ const lesson: CoreLesson = {
     'Tubuh dapat menyimpan energi dalam bentuk glikogen dan lemak.',
     'Kebutuhan energi setiap orang berbeda berdasarkan usia, ukuran tubuh, aktivitas, dan kondisi kesehatan.',
     'Menjaga keseimbangan energi berarti membangun pola makan dan aktivitas yang mendukung kesehatan.',
+    "Aktivitas fisik lebih tinggi tidak otomatis berarti defisit energi; asupan dan pengeluaran perlu dinilai secara terpisah.",
   ],
 
   references: [

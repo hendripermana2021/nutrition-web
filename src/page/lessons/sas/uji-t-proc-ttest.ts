@@ -20,10 +20,11 @@ const lesson: StudyLesson = {
     'Membaca p-value, mean difference, dan confidence interval.',
     'Memahami ukuran efek seperti Cohen’s d.',
     'Menginterpretasikan hasil PROC TTEST dalam penelitian gizi.',
+    "Membedakan perbandingan dua kategori caregiver dari analisis tiga kategori tesis dan membaca interval selisih.",
   ],
 
   analogy:
-    'Bayangkan dua kelas mengikuti ujian matematika. Kelas A memiliki nilai rata-rata 80 dan kelas B memiliki rata-rata 75. Apakah kelas A benar-benar memiliki kemampuan lebih tinggi, atau perbedaan tersebut hanya muncul karena variasi nilai siswa? Uji-t membantu menjawab pertanyaan tersebut dengan mempertimbangkan besarnya perbedaan rata-rata, variasi nilai, dan jumlah siswa.',
+    "Bayangkan dua kelompok murid melempar bola. Rata-rata kelompok kedua lebih jauh, tetapi lemparan setiap murid berbeda. Uji-t menilai selisih rata-rata dibanding ketidakpastiannya; bukan sekadar melihat mana yang lebih besar.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -385,6 +386,18 @@ t = mean_difference / (sd_difference / sqrt(n));`,
         'Hindari kesimpulan sebab-akibat dari perbandingan observasional sederhana.',
       ],
     },
+    {
+      "title": "Penerapan tesis S2: latihan membandingkan dua kelompok caregiving",
+      "paragraphs": [
+        "Studi 1 tesis Ivo Yuliana membandingkan tiga kategori caregiving dengan ANCOVA dan regresi tren; tidak dilaporkan sebagai PROC TTEST. Lab ini memilih non-caregiver dan ≥7 jam saja sebagai latihan statistik, bukan replikasi hasil.",
+        "WHO Basic Epidemiology bab 4 membedakan asosiasi statistik, variasi acak, bias dan perancu. Untuk dua sampel independen dengan varians yang tidak diasumsikan sama, baca baris Satterthwaite (Welch), bersama selisih rata-rata dan CI 95%."
+      ],
+      "points": [
+        "Kelompok 0 dan 2 saja: N valid 6 dan 5. Kategori 1 sengaja tidak termasuk; kesimpulan bukan untuk seluruh kategori.",
+        "Aktivitas rata-rata 35,33 dan 37,60; selisih grup 2 minus 0 = 2,27 MET·jam/hari, CI 95% sekitar −0,39 sampai 4,93, p≈0,0844.",
+        "CI mencakup nol; hasil tidak menunjukkan bukti cukup pada ambang 0,05, bukan bukti kesamaan ataupun hubungan sebab-akibat. Sampel kecil dan distribusi perlu diperiksa."
+      ]
+    },
   ],
 
   example:
@@ -404,6 +417,7 @@ t = mean_difference / (sd_difference / sqrt(n));`,
     'Gagal menolak H0 tidak membuktikan kesamaan.',
     'Signifikansi statistik tidak sama dengan kepentingan klinis.',
     'Periksa asumsi sebelum menarik kesimpulan.',
+    "Pilih bentuk t-test sesuai desain; laporkan arah selisih, CI, denominator dan keterbatasan.",
   ],
 
   quiz: {
@@ -1191,6 +1205,52 @@ run;`,
             'Confidence interval dua sisi menjadi 99% dan lebih lebar.',
         },
       ],
+    },
+    {
+      "id": "phd-caregiver-ttest",
+      "title": "Lab tesis: bandingkan aktivitas dua kelompok",
+      "description": "Gunakan uji-t independen Welch untuk contoh non-caregiver versus ≥7 jam/minggu.",
+      "initialCode": "/* Data sintetis; bukan data individu tesis. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* ID 3 adalah duplikat identik yang sudah diaudit pada latihan. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\ndata care_two;\n  set care_clean;\n  if care_group=0 or care_group=2;\nrun;\nproc ttest data=care_two;\n  class care_group;\n  var activity_mets_h_day;\nrun;",
+      "codeExplanations": [
+        {
+          "code": "IF care_group=0 or care_group=2;",
+          "explanation": "Memilih dua kategori yang telah ditetapkan untuk latihan."
+        },
+        {
+          "code": "CLASS care_group;",
+          "explanation": "Variabel kelompok dengan dua level."
+        },
+        {
+          "code": "VAR activity_mets_h_day;",
+          "explanation": "Outcome numerik yang dibandingkan."
+        },
+        {
+          "code": "Satterthwaite",
+          "explanation": "Baca hasil yang tidak mengasumsikan varians populasi sama. SAS juga memberikan pooled."
+        }
+      ],
+      "interpretation": [
+        "Kelompok 0 N=6, mean=35,33; kelompok 2 N=5, mean=37,60. Satu aktivitas hilang dikeluarkan.",
+        "SAS umumnya menampilkan grup 0 minus 2: −2,27, t≈−1,985, df≈7,583, p≈0,0844, CI 95% ≈−4,93 sampai 0,39. Arah 2 minus 0 adalah kebalikannya.",
+        "Hasil ini mentah, bukan adjusted, dan hanya ilustrasi; tidak setara dengan nilai p tren tesis."
+      ],
+      "exercises": [
+        {
+          "title": "Periksa arah",
+          "instruction": "Tulis selisih 2 minus 0.",
+          "expectedResult": "2,27 MET·jam/hari; CI −0,39 sampai 4,93."
+        },
+        {
+          "title": "Masukkan tiga grup",
+          "instruction": "Ubah filter agar ketiga kategori masuk lalu jalankan TTEST.",
+          "expectedResult": "CLASS tidak lagi memiliki dua level; gunakan GLM untuk tiga kategori."
+        },
+        {
+          "title": "Baca p dan CI",
+          "instruction": "Apakah hasil membuktikan tidak ada perbedaan?",
+          "expectedResult": "Tidak; CI lebar, mencakup nol dan nilai efek yang mungkin bermakna."
+        }
+      ]
     },
   ],
 }

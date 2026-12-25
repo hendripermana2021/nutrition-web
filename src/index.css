@@ -87,6 +87,10 @@ body {
   @apply min-h-screen bg-background font-sans text-foreground antialiased;
 }
 
+.focus-mode [data-focus-hidden] {
+  display: none !important;
+}
+
 button {
   @apply cursor-pointer;
 }

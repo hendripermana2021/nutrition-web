@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Korelasi dan Regresi Linear',
   englishTitle: 'Correlation and Linear Regression',
@@ -22,10 +25,11 @@ const lesson: StudyLesson = {
     'Memahami asumsi dan diagnostik regresi linear.',
     'Membedakan asosiasi, prediksi, dan hubungan kausal.',
     'Menerapkan korelasi dan regresi dalam penelitian kesehatan dan gizi.',
+    "Menghubungkan koefisien regresi, satuan, R², tren kategori, dan interpretasi hasil penelitian caregiving.",
   ],
 
   analogy:
-    'Bayangkan kamu mengamati hubungan antara waktu belajar dan nilai ujian. Setiap siswa memiliki jumlah jam belajar dan nilai ujian yang berbeda. Jika siswa yang belajar lebih lama cenderung mendapatkan nilai lebih tinggi, terdapat hubungan positif. Korelasi membantu mengetahui seberapa kuat kedua variabel bergerak bersama. Regresi melangkah lebih jauh dengan membuat garis yang dapat digunakan untuk memperkirakan nilai ujian berdasarkan waktu belajar. Namun, nilai ujian juga dipengaruhi kualitas tidur, kemampuan awal, kesehatan, dan metode belajar. Hubungan yang terlihat belum tentu sepenuhnya disebabkan oleh waktu belajar.',
+    "Korelasi seperti melihat seberapa rapat titik mengikuti arah garis. Regresi menggambar garis untuk memperkirakan nilai hasil saat prediktor berubah. Keduanya melihat pola, tetapi mempunyai tujuan berbeda.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -354,6 +358,19 @@ const lesson: StudyLesson = {
         'Pemilihan metode harus mengikuti tujuan penelitian, karakteristik data, dan asumsi analisis.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) menggunakan regresi linear untuk uji tren kelompok caregiving. Tabel 2 menunjukkan mean total caregiving 35,4; 34,9; 37,1 MET·jam/hari, p tren <0,01. Dokumen tidak memberikan slope jam caregiving kontinu atau r individual dari data mentah. Jangan menghitung koefisien per jam dari selisih tiga mean kategori; kategori bukan jarak jam yang pasti sama.",
+        "Contoh simulasi lima responden: x = 0, 7, 14, 21, 28 jam/minggu; y = 32, 36, 33, 39, 40 MET·jam/hari. OLS dengan intercept menghasilkan ŷ = 32,2 + 0,27143x. Tambahan satu jam caregiving per minggu berasosiasi dengan nilai aktivitas terprediksi sekitar 0,271 MET·jam/hari lebih tinggi dalam model simulasi. Pada x=21, prediksi 37,9; residual 39−37,9=1,1. R²=0,722 dan r≈0,850; hubungan R²=r² berlaku untuk OLS sederhana dengan intercept.",
+        "Pada contoh simulasi berukuran lima, p-value dua sisi slope ≈0,068; r tinggi saja belum menjamin bukti kuat. Hindari ekstrapolasi melampaui rentang 0–28. Periksa residual, variasi bersyarat dan titik berpengaruh. Pada penelitian nyata, ketidakpastian pengukuran FFQ atau caregiving dapat memengaruhi slope.",
+        "Pengembangan S3: bila outcome kontinu, tentukan apakah jam caregiving dimodelkan kontinu, kategori, atau fungsi nonlinier; pilih kovariat sebelum melihat hasil. Bila outcome biner seperti melewatkan sarapan, gunakan model untuk estimand biner yang sesuai. Rujukan: WHO (2006), bab 4, hlm. 75–78; FAO (2018), bab 3.6–3.9; tesis, Statistical analysis.",
+      ],
+      points: [
+        "Latihan SAS: PROC CORR mengestimasi r; PROC REG dengan MODEL activity = care_hours dapat mengestimasi slope pada data simulasi. Periksa prediksi, residual dan R².",
+        "Kontras per kategori dan slope kontinu per jam adalah dua estimand berbeda.",
+      ],
+    },
   ],
 
   example:
@@ -377,6 +394,7 @@ const lesson: StudyLesson = {
     'Normalitas data mentah bukan syarat umum regresi linear.',
     'Ekstrapolasi dapat menghasilkan prediksi yang tidak valid.',
     'Korelasi dan regresi tidak otomatis membuktikan hubungan sebab-akibat.',
+    "Interpretasi slope harus menyebut satuan outcome dan prediktor, skala model, ketidakpastian, serta batas kausalitas.",
   ],
 
   quiz: {

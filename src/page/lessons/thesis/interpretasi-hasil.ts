@@ -14,10 +14,11 @@ export default createStudyLesson({
     'Membedakan signifikansi statistik dan kepentingan praktis.',
     'Mempertimbangkan bias, perancu, dan keterbatasan penelitian.',
     'Menuliskan interpretasi hasil secara tepat dalam tesis.',
+    "Membedakan temuan tesis, contrast dan koefisien simulasi, serta interpretasi yang akan digunakan pada model longitudinal.",
   ],
 
   analogy:
-    'Bayangkan timbangan menunjukkan berat badanmu turun 2 kg. Apakah itu karena olahraga, perubahan pola makan, kehilangan cairan, atau timbangannya bermasalah? Angka tersebut memberikan informasi awal, tetapi kamu masih membutuhkan konteks untuk memahami maknanya. Begitu juga dengan hasil penelitian.',
+    "Membaca hasil seperti membaca termometer: angka memberi informasi, tetapi kita masih perlu satuan, kualitas alat, kondisi pengukuran dan konteks. Nilai-p tidak menjelaskan semuanya.",
 
   map: [
     'Kembali ke pertanyaan penelitian',
@@ -53,6 +54,19 @@ dan asumsi model adalah penurunan rata-rata
 sekitar 6 hingga 44 gram per hari.`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — tafsirkan angka sesuai model",
+      "Tabel 2 Studi 1, total care: mean aktivitas tersesuaikan usia 35,4 / 34,9 / 37,1 MET·jam/hari (0, positif <7, ≥7 jam/minggu); p tren <0,01. Selisih berdasarkan mean yang telah dibulatkan ≈1,7 MET·jam/hari; bukan p perbandingan pasangan atau CI contrast.",
+      "Tabel 3 Studi 2, laki-laki, contoh kebiasaan makan: adjusted proporsi melewatkan sarapan pada parent care 23,3 / 37,0 / 39,2 / 39,9%; p tren=0,02. Selisih 16,6 poin persentase, bukan OR atau risk ratio. Konfirmasi kovariat dan denominator dari kode asli sebelum replikasi.",
+      "Tabel 1 tidak menemukan asosiasi signifikan antara durasi care dan asupan; tidak signifikan bukan bukti tidak ada asosiasi. WHO Basic Epidemiology bab 4: besaran estimasi, presisi, bias, desain serta relevansi praktis dibaca bersama p-value. FAO Dietary Assessment §3.6–3.9: kualitas pengukuran diet memengaruhi kesimpulan."
+    ],
+    [
+      "Capstone 9 — menuliskan hasil dan batas interpretasi",
+      "Simulasi primer n=16: adjusted contrast grup ≥7 vs 0 = +1,983 MET·jam/hari, CI 95% 0,220–3,747, p≈0,0306. Kalimat: pada dataset sintetis, kelompok ≥7 mempunyai perkiraan mean aktivitas sekitar 1,98 MET·jam/hari lebih tinggi daripada non-caregiver pada usia sama menurut model. CI menggambarkan ketidakpastian model, bukan jaminan praktis penting.",
+      "Bandingkan p global kategori≈0,0267 (uji semua mean kategori) dengan p contrast≈0,0306 (high vs non) dan p tren tesis <0,01 (data/model lain). Jangan menukar ketiganya. Model kontinu adjusted beta 0,12035 per tambahan satu jam/minggu tidak sama dengan perbedaan kategori.",
+      "Untuk usulan S3 beta delta_care_7: template tanpa angka “For each 7 h/week greater change in caregiving time over six months, the estimated mean total physical activity at 12 months differed by [β] MET-hours/day (95% CI [lower, upper]), conditional on baseline covariates.” Isi hanya setelah analisis nyata.",
+      "Latihan: apakah p kecil membuktikan caregiving menyebabkan aktivitas lebih tinggi? Tidak. Pertimbangkan temporality, confounding, measurement error, attrition, sampel kecil dan relevansi praktis. Catat apakah referensi, satuan, N dan model sudah benar."
+    ],
     [
       '1. Apa itu interpretasi hasil?',
       'Interpretasi hasil adalah proses menjelaskan makna dari angka, tabel, atau grafik yang dihasilkan melalui analisis statistik. Tujuannya agar pembaca memahami apa yang ditemukan dan bagaimana temuan tersebut menjawab pertanyaan penelitian.',
@@ -355,5 +369,6 @@ sekitar 6 hingga 44 gram per hari.`,
     'Pertimbangkan bias, perancu, data hilang, dan asumsi model.',
     'Gunakan bahasa sebab-akibat hanya ketika didukung desain dan asumsi yang memadai.',
     'Tuliskan kesimpulan sesuai dengan populasi dan kekuatan bukti yang tersedia.',
+    "Interpretasi menyebut estimand, ukuran efek, unit, CI, N, jenis uji serta keterbatasan; hasil simulasi tidak boleh masuk sebagai temuan nyata tesis.",
   ],
 })

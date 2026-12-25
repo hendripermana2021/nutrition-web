@@ -12,8 +12,9 @@ const lesson: StudyLesson = {
     'Memilih pembilang, penyebut, serta periode secara tepat.',
     'Mengenali mortalitas, case fatality dan standardisasi usia.',
     'Menghitung dan menafsirkan ukuran dengan contoh sederhana.',
+    "Mengidentifikasi pembilang, penyebut, dan batas interpretasi angka frekuensi pada tesis.",
   ],
-  analogy: 'Bayangkan dua sekolah mengikuti lomba olahraga. Sekolah A memiliki 20 peserta cedera dari 200 siswa dan B 10 dari 50 siswa. Melihat jumlah saja membuat A tampak lebih bermasalah, tetapi proporsi A 10% dan B 20%. Seperti Bab 2 WHO, angka perlu kelompok dasar serta waktu yang sesuai agar bisa dibandingkan.',
+  analogy: "Sekolah A punya 20 siswa absen dari 200; sekolah B punya 10 dari 50. A memiliki lebih banyak siswa absen, tetapi proporsi B lebih besar: 20% dibanding 10%. Penyebut menentukan arti angka.",
   map: [
     'Tentukan kondisi dan populasi',
     'Hitung kasus yang sesuai',
@@ -70,10 +71,19 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 1 tesis Ivo Yuliana (2026) menunjukkan kategori total caregiving berisi 460 non-caregiver, 22 caregiver <7 jam/minggu, dan 32 caregiver ≥7 jam/minggu. Dari 514 peserta, 54 melaporkan caregiving total dalam kategori tersebut (54/514 ≈ 10,5%). Ini proporsi peserta pada sampel, bukan prevalensi penyakit atau estimasi nasional.",
+        "Tabel 3–4 melaporkan proporsi tersesuaikan untuk perilaku. Bedakan proporsi mentah yang dihitung dari jumlah peserta, proporsi prediksi setelah penyesuaian, dan angka insidensi. Jangan memakai penyebut seluruh sampel untuk suatu subkelompok atau menghitung jumlah kejadian dari angka tersesuaikan.",
+        "Latihan kritis S3: metode Studi 2 menyatakan 1.168 peserta, tetapi jumlah kategori orang tua pada Tabel 3 adalah 700 + 232 + 115 + 73 = 1.120. Penyebab selisih 48 belum dapat ditetapkan dari dokumen. Periksa flowchart peserta, data hilang, dan penyebut analisis sebelum menghitung frekuensi. Prinsip WHO (2006, bab 2) menuntut pembilang dan penyebut yang sepadan.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 2, hlm. 15–22 (definisi kasus, frekuensi, case fatality); hlm. 23–30 (mortalitas dan standardisasi); hlm. 34–36 (perbandingan).',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -84,6 +94,7 @@ const lesson: StudyLesson = {
     'Risiko adalah proporsi; laju menggunakan person-time.',
     'Mortalitas dan case fatality berbeda penyebut.',
     'Standardisasi membantu perbandingan populasi berbeda struktur usia.',
+    "Penyebut per analisis perlu diverifikasi; angka n awal tidak selalu sama dengan n yang dianalisis.",
   ],
   quiz: {
     question: 'Ada 10 kasus baru selama 200 orang-tahun pengamatan berisiko. Berapa laju insidensi?',

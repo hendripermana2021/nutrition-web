@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis adalah hasil terpublikasi dalam dokumen tersebut; data latihan adalah simulasi, bukan data individual tesis.
+
 const lesson: StudyLesson = {
   topic: 'Asosiasi Antarvariabel Kategorik',
   englishTitle: 'Association Between Categorical Variables',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Memahami Chi-square dan Fisher’s Exact Test.',
     'Memahami RR, RD, OR, dan Cramér’s V.',
     'Menafsirkan asosiasi sesuai desain penelitian.',
+    "Memisahkan tabel frekuensi kasar dari proporsi hasil model dan memilih PR, OR, atau selisih sesuai desain.",
   ],
 
   analogy:
-    'Bayangkan seorang guru membagi 100 siswa menjadi dua kelompok: siswa yang rutin sarapan dan siswa yang tidak rutin sarapan. Kemudian, guru melihat berapa banyak siswa pada setiap kelompok yang memiliki konsentrasi tinggi. Jika kelompok yang rutin sarapan memiliki persentase konsentrasi tinggi lebih besar, mungkin terdapat hubungan antara sarapan dan konsentrasi. Namun, faktor lain seperti durasi tidur juga dapat berperan.',
+    "Bayangkan tabel siswa: baris menunjukkan rutin sarapan atau tidak, kolom menunjukkan hadir tepat waktu atau tidak. Membandingkan persentase dalam setiap baris membantu melihat apakah ada pola hubungan.",
 
   map: [
     'Tentukan dua variabel kategorik',
@@ -219,10 +223,23 @@ const lesson: StudyLesson = {
         'Signifikan secara statistik tidak berarti pasti penting secara praktis.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 3 tesis Ivo Yuliana (2026) melaporkan proporsi tersesuaikan melewatkan sarapan pada laki-laki: 23,3% non-caregiver dan 39,9% caregiver orang tua ≥21 jam/minggu. Selisih estimasi adalah 16,6 poin persentase; rasio deskriptif dari dua proporsi yang dilaporkan ≈1,71. Bukan RR insidensi dan tidak berarti 1,71 kali peluang sebab-akibat. Proporsi tersesuaikan tidak boleh dikalikan dengan n untuk membuat tabel 2×2 mentah.",
+        "Latihan tabel 2×2 hipotetis potong lintang: 100 caregiver jam tinggi memiliki 35 orang melewatkan sarapan, 65 tidak; 100 non-caregiver memiliki 25 orang melewatkan sarapan, 75 tidak. Proporsi 35% versus 25%; selisih prevalensi 10 poin persentase; PR=0,35/0,25=1,40; POR=(35×75)/(65×25)≈1,62. Pearson χ² tanpa koreksi kontinuitas≈2,38, df=1, p≈0,123. Seluruh angka ini simulasi, bukan frekuensi peserta tesis.",
+        "Pada tabel kecil, perhatikan expected count dan pertimbangkan Fisher exact test untuk tabel yang cocok. Chi-square menguji independensi, bukan langsung mengestimasi efek atau mengontrol perancu. Jika mempertimbangkan confounder, gunakan estimasi/model tersesuaikan dengan metode yang sesuai. Pada S3 longitudinal bebas outcome di baseline, rasio kejadian baru 12 bulan dapat disebut RR jika asumsi dan follow-up sesuai.",
+        "Rujukan: WHO (2006), bab 2, hlm. 34–36 dan bab 4, hlm. 74 (chi-square); tesis, Metode dan Tabel 3–4. PR/POR dan pendekatan model modern merupakan pengayaan.",
+      ],
+      points: [
+        "Latihan SAS: gunakan PROC FREQ dengan data simulasi 2×2 dan bobot count; TABLES care_group*skip_breakfast / CHISQ RELRISK; cek orientasi kolom/baris sebelum menafsirkan rasio.",
+        "Latihan kritis: jangan merekonstruksi jumlah kasus dari persentase adjusted pada tabel tesis. P tren pada Tabel 3 bukan Pearson chi-square tabel simulasi.",
+      ],
+    },
   ],
 
   example:
-    'Peneliti membandingkan 100 perempuan lanjut usia dengan caregiving tinggi dan 100 perempuan dengan caregiving rendah. Pada kelompok caregiving tinggi, 40 peserta memenuhi kriteria aktivitas fisik. Pada kelompok caregiving rendah, 70 peserta memenuhi kriteria tersebut. Proporsinya adalah 40% dan 70%. Dalam studi potong lintang, prevalence ratio adalah 0,40 / 0,70 = 0,57. Artinya, prevalensi aktivitas fisik yang memenuhi kriteria pada kelompok caregiving tinggi sekitar 0,57 kali prevalensi kelompok caregiving rendah. Hasil tersebut belum membuktikan hubungan sebab-akibat.',
+    'Dalam contoh hipotetis, peneliti membandingkan 100 perempuan lanjut usia dengan caregiving tinggi dan 100 perempuan dengan caregiving rendah. Pada kelompok caregiving tinggi, 40 peserta memenuhi kriteria aktivitas fisik. Pada kelompok caregiving rendah, 70 peserta memenuhi kriteria tersebut. Proporsinya adalah 40% dan 70%. Dalam studi potong lintang, prevalence ratio adalah 0,40 / 0,70 = 0,57. Artinya, prevalensi aktivitas fisik yang memenuhi kriteria pada kelompok caregiving tinggi sekitar 0,57 kali prevalensi kelompok caregiving rendah. Hasil tersebut belum membuktikan hubungan sebab-akibat.',
 
   takeaways: [
     'Asosiasi kategorik mempelajari hubungan antara kategori dua variabel.',
@@ -233,6 +250,7 @@ const lesson: StudyLesson = {
     'RR, RD, OR, dan Cramér’s V memiliki interpretasi berbeda.',
     'Desain penelitian menentukan ukuran asosiasi yang sesuai.',
     'Asosiasi tidak otomatis membuktikan sebab-akibat.',
+    "Proporsi tersesuaikan dan hitungan mentah berbeda; PR, POR dan RR memiliki makna serta asumsi yang berbeda.",
   ],
 
   quiz: {

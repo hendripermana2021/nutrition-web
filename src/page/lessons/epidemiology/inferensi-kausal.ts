@@ -12,8 +12,9 @@ const lesson: StudyLesson = {
     'Memahami temporality dan bukti kausal menurut WHO.',
     'Memahami gagasan counterfactual dan diagram kausal secara sederhana.',
     'Menilai batasan klaim kausal dalam studi observasional.',
+    "Membedakan asosiasi tesis dari pertanyaan kausal S3 dan merumuskan pembanding kontrafaktual.",
   ],
-  analogy: 'Bayangkan kamu melihat halaman basah setiap kali penyiram aktif. Penyiram mungkin menjadi penyebabnya, tetapi hujan juga dapat membasahi halaman. Apakah halaman tetap basah seandainya penyiram tidak aktif? Kita tidak bisa mengamati kedua keadaan pada halaman yang sama dan saat yang sama. Seperti alur Gambar 5.6 WHO, kita perlu memeriksa penjelasan lain sebelum menyimpulkan penyebab.',
+  analogy: "Halaman basah dan penyiram aktif sering terlihat bersama. Bisa saja penyiram yang membasahi halaman, tetapi hujan juga mungkin penyebabnya. Hubungan yang terlihat belum memastikan sebab.",
   map: [
     'Definisikan pertanyaan sebab-akibat',
     'Periksa urutan waktu',
@@ -73,11 +74,20 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) menemukan aktivitas fisik lebih tinggi pada kelompok total caregiving ≥7 jam/minggu di Studi 1 (35,4 versus 37,1 MET·jam/hari, Tabel 2, p tren <0,01) dan beberapa perbedaan perilaku makan pada Studi 2. Desain potong lintang tidak memastikan caregiving mendahului perubahan perilaku; kesehatan sebelumnya mungkin memengaruhi keduanya.",
+        "Pengayaan S3: rumuskan pertanyaan kausal spesifik, misalnya dampak program dukungan yang mengurangi kendala waktu caregiver terhadap perubahan keteraturan makan selama enam bulan. Tentukan populasi, strategi pembanding, waktu nol, outcome, periode dan estimand. Jam caregiving sendiri dapat merepresentasikan banyak kegiatan berbeda, sehingga intervensi harus didefinisikan dengan jelas.",
+        "Untuk estimasi kausal observasional, pertimbangkan konsistensi, exchangeability bersyarat, positivity, kualitas pengukuran, seleksi, dan temporality. DAG dan asumsi identifikasi adalah pengayaan di atas kerangka kausal WHO (2006, bab 5). Kohort dapat memperbaiki urutan waktu, tetapi tidak dengan sendirinya mengatasi semua perancu.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 5, hlm. 83–96, terutama Gambar 5.1, Gambar 5.6 dan Tabel 5.1 (jalur serta penilaian kausalitas); Bab 3, hlm. 44, 50 dan 53–58 (desain, kesalahan, perancu).',
         'Counterfactual, potential outcomes, DAG, collider dan asumsi identifikasi modern dijelaskan sebagai pengayaan. Buku WHO 2006 tidak memberikan kerangka formal lengkap untuk metode tersebut.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -88,6 +98,7 @@ const lesson: StudyLesson = {
     'WHO menilai berbagai bukti dan penjelasan alternatif.',
     'DAG dan counterfactual membantu menjelaskan asumsi.',
     'Klaim harus sepadan dengan desain dan kualitas bukti.',
+    "Asosiasi tesis adalah landasan hipotesis; klaim kausal memerlukan estimand, desain, dan asumsi eksplisit.",
   ],
   quiz: {
     question: 'Paparan dan outcome diukur pada saat yang sama. Informasi kausal apa yang terutama belum jelas?',

@@ -20,10 +20,11 @@ export default createStudyLesson({
     'Menggunakan tabel dan grafik untuk memahami pola data.',
     'Melakukan eksplorasi dataset menggunakan SAS.',
     'Menentukan kesiapan dataset sebelum analisis statistik.',
+    "Mengenali unit analisis, variabel, periode pengukuran dan masalah kualitas pada dataset caregiver simulasi.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin memasak menggunakan bahan-bahan yang baru dibeli dari pasar. Sebelum memasak, kamu perlu mengetahui bahan apa saja yang tersedia, jumlahnya, apakah masih segar, apakah ada bahan yang kurang, dan apakah ada bahan yang rusak. Kamu tidak langsung memasukkan semuanya ke dalam panci. Dataset juga demikian. Data adalah bahan penelitian, analisis statistik adalah proses memasak, dan hasil penelitian adalah makanan yang dihasilkan. Jika bahan awal bermasalah, hasil akhirnya juga dapat bermasalah meskipun cara memasaknya benar.',
+    "Membuka dataset seperti membuka kotak bahan masakan. Hitung isinya, baca label, dan periksa apakah ada yang kurang atau tercatat dua kali. Baru setelah itu putuskan bagaimana memasaknya. Statistik yang bagus tidak dapat mengembalikan informasi yang salah sejak awal.",
 
   map: [
     'Kenali sumber dan tujuan pengumpulan data',
@@ -395,6 +396,20 @@ run;
 ods graphics off;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2: kenali dua studi sebelum membuka SAS",
+      "Studi 1 tesis Ivo Yuliana: analisis potong lintang data Toon Health Study (2015–2018), 514 perempuan usia ≥60 tahun. Paparan = waktu caregiving jam/minggu; outcome aktivitas = MET·jam/hari dari JALSPAQ. Asupan diet dinilai dengan FFQ satu minggu, ditinjau oleh dietisien terlatih.",
+      "Studi 2: survei web Januari–Februari 2025, 1.168 orang usia 21–69 tahun menurut metode. Data tidak digabung dengan Studi 1; detail aktivitas dan diet tidak diukur secara kuantitatif seperti pada Studi 1.",
+      "Mulai dari kamus data: satu baris untuk satu individu dalam latihan potong lintang, ID sebagai pengenal, age dalam tahun, care_hours_week dalam jam/minggu, activity_mets_h_day dalam MET·jam/hari, dan skip_breakfast (0 tidak, 1 ya). Angka 0 pada durasi berarti tidak merawat; titik SAS berarti missing.",
+      "WHO Basic Epidemiology bab 3–4: pahami desain dan skala pengukuran. FAO Dietary Assessment §3.6–3.9: periksa kesalahan pengukuran, reproduksibilitas, validitas dan kualitas data. Nama variabel latihan bukan nama kolom asli tesis."
+    ],
+    [
+      "Lab terpadu 1 — mengenali data mentah",
+      "Gunakan caregiver_simulasi.csv atau blok DATALINES di analysis_lab_workflow.sas (bagian 1). Ini dataset fiktif yang sama dengan modul SAS, bukan data asli atau gabungan responden kedua studi.",
+      "Jalankan PROC CONTENTS, PROC PRINT dan PROC FREQ terhadap care_raw. Hasil acuan: 20 baris, 5 variabel numerik, 19 ID unik; ID 3 muncul dua kali identik; ID 16 durasi kosong; ID 17 durasi negatif; ID 18 aktivitas kosong; ID 19 kode sarapan=2.",
+      "Latihan: apakah 20 baris berarti 20 peserta? Tidak. Cek kunci dan sumber sebelum menghapus. Jika data longitudinal, ID yang sama pada kunjungan berbeda bukan duplikasi.",
+      "Keluaran yang dibutuhkan sebelum cleaning: kamus data, daftar masalah dan jumlah baris; jangan mengoreksi data hanya karena tidak sesuai hipotesis."
+    ],
     [
       '1. Apa itu Eksplorasi Dataset?',
 
@@ -1491,5 +1506,6 @@ ods graphics off;`,
     'Temuan eksploratif tidak otomatis membuktikan hubungan sebab-akibat.',
     'Simpan dataset asli dan dokumentasikan seluruh perubahan.',
     'Kualitas data merupakan dasar penting bagi kualitas hasil penelitian.',
+    "Pisahkan eksplorasi, audit dan analisis; pertahankan definisi asli paparan, outcome serta satuan.",
   ],
 })

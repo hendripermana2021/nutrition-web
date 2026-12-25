@@ -15,10 +15,11 @@ export default createStudyLesson({
     'Membedakan validitas, presisi, dan signifikansi statistik.',
     'Menilai apakah kesimpulan didukung oleh hasil penelitian.',
     'Menilai relevansi penelitian terhadap populasi dan konteks yang berbeda.',
+    "Mengevaluasi validitas, presisi dan relevansi dua studi tesis serta satu artikel pembanding tanpa menyimpulkan lebih jauh dari bukti.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin membeli mobil bekas. Penjual mengatakan mobil tersebut memiliki kualitas yang sangat baik. Apakah kamu langsung mempercayainya? Tentu tidak. Kamu perlu memeriksa mesin, riwayat perawatan, kondisi kendaraan, dan melakukan uji coba. Dalam penelitian, abstrak dan kesimpulan adalah seperti pernyataan penjual. Telaah kritis adalah proses memeriksa mesin di balik pernyataan tersebut, yaitu desain, metode, data, analisis, dan kemungkinan bias.',
+    "Membaca artikel seperti memeriksa jembatan sebelum melintasinya. Bukan hanya terlihat bagus; periksa fondasi, bahan dan sambungan. Pada penelitian, fondasi adalah desain, bahan adalah data, dan sambungan adalah cara analisis serta interpretasi.",
 
   map: [
     'Understand — Pahami pertanyaan penelitian',
@@ -31,6 +32,21 @@ export default createStudyLesson({
   ],
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — appraisal desain dan pengukuran",
+      "WHO Basic Epidemiology bab 3–4: dua studi dalam tesis menggunakan desain potong lintang, sehingga urutan paparan dan outcome tidak dapat dipastikan. Reverse causation mungkin: orang lebih aktif atau lebih sehat dapat lebih mampu merawat, bukan hanya caregiving memengaruhi aktivitas.",
+      "Studi 1 kuat dalam pengukuran kuantitatif diet dari FFQ satu minggu (ditinjau dietisien) dan JALSPAQ untuk aktivitas. FAO Dietary Assessment §3.6–3.9 menjelaskan bahwa recall, misreporting, validitas, variasi dan quality control tetap perlu dievaluasi; pemeriksaan dietisien bukan jaminan bebas error.",
+      "Studi 1 membatasi perempuan ≥60 tahun karena jumlah caregiver laki-laki kecil; Studi 2 mencakup laki-laki dan kelompok usia lebih muda, tetapi survei web dan instrumen kategorik berbeda. Pertimbangkan selection bias dan generalisasi; jangan menganggap perbedaan hasil disebabkan jenis kelamin tanpa tes interaksi yang tepat.",
+      "Tabel 3: metode menyebut 1.168 peserta, kategori orang tua 1.120. Periksa flow diagram dan definisi populasi tiap analisis. Periksa pula penyesuaian model (metode menyebut usia, tabel menyebut usia/jenis kelamin); detail kategori tren, missing, CI dan kode tidak tersedia untuk audit penuh. Ini pertanyaan appraisal, bukan tuduhan kesalahan."
+    ],
+    [
+      "Latihan S3 — appraisal artikel Hiyoshi et al. 2023",
+      "Abstrak PubMed PMID 36930838 menjelaskan analisis longitudinal enam gelombang, 57.962 orang usia ≥50 tahun dari 17 negara Eropa (2004–2017), menggunakan fixed-effects logistic models. Pada laki-laki, co-resident caregiving berkaitan dengan unhealthy eating (OR 1,26; 95% CI 1,01–1,58). Ukuran paparan adalah konteks caregiving, bukan kategori jam/minggu tesis.",
+      "Pertanyaan validity: bagaimana pengukuran berulang, perubahan status, missing/attrition, seleksi sampel dan kovariat time-varying ditangani? Fixed effects dapat mengurangi confounding yang tidak berubah dalam individu, tetapi tidak menghapus semua confounding.",
+      "Pertanyaan relevance: apakah konteks keluarga/layanan di Eropa, usia, definisi pola makan dan kategori care dapat diterapkan pada perempuan lansia di Jepang?",
+      "Pertanyaan precision: baca OR dan CI; teliti ukuran efek dan konteks, bukan p saja. Jawaban: artikel memberikan bukti longitudinal pembanding, tetapi tidak secara langsung menjawab durasi caregiving dan outcome kuantitatif Jepang.",
+      "Appraisal di sini berbasis abstrak terverifikasi; baca full text dan supplement sebelum menyimpulkan risiko bias. STROBE membantu melihat kelengkapan laporan, tetapi checklist reporting bukan alat penilaian bias atau skor mutu."
+    ],
     [
       'Apa perbedaan membaca dan melakukan telaah kritis?',
 
@@ -224,5 +240,6 @@ export default createStudyLesson({
     'Nilai ukuran efek bersama interval kepercayaan.',
     'Hasil yang valid belum tentu dapat diterapkan pada semua populasi.',
     'Buat penilaian berdasarkan bukti dan alasan, bukan sekadar skor.',
+    "Telaah kritis membedakan bukti kuat dari bukti langsung yang relevan, dan menyebutkan informasi yang belum tersedia.",
   ],
 })

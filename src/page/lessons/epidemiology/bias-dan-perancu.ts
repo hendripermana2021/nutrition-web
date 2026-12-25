@@ -14,8 +14,9 @@ const lesson: StudyLesson = {
     'Mengenali contoh sederhana masing-masing masalah.',
     'Menentukan pencegahan pada desain dan analisis.',
     'Menafsirkan hasil berdasarkan validitas dan presisi.',
+    "Memetakan potensi bias, perancu, dan ketidakpastian pada dua studi tesis.",
   ],
-  analogy: 'Bayangkan ingin membandingkan nilai seluruh kelas. Jika hanya siswa rajin yang ikut tes, masalahnya pemilihan peserta. Jika mesin penilai salah membaca jawaban, masalahnya informasi. Jika salah satu kelas sudah belajar tambahan sebelum tes, waktu belajar dapat mencampur perbandingan. Ini menggabungkan tiga pokok bahasan Bab 3 WHO dan menunjukkan mengapa solusinya berbeda.',
+  analogy: "Ingin membandingkan dua kelas? Jika hanya siswa rajin ikut, itu masalah seleksi. Jika alat penilai salah, itu masalah informasi. Jika satu kelas sudah mendapat les tambahan, itu calon perancu. Solusinya berbeda.",
   map: [
     'Periksa siapa yang diteliti',
     'Periksa bagaimana data diukur',
@@ -79,12 +80,21 @@ const lesson: StudyLesson = {
       ],
     },
     {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) menggunakan sampel masyarakat dan survei daring serta kuesioner pengisian sendiri. Potensi seleksi: kesibukan merawat atau akses internet dapat memengaruhi partisipasi. Potensi informasi: jam caregiving atau konsumsi dapat salah diingat. Calon perancu: kondisi kesehatan awal, usia atau pekerjaan mungkin berkaitan dengan paparan dan outcome. Ketiganya perlu diuji secara konseptual; dokumen tidak membuktikan bahwa bias ini terjadi atau menentukan arahnya.",
+        "Pada Studi 1, jumlah caregiver dalam beberapa kategori kecil (misalnya caregiver orang tua <7 jam/minggu berjumlah 4 pada Tabel 1). Ini menandai ketidakpastian, bukan otomatis bias. Hasil tidak signifikan bukan bukti ketiadaan asosiasi.",
+        "Pengayaan S3: susun tabel ancaman validitas berisi mekanisme, arah bias jika bisa diprediksi, pencegahan saat desain, dan analisis sensitivitas. WHO (2006, bab 3) membedakan seleksi, pengukuran, dan perancu; FAO (2018, bab 3) membahas variasi dan kesalahan pengukuran diet.",
+      ],
+    },
+    {
       title: 'Bacaan sumber',
       paragraphs: [
+        "Ivo Yuliana (2026). Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults. Tesis S2, Ehime University; Metode, Hasil, Diskusi, Tabel 1–4. Dokumen sumber dalam proyek.",
         'Bonita R, Beaglehole R, Kjellström T. Basic Epidemiology, edisi kedua (WHO, 2006). Bab 3, hlm. 51–59 (random error, selection bias, measurement bias, confounding, validitas dan etika); Bab 5, hlm. 89–91 (penilaian penjelasan alternatif).',
         'FAO. Dietary Assessment (2018). Bab 3, hlm. 59–76 (variasi, error, reproduksibilitas, validitas dan kontrol mutu).',
         'Mediator dan collider merupakan pengayaan untuk membedakan jalur kausal dari perancu.',
-        'Angka, cerita analogi, dan skenario caregiving pada materi ini adalah contoh pembelajaran ilustratif, bukan hasil penelitian nyata, kecuali dinyatakan sebagai contoh historis dari buku.',
+        'Angka yang dirujuk secara eksplisit ke tesis S2 berasal dari dokumen penelitian. Analogi, latihan hitung hipotetis, dan usulan S3 adalah pengayaan pembelajaran, bukan hasil tambahan dari tesis.',
       ],
     },
   ],
@@ -95,6 +105,7 @@ const lesson: StudyLesson = {
     'Perancu berkaitan dengan faktor lain yang mencampur asosiasi.',
     'Presisi dan validitas adalah hal berbeda.',
     'Pencegahan dimulai sebelum pengumpulan data.',
+    "Bias, perancu, serta imprecision perlu ditelaah terpisah berdasarkan mekanisme.",
   ],
   quiz: {
     question: 'Kelompok A dan B menggunakan alat ukur berbeda, dan alat B secara konsisten menghasilkan nilai terlalu tinggi. Masalah utamanya apa?',

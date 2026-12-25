@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Kovariat',
   englishTitle: 'Covariates',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Mengetahui alasan peneliti menambahkan kovariat ke dalam model statistik.',
     'Memahami risiko terlalu banyak atau salah memilih kovariat.',
     'Mengetahui cara memilih dan mengukur kovariat dengan baik.',
+    "Memilih kovariat berdasarkan kerangka kausal, waktu pengukuran dan tujuan estimasi.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin membandingkan kecepatan berlari dua kelompok siswa. Selain kemampuan berlari, kondisi lintasan, cuaca, dan sepatu yang digunakan juga dapat memengaruhi hasil. Informasi tambahan tersebut membantu kita memahami perbandingan dengan lebih baik. Dalam penelitian, kovariat bekerja seperti informasi tambahan itu. Namun, kita tidak boleh memasukkan semua informasi begitu saja. Kita harus mengetahui apakah informasi tersebut benar-benar membantu menjawab pertanyaan penelitian.',
+    "Dua orang menempuh perjalanan sama, tetapi kondisi jalan berbeda. Untuk membandingkan waktu tempuh, kondisi jalan perlu dipertimbangkan. Tidak semua informasi tambahan harus dimasukkan ke model.",
 
   map: [
     '1. Mengenal kovariat',
@@ -231,6 +235,18 @@ const lesson: StudyLesson = {
         'Jelaskan alasan pemilihan kovariat dalam laporan.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026) menghitung mean atau proporsi tersesuaikan dengan ANCOVA dan menilai tren menggunakan regresi linear. Metode menyebut penyesuaian usia, sedangkan judul tabel tertentu menyebut usia dan jenis kelamin. Sebelum replikasi, periksa kode SAS untuk mengetahui variabel aktual, stratifikasi, fungsi model dan kategori acuan. Studi 1 hanya perempuan, sehingga tidak ada variasi jenis kelamin dalam analisis tersebut.",
+        "Contoh DAG hipotetis S3: status pekerjaan sebelum caregiving → jam caregiving; pekerjaan sebelum caregiving → jadwal sarapan. Pekerjaan awal merupakan calon perancu. Jam caregiving → keterbatasan waktu setelah mulai caregiving → sarapan dapat menjadi jalur mediator. Jika mengestimasi total effect, memasukkan mediator dapat mengubah estimand. Hubungan tersebut harus didasarkan pada teori, bukan dianggap terbukti oleh tesis.",
+        "Usulan: definisikan waktu ukur usia, kesehatan awal, pekerjaan, dan kondisi sosial sebagai kandidat kovariat berdasarkan DAG; ukur sebelum paparan jika memungkinkan, dan bedakan variabel prognostik dari perancu. Laporkan model kasar, model penyesuaian yang direncanakan, missing, dan interval kepercayaan. Hindari memilih variabel hanya karena p-value atau sebanyak-banyaknya.",
+        "Rujukan: tesis, Statistical analysis, Tabel 1–4; WHO (2006), bab 3, hlm. 55–57 dan bab 4; penggunaan DAG merupakan pengayaan.",
+      ],
+      points: [
+        "Latihan S3: gambar panah antara kesehatan awal, caregiving, keterbatasan waktu, dan kebiasaan sarapan. Pilih kovariat untuk estimand total effect dan jelaskan alasannya.",
+      ],
+    },
   ],
 
   example:
@@ -245,6 +261,7 @@ const lesson: StudyLesson = {
     'Menyesuaikan collider dapat menimbulkan bias.',
     'Pemilihan kovariat harus berdasarkan pertanyaan penelitian dan pengetahuan ilmiah.',
     'Regresi tidak otomatis menghilangkan semua bias atau kesalahan pengukuran.',
+    "Kovariat bukan sinonim perancu; pemilihan variabel perlu alasan, waktu pengukuran dan tujuan model.",
   ],
 
   quiz: {

@@ -14,10 +14,11 @@ export default createStudyLesson({
     'Menggabungkan beberapa dataset dengan benar.',
     'Membuat variabel baru sesuai kebutuhan penelitian.',
     'Menjaga keamanan data dan mendokumentasikan proses pengolahan.',
+    "Membangun pipeline raw-to-analysis, memeriksa kunci, denominator dan struktur repeated measures untuk proposal S3.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin memasak sup. Sebelum menyalakan kompor, kamu perlu memeriksa bahan makanan, mencuci sayuran, membuang bagian yang rusak, menimbang bahan, dan memastikan takarannya sesuai resep. Persiapan dataset bekerja dengan cara serupa. Kualitas hasil analisis sangat bergantung pada kualitas data yang digunakan.',
+    "Menyiapkan dataset seperti menyusun kartu anggota perpustakaan. Kartu asli disimpan, kartu kerja diperiksa, dan catatan pinjaman dari orang yang sama tidak boleh dicampur atau dihapus hanya karena ID sama.",
 
   map: [
     'Kenali sumber data',
@@ -125,6 +126,20 @@ proc means data=work.analysis
 run;`,
 
   sections: [
+    [
+      "Jembatan ke tesis S2 — raw, clean, analytic tidak sama",
+      "Tesis mengolah dua studi terpisah; data sumber individu, schema dan kode tidak tersedia. Tabel 3 Studi 2 menunjukkan jumlah kategori orang tua 1.120 (700+232+115+73), sedangkan metode menyebut 1.168 peserta. Selisih 48 perlu konfirmasi melalui flow peserta dan data asli, bukan diasumsikan missing atau kesalahan.",
+      "Simpan data mentah tanpa menimpa, buat dataset bersih dan dataset analitik per outcome. WHO Basic Epidemiology bab 3–4 menekankan populasi, seleksi serta denominator; FAO Dietary Assessment §3.6–3.9 menekankan quality control variabel diet.",
+      "Latihan yang sama dari paket SAS: dataset sintetis 20 baris, 5 kolom, 19 ID unik. ID 3 duplikat identik, ID 16 durasi missing, ID 17 durasi negatif, ID 18 aktivitas missing, ID 19 sarapan kode 2. Audit duplikat sebelum penghapusan; set kode invalid menjadi missing dengan flag apabila nilai benar tak terkonfirmasi.",
+      "Setelah audit: 19 individu; kategori caregiving 0/1/2/missing = 6/5/6/2. N aktivitas valid=18; N model aktivitas+durasi+usia=16; N semua variabel utama=15. Jangan menyingkirkan peserta berdasarkan variabel yang tidak digunakan pada model."
+    ],
+    [
+      "Capstone 6 — dari bentuk long ke analytic wide",
+      "Untuk kandidat longitudinal, kunci long = id + visit_month, bukan id saja. Satu peserta dapat memiliki tiga baris; periksa duplikat kunci dan kelengkapan kunjungan. Pisahkan direct identifier dari pseudonim, akses sesuai izin; dataset tidak boleh berisi nama/alamat asli yang tidak perlu.",
+      "Contoh ilustrasi: ID A bulan 0 care=3 PA=34; bulan 6 care=10; bulan 12 PA=36. Dalam wide table untuk model primer, satu baris ID A memuat care0=3, care6=10, pa0=34, pa12=36, delta_care_7=1. Nilai PA dan care pada contoh bukan data asli.",
+      "Jangan join hanya dengan id jika setiap sumber memiliki banyak kunjungan; bisa menyebabkan kombinasi baris yang salah. Verifikasi kunci id+visit, tanggal/jendela, satuan, integritas merge dan jumlah baris/ID sebelum dan sesudah. Catat missing visit dan alasan; jangan menganggap nol.",
+      "Praktik potong lintang jalankan bagian 1–2 thesis_capstone_workflow.sas. Cek 20→19→16 kasus lengkap model aktivitas. Struktur longitudinal masih berupa template tanpa data, dan tidak dapat dianalisis menggunakan CSV satu waktu."
+    ],
     [
       '1. Apa itu persiapan dataset?',
       'Persiapan dataset adalah proses mengubah data yang diperoleh dari berbagai sumber menjadi kumpulan data yang siap digunakan untuk analisis statistik.',
@@ -486,5 +501,6 @@ run;`,
     'Dokumentasikan setiap perubahan dan alasan eksklusi.',
     'Lindungi informasi pribadi peserta sepanjang proses penelitian.',
     'Dataset yang baik dapat diperiksa dan dibangun ulang dari sumber aslinya.',
+    "Data analitik dibuat sesuai estimand, unit dan kunci; simpan raw, audit perubahan, indikator missing serta denominator tiap model.",
   ],
 })

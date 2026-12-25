@@ -1,6 +1,9 @@
 
 import type { CoreLesson } from '../lessonTypes'
 
+// Dasar pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 bersifat hipotesis, bukan hasil tesis atau kesimpulan kausal.
+
 const lesson: CoreLesson = {
   topic: 'Malnutrition',
   title: 'Malnutrisi: Kekurangan, Ketidakseimbangan, dan Kelebihan',
@@ -15,10 +18,11 @@ const lesson: CoreLesson = {
     'Membedakan kekurangan gizi, kekurangan mikronutrien, dan kelebihan gizi.',
     'Menjelaskan penyebab langsung dan faktor sosial yang berkontribusi terhadap malnutrisi.',
     'Memahami cara mengenali risiko, mencegah, dan menangani malnutrisi.',
+    "Membedakan hipotesis risiko malnutrisi dari prevalensi malnutrisi yang benar-benar diukur.",
   ],
 
   analogy:
-    'Bayangkan tubuh seperti rumah yang sedang dibangun. Rumah membutuhkan berbagai bahan seperti batu bata, semen, kayu, dan air. Jika bahan terlalu sedikit, ada bahan penting yang tidak tersedia, atau jumlahnya tidak seimbang, rumah tidak dapat dibangun dengan baik. Tubuh juga membutuhkan energi dan berbagai zat gizi dalam jumlah yang sesuai. Karena itu, melihat penampilan luar saja tidak cukup untuk mengetahui apakah kebutuhan tubuh sudah terpenuhi.',
+    "Tubuh seperti rumah yang dibangun dengan berbagai bahan. Terlalu sedikit bahan, bahan penting yang hilang, atau campuran yang tidak seimbang dapat menimbulkan masalah. Jumlah bahan yang banyak tidak menjamin semua jenis bahan tersedia.",
 
   sections: [
     {
@@ -88,10 +92,18 @@ const lesson: CoreLesson = {
         "Contoh penelitian: survei asupan dapat mengidentifikasi kelompok yang membutuhkan penilaian lebih lanjut, tetapi hasilnya tidak cukup untuk memastikan diagnosis atau menentukan terapi individu.",
       ],
     },
+    {
+      title: "6. Penerapan tesis S2: hipotesis risiko malnutrisi",
+      paragraphs: [
+        "Dalam survei daring tesis Ivo Yuliana (2026), sejumlah perilaku seperti melewatkan sarapan dan sering mengonsumsi makanan instan berbeda menurut caregiving, khususnya pada laki-laki. Namun survei tersebut tidak mengukur diagnosis malnutrisi atau jumlah asupan zat gizi secara kuantitatif.",
+        "Perilaku makan dapat menjadi petunjuk untuk merumuskan hipotesis, tetapi tidak cukup untuk menyatakan seseorang mengalami malnutrisi. Bahkan kelompok yang memiliki rata-rata asupan serupa dapat memiliki distribusi asupan dan kebutuhan yang berbeda (FAO, 2018, bab 4).",
+        "Pengembangan S3 (usulan): jika fokusnya malnutrisi caregiver, pilih alat skrining tervalidasi untuk populasi sasaran dan kriteria konfirmasi yang sesuai. Bedakan prevalensi risiko skrining dari prevalensi kondisi terdiagnosis, tentukan penyebut populasi, dan pertimbangkan penyakit serta faktor sosial (WHO, 2006, bab 2–3).",
+      ],
+    },
   ],
 
   example:
-    'Seorang lansia mengalami penurunan nafsu makan setelah sakit dan berat badannya terus menurun. Masalahnya mungkin bukan hanya karena porsi makan yang sedikit. Ia bisa mengalami nyeri saat mengunyah, efek samping obat, kesulitan berbelanja, atau merasa kesepian ketika makan. Untuk membantunya, tenaga kesehatan perlu mencari penyebab tersebut dan menentukan dukungan yang sesuai, misalnya pemeriksaan kesehatan, perbaikan kondisi gigi, atau bantuan dalam menyediakan makanan bergizi.',
+    "Contoh ilustratif: seorang caregiver sering melewatkan sarapan, tetapi informasi total asupan, perubahan berat badan dan kondisi tubuhnya belum diketahui. Peneliti boleh menyusun hipotesis tentang risiko gizi, tetapi belum dapat menyimpulkan bahwa orang tersebut mengalami malnutrisi.",
 
   takeaways: [
     'Malnutrisi mencakup kekurangan gizi, ketidakseimbangan mikronutrien, serta kelebihan gizi.',
@@ -99,6 +111,7 @@ const lesson: CoreLesson = {
     'Malnutrisi disebabkan oleh berbagai faktor, termasuk asupan makanan, penyakit, kondisi sosial, dan lingkungan.',
     'Skrining membantu mengenali risiko, sedangkan diagnosis membutuhkan penilaian lebih lanjut.',
     'Pencegahan dan penanganan harus disesuaikan dengan kebutuhan serta kondisi setiap individu.',
+    "Hasil tentang perilaku makan caregiver tidak dapat digunakan langsung untuk menghitung prevalensi malnutrisi.",
   ],
 
   references: [

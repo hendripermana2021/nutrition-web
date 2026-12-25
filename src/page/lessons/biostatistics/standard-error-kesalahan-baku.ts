@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Standard Error (Kesalahan Baku)',
   englishTitle: 'Standard Error',
@@ -13,10 +16,11 @@ const lesson: StudyLesson = {
     'Menghitung standard error untuk mean dan proporsi.',
     'Memahami hubungan ukuran sampel dengan presisi penelitian.',
     'Memahami penggunaan dan keterbatasan standard error.',
+    "Membedakan SE mean mentah, SE selisih mean, dan SE kontras ANCOVA.",
   ],
 
   analogy:
-    'Bayangkan sebuah panci besar berisi sup. Kamu ingin mengetahui rasa asin seluruh sup tanpa menghabiskannya. Kamu mengambil beberapa sendok untuk mencicipinya. Jika hanya mencicipi satu sendok, hasilnya mungkin berbeda dengan sendok lainnya. Jika mengambil lebih banyak sendok secara acak, rata-rata hasil cicipan biasanya lebih stabil. Standard error menggambarkan seberapa besar rata-rata hasil cicipan dapat berubah jika proses tersebut diulang.',
+    "Jika beberapa kali mengambil sampel dari satu keranjang, rata-rata sampelnya dapat berubah. SD menggambarkan variasi isi keranjang; SE menggambarkan ketidakpastian statistik, misalnya mean dari sampel berulang.",
 
   map: [
     'Tentukan populasi',
@@ -99,10 +103,23 @@ const lesson: StudyLesson = {
         'Begitu juga dalam penelitian. Sampel yang besar tidak dapat otomatis memperbaiki bias seleksi, kesalahan alat ukur, atau metode pengumpulan data yang buruk.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tabel 1 tesis Ivo Yuliana (2026) mencantumkan 460, 22, 32 peserta dalam kategori total caregiving pada Studi 1; Tabel 2 melaporkan mean aktivitas fisik tersesuaikan 35,4; 34,9; 37,1 MET·jam/hari. Tidak ada SD individual atau SE kontras tersebut pada tabel. SE dari estimasi tersesuaikan bergantung pada model dan matriks kovarians, bukan langsung jumlah peserta atau p tren.",
+        "Contoh simulasi: SD=4 MET·jam/hari dan n=40 pada setiap dua kelompok independen. SE satu mean = 4/√40≈0,632 MET·jam/hari; SE selisih dua mean independen = √(4²/40+4²/40)=√0,8≈0,894 MET·jam/hari. Jangan menjumlahkan SE secara langsung. Untuk selisih mean simulasi 2, Welch CI 95%≈[0,22;3,78] dengan df 78. Ini bukan SE/CI dalam tesis.",
+        "Jika n=16 dan n=64 dengan SD=4 dalam model sampling sederhana, SE masing-masing 1 dan 0,5. Namun data berklaster, pengukuran berulang, bobot sampling atau varian tidak konstan membutuhkan SE yang sesuai desain. Pada S3, minta SE dari model kontras, catat unit analisis, dan tentukan interval yang relevan.",
+        "Rujukan: WHO (2006), bab 4, hlm. 68–71; tesis, Statistical analysis, Tabel 1–2. Metode SE untuk kontras dan desain kompleks merupakan pengayaan.",
+      ],
+      points: [
+        "Latihan hitung: mengapa SE selisih lebih besar dari SE satu mean pada data simulasi independen?",
+        "Latihan SAS: PROC MEANS untuk SE mean kasar, PROC TTEST untuk SE selisih, serta output kontras/LSMEANS pada model ANCOVA simulasi.",
+      ],
+    },
   ],
 
   example:
-    'Seorang peneliti ingin mengetahui rata-rata konsumsi protein wanita lanjut usia. Dari 100 responden, diperoleh mean sebesar 60 gram/hari dan SD sebesar 20 gram/hari. Standard error adalah 20 ÷ √100 = 2 gram/hari. Jika jumlah responden meningkat menjadi 400 dengan SD yang sama, SE menjadi 20 ÷ √400 = 1 gram/hari. Estimasi rata-rata menjadi lebih presisi meskipun variasi konsumsi protein antarindividu tetap sama.',
+    'Dalam contoh hipotetis, seorang peneliti ingin mengetahui rata-rata konsumsi protein wanita lanjut usia. Dari 100 responden, diperoleh mean sebesar 60 gram/hari dan SD sebesar 20 gram/hari. Standard error adalah 20 ÷ √100 = 2 gram/hari. Jika jumlah responden meningkat menjadi 400 dengan SD yang sama, SE menjadi 20 ÷ √400 = 1 gram/hari. Estimasi rata-rata menjadi lebih presisi meskipun variasi konsumsi protein antarindividu tetap sama.',
 
   takeaways: [
     'SD mengukur variasi antarindividu, sedangkan SE mengukur variasi estimasi antarsampel.',
@@ -111,6 +128,7 @@ const lesson: StudyLesson = {
     'Untuk mengurangi SE menjadi setengah, diperlukan empat kali jumlah sampel jika SD tetap.',
     'SE digunakan dalam confidence interval dan pengujian hipotesis.',
     'SE kecil menunjukkan presisi yang baik, tetapi tidak menjamin penelitian bebas bias.',
+    "SE menggambarkan ketidakpastian estimasi yang spesifik; gunakan SE dari model dan kontras yang benar.",
   ],
 
   quiz: {

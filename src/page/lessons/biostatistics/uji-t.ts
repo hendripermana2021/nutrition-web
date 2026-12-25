@@ -1,5 +1,8 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Angka yang eksplisit dirujuk ke tabel tesis berasal dari dokumen; seluruh data latihan dan usulan S3 bukan hasil penelitian asli.
+
 const lesson: StudyLesson = {
   topic: 'Uji-t',
   englishTitle: 't-test',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Mengenali asumsi penggunaan uji-t.',
     'Menafsirkan p-value dan confidence interval.',
     'Memilih jenis uji-t yang sesuai dengan penelitian.',
+    "Menerapkan Welch t-test pada data simulasi dan membedakannya dari ANCOVA/tren yang dilaporkan tesis.",
   ],
 
   analogy:
-    'Bayangkan dua kelas mengikuti ujian matematika. Kelas A memiliki rata-rata nilai 80, sedangkan kelas B memiliki rata-rata 75. Apakah kelas A benar-benar memiliki kemampuan lebih tinggi? Kita tidak cukup hanya melihat selisih 5 poin. Kita juga perlu mengetahui jumlah siswa dan seberapa beragam nilai mereka. Uji-t membantu mempertimbangkan semua informasi tersebut sebelum mengambil kesimpulan.',
+    "Dua kelas memiliki rata-rata 80 dan 75. Selisih lima poin bisa berarti banyak atau sedikit tergantung variasi nilai dan jumlah siswa. Uji-t membandingkan selisih dengan ketidakpastian selisih tersebut.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -233,10 +237,23 @@ const lesson: StudyLesson = {
         'Dalam penelitian observasional, perbedaan rata-rata juga tidak otomatis membuktikan hubungan sebab-akibat karena mungkin terdapat faktor perancu.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Studi 1 tesis Ivo Yuliana (2026) menilai aktivitas fisik kontinu (MET·jam/hari) dan asupan dengan ANCOVA untuk mean tersesuaikan serta regresi linear untuk tren kategori. Tabel 2 melaporkan 35,4 untuk non-caregiver dan 37,1 untuk total caregiving ≥7 jam/minggu; selisih estimasi 1,7. Tidak tersedia SD/SE pasangan sehingga uji-t mentah tidak dapat direkonstruksi dan p tren <0,01 bukan p-value uji-t pasangan kategori tersebut.",
+        "Latihan hipotetis dua kelompok independen, masing-masing n=40, mean 35 versus 37 MET·jam/hari dan SD 4. Definisikan selisih kelompok kedua dikurangi pertama: Δ=2. Welch SE=√(4²/40+4²/40)≈0,894; t≈2,236; df=78; p dua sisi≈0,028; CI 95%≈[0,22;3,78]. Uji-t menguji perbedaan mean kasar di bawah asumsi yang sesuai. Angka ini data simulasi yang konsisten dengan materi interval kepercayaan dan membandingkan dua kelompok.",
+        "Pengembangan S3: jika peserta yang sama dinilai sebelum dan sesudah, paired t-test menguji mean perbedaan dalam individu jika sesuai. Jika ingin membandingkan perubahan dua kelompok atau menyesuaikan kovariat baseline, gunakan model yang sesuai dengan estimand dan struktur data, bukan sekadar paired t-test. Outcome biner seperti melewatkan sarapan memerlukan pendekatan sesuai skala biner.",
+        "Rujukan: WHO (2006), bab 4, hlm. 73–74 dan 69–71; tesis, Statistical analysis dan Tabel 2. Perhitungan Welch merupakan pengayaan.",
+      ],
+      points: [
+        "Latihan SAS: PROC TTEST DATA=simulated; CLASS care_group; VAR activity; RUN; gunakan dua kelompok simulasi yang dimasukkan pada dataset, lalu periksa orientasi selisih pada hasil Satterthwaite/Welch.",
+        "Bandingkan hasil dengan kontras model ANCOVA jika menggunakan kovariat. Jangan menyebut hasil simulasi sebagai uji-t tesis.",
+      ],
+    },
   ],
 
   example:
-    'Seorang peneliti membandingkan aktivitas fisik 50 perempuan lanjut usia dengan durasi caregiving pendek dan 50 perempuan dengan durasi caregiving panjang. Kelompok pertama memiliki mean 60 menit dan SD 20 menit. Kelompok kedua memiliki mean 45 menit dan SD 25 menit. Menggunakan Welch’s t-test, diperoleh selisih mean 15 menit, SE sekitar 4,53 menit, t sekitar 3,31, df sekitar 93,49, p-value sekitar 0,0013, dan interval kepercayaan 95% sekitar 6,01 hingga 23,99 menit. Hasil memberikan bukti adanya perbedaan rata-rata aktivitas fisik, tetapi tidak membuktikan hubungan sebab-akibat.',
+    'Dalam contoh hipotetis, seorang peneliti membandingkan aktivitas fisik 50 perempuan lanjut usia dengan durasi caregiving pendek dan 50 perempuan dengan durasi caregiving panjang. Kelompok pertama memiliki mean 60 menit dan SD 20 menit. Kelompok kedua memiliki mean 45 menit dan SD 25 menit. Menggunakan Welch’s t-test, diperoleh selisih mean 15 menit, SE sekitar 4,53 menit, t sekitar 3,31, df sekitar 93,49, p-value sekitar 0,0013, dan interval kepercayaan 95% sekitar 6,01 hingga 23,99 menit. Hasil memberikan bukti adanya perbedaan rata-rata aktivitas fisik, tetapi tidak membuktikan hubungan sebab-akibat.',
 
   takeaways: [
     'Uji-t digunakan untuk menguji hipotesis mengenai mean.',
@@ -249,6 +266,7 @@ const lesson: StudyLesson = {
     'P-value tidak menunjukkan besarnya efek.',
     'Confidence interval membantu memahami presisi estimasi.',
     'Signifikansi statistik tidak membuktikan sebab-akibat.',
+    "Uji-t kasar dan ANCOVA tersesuaikan adalah analisis berbeda; jangan memindahkan p-value tren menjadi p-value uji-t.",
   ],
 
   quiz: {

@@ -1,5 +1,9 @@
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Pengenalan SAS',
   title: 'Mengenal SAS dan Cara Kerjanya',
@@ -15,10 +19,11 @@ const lesson: StudyLesson = {
     'Mengenali dataset, library, observasi, dan variabel.',
     'Memahami fungsi Program Editor, Results, dan Log.',
     'Menjalankan program SAS sederhana dan membaca hasilnya.',
+    "Mengenali alur SAS 9.4 yang digunakan pada penelitian caregiving dan membedakan dataset simulasi dari data asli.",
   ],
 
   analogy:
-    'Bayangkan SAS seperti sebuah dapur. Data mentah adalah bahan makanan, library adalah lemari penyimpanan, dataset adalah wadah bahan makanan, DATA step adalah proses menyiapkan bahan, dan PROC step adalah proses memasak. Results adalah makanan yang sudah jadi, sedangkan Log adalah catatan apakah proses memasak berjalan dengan baik atau terjadi kesalahan.',
+    "SAS seperti dapur. Data mentah adalah bahan, DATA step menyiapkan bahan, PROC step mengolahnya, Results menampilkan hasil, dan Log mencatat apa yang terjadi.",
 
   map: [
     'Mengumpulkan data',
@@ -239,6 +244,15 @@ run;`,
         'ERROR: kesalahan yang perlu diperbaiki.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis menggunakan SAS 9.4 untuk dua analisis potong lintang. Studi 1 pada 514 perempuan usia ≥60 tahun menggunakan FFQ, kuesioner caregiving, dan JALSPAQ; Studi 2 melaporkan 1.168 orang dewasa usia 21–69 tahun dari survei daring. Analisisnya mencakup ANCOVA untuk mean/proporsi tersesuaikan dan regresi linear untuk tren kategori. Program asli serta data individual tidak disediakan.",
+        "Latihan baru memakai CARE_RAW sintetis: 20 baris, 19 ID berbeda, lima variabel: id, age (tahun), care_hours_week (jam/minggu), activity_mets_h_day (MET·jam/hari), skip_breakfast (0 tidak, 1 ya). Sebuah ID ganda, kode tidak valid dan missing sengaja disisipkan. Dataset ini menggambarkan struktur yang relevan dengan tesis, bukan gabungan peserta aktual dua studi.",
+        "Pengembangan S3: mulai dengan dataset dan kamus data, pisahkan raw, clean, dan analysis, verifikasi Log setelah setiap langkah, dokumentasikan prosedur dan simpan program. File WORK bersifat sementara; data penelitian nyata perlu penyimpanan yang diizinkan institusi.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
+      ],
+    },
   ],
 
   example:
@@ -420,6 +434,39 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-intro",
+      "title": "Mini Lab PhD — Memulai dataset caregiving",
+      "description": "Buat dataset dan ringkas dua variabel numerik. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\nproc print data=care_raw;\nrun;\n\nproc means data=care_raw n nmiss;\n  var care_hours_week activity_mets_h_day;\nrun;\n",
+      "codeExplanations": [
+        {
+          "code": "input id age care_hours_week activity_mets_h_day skip_breakfast;",
+          "explanation": "Lima kolom data simulasi. Caregiving dicatat per minggu; aktivitas dalam MET·jam/hari; outcome melewatkan sarapan 0/1."
+        },
+        {
+          "code": "proc means data=care_raw n nmiss;",
+          "explanation": "Menghitung jumlah nilai tersedia dan hilang pada masing-masing variabel, sebelum cleaning."
+        }
+      ],
+      "interpretation": [
+        "Terdapat 20 observasi dan 5 variabel; ID 3 muncul dua kali.",
+        "Caregiving n=19 dan nmiss=1; aktivitas fisik n=19 dan nmiss=1.",
+        "Durasi −2 dan kode 2 masih ada dalam raw; jangan menafsirkan rata-rata sebelum pemeriksaan."
+      ],
+      "exercises": [
+        {
+          "title": "Mengenali raw",
+          "instruction": "Jalankan PROC PRINT dan hitung apakah 20 baris semuanya unik.",
+          "expectedResult": "Ada 19 ID unik; ID 3 muncul dua kali."
+        },
+        {
+          "title": "Bedakan satuan",
+          "instruction": "Jelaskan satuan care_hours_week dan activity_mets_h_day.",
+          "expectedResult": "Jam/minggu dan MET·jam/hari; bukan satuan energi yang dapat langsung dikurangkan."
+        }
+      ]
+    },
   ],
 
 
@@ -432,6 +479,7 @@ run;`,
     'Results menampilkan tabel, statistik, dan grafik.',
     'Log membantu mendeteksi masalah selama program dijalankan.',
     'Hasil statistik harus ditafsirkan sesuai konteks penelitian.',
+    "SAS membantu menghasilkan analisis yang dapat ditelusuri; jangan menyamakan hasil program simulasi dengan hasil tesis.",
   ],
 
   quiz: {

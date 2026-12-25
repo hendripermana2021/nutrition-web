@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Perhitungan Ukuran Sampel',
   englishTitle: 'Sample Size Calculation',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Memahami contoh perhitungan ukuran sampel untuk satu proporsi.',
     'Mengetahui penyesuaian sampel untuk desain penelitian dan kehilangan peserta.',
     'Memahami bahwa rumus ukuran sampel harus sesuai dengan tujuan dan desain penelitian.',
+    "Menghitung contoh kebutuhan sampel dua kelompok untuk hipotesis S3 tanpa memakai angka potong lintang sebagai insidensi.",
   ],
 
   analogy:
-    'Bayangkan kamu ingin mengetahui rasa satu panci sup. Kamu tidak harus meminum seluruh panci. Cukup ambil beberapa sendok yang mewakili seluruh sup, asalkan sup sudah diaduk dengan baik. Jika hanya mengambil bagian paling atas, hasilnya mungkin tidak menggambarkan seluruh panci. Dalam penelitian, sampel harus cukup banyak dan dipilih dengan cara yang tepat agar dapat memberikan gambaran yang dapat dipercaya.',
+    "Mengambil beberapa buah dari keranjang membantu memperkirakan kualitas seluruh keranjang. Semakin presisi perkiraan yang diinginkan, semakin banyak buah yang mungkin diperlukan. Namun cara mengambil sampel juga penting.",
 
   map: [
     'Pahami tujuan dan hasil utama penelitian',
@@ -219,6 +223,19 @@ const lesson: StudyLesson = {
         'Gunakan metode yang sesuai dengan desain penelitian.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Ivo Yuliana (2026, Tabel 1) melaporkan 514 perempuan; untuk caregiving orang tua hanya 4 caregiver <7 jam/minggu dan 9 caregiver ≥7 jam/minggu. Ukuran total besar tidak menjamin kelompok paparan cukup. Temuan Tabel 3 pada laki-laki berupa proporsi potong lintang tersesuaikan, bukan estimasi risiko 12 bulan yang dapat langsung dipakai sebagai asumsi insidensi.",
+        "Usulan latihan S3: misalkan risiko kejadian baru kebiasaan melewatkan sarapan selama 12 bulan adalah 25% pada non-caregiver dan 35% pada caregiver jam tinggi. Keduanya asumsi hipotetis, bukan hasil tesis. Dengan α dua sisi 0,05, power 80%, alokasi 1:1 dan kelompok independen, gunakan pendekatan normal dua proporsi tanpa continuity correction: n per kelompok = [1,96×√(2p̄(1−p̄)) + 0,84×√(p1(1−p1)+p2(1−p2))]²/(p2−p1)², dengan p̄=0,30.",
+        "Hasil pendekatan tersebut sekitar 328,1 sehingga dibulatkan menjadi 329 orang per kelompok (658 data lengkap). Jika 80% peserta diperkirakan memiliki data follow-up lengkap, 329/0,80=411,25; rekrut 412 per kelompok (824). Ini bukan target sampel tesis S3 yang final. Untuk kohort dengan distribusi paparan tidak seimbang, klaster, kovariat, pengukuran berulang, atau interaksi, buat perhitungan sesuai desain. Verifikasi asumsi melalui data pilot/literatur dan program perhitungan.",
+        "Rujukan: tesis, Tabel 1 dan 3; WHO (2006), bab 3, hlm. 52, bab 4, hlm. 71 dan 80. Rumus dua proporsi dan angka ilustrasi adalah pengayaan metodologis, bukan perhitungan asli tesis.",
+      ],
+      points: [
+        "Langkah: tetapkan outcome dan estimand → perkirakan event rate dan perbedaan bermakna → pilih α, power, rasio alokasi → koreksi follow-up → uji skenario.",
+        "Latihan: jelaskan mengapa 824 orang bukan otomatis jumlah yang cukup bila hanya sedikit peserta memiliki caregiving ≥21 jam/minggu.",
+      ],
+    },
   ],
 
   example:
@@ -233,6 +250,7 @@ const lesson: StudyLesson = {
     'Nonrespons dan kehilangan peserta perlu diperhitungkan saat menentukan jumlah yang akan direkrut.',
     'Sampel besar tidak otomatis menghilangkan bias atau memperbaiki kualitas pengukuran.',
     'Semua asumsi dan langkah perhitungan harus dilaporkan secara transparan.',
+    "Ukuran sampel ditentukan estimand, prevalensi paparan, outcome, presisi dan desain; tidak diambil langsung dari ukuran sampel tesis lama.",
   ],
 
   quiz: {

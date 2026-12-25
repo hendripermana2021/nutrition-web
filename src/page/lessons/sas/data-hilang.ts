@@ -1,6 +1,10 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan tesis S2 Ivo Yuliana (2026), Ehime University.
+// Lab tambahan menggunakan data sintetis; bukan data individual atau code SAS asli tesis.
+// Opsi SAS lanjutan perlu dijalankan pada SAS nyata jika belum didukung simulator.
+
 const lesson: StudyLesson = {
   topic: 'Data Hilang',
   title: 'Memahami dan Menangani Data Hilang',
@@ -16,10 +20,11 @@ const lesson: StudyLesson = {
     'Mengidentifikasi jumlah dan pola data hilang.',
     'Memahami metode dasar penanganan data hilang.',
     'Mengetahui dampak data hilang terhadap hasil penelitian.',
+    "Menghitung missing per variabel dan penyebut analisis tanpa menyamakan missing dengan nol.",
   ],
 
   analogy:
-    'Bayangkan seorang guru ingin menghitung rata-rata nilai ujian 30 siswa, tetapi 5 siswa tidak mengikuti ujian. Jika kelima siswa tersebut tidak hadir secara kebetulan, rata-rata siswa yang hadir mungkin masih cukup mewakili kelas. Namun, jika mereka tidak hadir karena belum siap menghadapi ujian, rata-rata yang dihitung mungkin terlihat lebih tinggi daripada kemampuan kelas sebenarnya. Inilah mengapa alasan suatu data hilang sangat penting.',
+    "Nilai hilang seperti soal ujian yang belum dijawab. Jawaban kosong berbeda dari jawaban nol. Mengisi kosong dengan nol atau rata-rata dapat mengubah hasil.",
 
   map: [
     'Identifikasi data hilang',
@@ -158,6 +163,15 @@ run;`,
         'Estimasi rata-rata atau hubungan dapat menjadi bias.',
         'Interval kepercayaan dapat menjadi lebih lebar.',
         'Kesimpulan penelitian dapat berubah.',
+      ],
+    },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Tesis Studi 2 menyatakan kriteria data lengkap untuk caregiving dan gaya hidup, tetapi mekanisme missing dan jumlah per model tidak dijelaskan rinci. N metode 1.168 berbeda dengan total kategori orang tua Tabel 3 (1.120); sebab selisih belum dapat dipastikan dari dokumen.",
+        "Setelah cleaning CARE_CLEAN sintetis tersisa 19 individu. Caregiving jam: 17 tersedia, 2 missing (10,5%). Aktivitas: 18 tersedia, 1 missing (5,3%). Outcome skip_breakfast: 18 tersedia, 1 missing (5,3%). Nol adalah nilai teramati, bukan missing. Jika menganalisis aktivitas bersama care_group, terdapat 16 baris dengan keduanya tersedia; jumlah penyebut berbeda tergantung model.",
+        "Pengembangan S3: dokumentasikan pola missing dan alasan bila diketahui, bandingkan karakteristik peserta, tentukan estimand dan asumsi MCAR/MAR/MNAR, serta lakukan analisis sensitivitas bila relevan. Complete case dapat menimbulkan bias; mean imputation sederhana mengecilkan variasi dan tidak boleh dipilih otomatis. Multiple imputation perlu model dan asumsi yang sesuai, bukan sekadar mengisi semua titik kosong.",
+        "Rujukan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University, Metode Studi 1–2 dan Tabel 1–4; WHO Basic Epidemiology (2006), bab 3–4; FAO Dietary Assessment (2018), bab 3.6–3.9 (mutu dan pengukuran data).",
       ],
     },
   ],
@@ -506,6 +520,52 @@ run;`,
         },
       ],
     },
+    {
+      "id": "phd-caregiver-missing",
+      "title": "Mini Lab PhD — Hitung missing per variabel",
+      "description": "Bandingkan N dan NMISS setelah aturan cleaning. Seluruh angka adalah data simulasi, bukan data individu tesis.",
+      "initialCode": "/* SIMULASI PEMBELAJARAN - bukan data individu tesis.\n   Target satu baris per orang pada satu waktu; raw memiliki duplikasi sengaja. Satuan care_hours_week = jam/minggu;\n   activity_mets_h_day = MET.jam/hari; skip_breakfast = 0 tidak, 1 ya. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\n\n/* Hanya pada simulasi ini duplikat ID 3 sudah terkonfirmasi identik. */\nproc sort data=care_raw out=care_unique nodupkey;\n  by id;\nrun;\n\n/* Simpan raw. Koreksi hanya kode yang diketahui tidak valid pada latihan. */\ndata care_clean;\n  set care_unique;\n  flag_bad_care = 0;\n  flag_bad_skip = 0;\n  if care_hours_week ne . and care_hours_week < 0 then flag_bad_care = 1;\n  if flag_bad_care = 1 then care_hours_week = .;\n  if skip_breakfast ne . and skip_breakfast ne 0 and skip_breakfast ne 1 then flag_bad_skip = 1;\n  if flag_bad_skip = 1 then skip_breakfast = .;\n  care_group = .;\n  if care_hours_week = . then care_group = .;\n  else if care_hours_week < 0 then care_group = .;\n  else if care_hours_week = 0 then care_group = 0;\n  else if care_hours_week < 7 then care_group = 1;\n  else care_group = 2;\nrun;\n\nproc means data=care_clean n nmiss;\n  var care_hours_week activity_mets_h_day skip_breakfast care_group;\nrun;\n\nproc freq data=care_clean;\n  tables flag_bad_care flag_bad_skip care_group / missing;\nrun;\n\n",
+      "codeExplanations": [
+        {
+          "code": "proc sort data=care_raw out=care_unique nodupkey;",
+          "explanation": "Membuat dataset baru; satu duplikat ID 3 sudah dikonfirmasi identik dalam latihan ini. Pada data nyata periksa isi duplikat dan kunci dahulu."
+        },
+        {
+          "code": "if flag_bad_care = 1 then care_hours_week = .;",
+          "explanation": "Mengubah durasi negatif yang tidak valid menjadi missing. Simpan flag dan data raw."
+        },
+        {
+          "code": "if flag_bad_skip = 1 then skip_breakfast = .;",
+          "explanation": "Kode outcome 2 pada simulasi tidak valid karena kamus hanya 0/1."
+        },
+        {
+          "code": "if care_hours_week = . then care_group = .;",
+          "explanation": "Nilai hilang diproses sebelum kondisi <7 karena SAS mengurutkan numeric missing lebih kecil dari bilangan biasa."
+        },
+        {
+          "code": "proc means data=care_clean n nmiss;",
+          "explanation": "Menghitung N/NMISS tiap variabel. Kode kategori bukan ukuran durasi; tidak perlu menghitung mean kategori untuk audit missing."
+        }
+      ],
+      "interpretation": [
+        "CARE_CLEAN 19 baris.",
+        "care_hours_week: N=17, NMISS=2 (10,5%); activity_mets_h_day: N=18, NMISS=1 (5,3%); skip_breakfast: N=18, NMISS=1 (5,3%).",
+        "care_group missing=2 dan ada 6 peserta dengan kategori non-caregiver (0).",
+        "Jumlah lengkap untuk model activity + care_group + age = 16; jangan mengasumsikan semua model n=19."
+      ],
+      "exercises": [
+        {
+          "title": "Hitung persentase",
+          "instruction": "Hitung 2/19 × 100% dan 1/19 × 100%.",
+          "expectedResult": "Sekitar 10,5% dan 5,3%."
+        },
+        {
+          "title": "Bedakan nol",
+          "instruction": "Jelaskan mengapa care_group 0 tidak ikut NMISS.",
+          "expectedResult": "0 merupakan kategori non-caregiver yang sah, bukan nilai tidak diketahui."
+        }
+      ]
+    },
   ],
 
   takeaways: [
@@ -517,6 +577,7 @@ run;`,
     'Menghapus data hilang dapat mengurangi sampel dan menyebabkan bias.',
     'Imputasi sederhana dapat mengubah penyebaran dan hubungan antarvariabel.',
     'Metode penanganan harus memiliki alasan dan asumsi yang jelas.',
+    "Laporkan jumlah missing per variabel dan per model; missing, nol, kode invalid dan data imputasi adalah hal berbeda.",
   ],
 
   quiz: {

@@ -1,6 +1,9 @@
 
 import type { StudyLesson } from '../lessonTypes'
 
+// Pengayaan: Ivo Yuliana (2026), Associations of Caregiving Time with Dietary Habits and Lifestyles Among Japanese Adults, tesis S2 Ehime University.
+// Usulan S3 dan angka latihan hipotetis bukan hasil tesis.
+
 const lesson: StudyLesson = {
   topic: 'Variabel Dependen',
   englishTitle: 'Dependent Variables',
@@ -15,10 +18,11 @@ const lesson: StudyLesson = {
     'Memahami definisi operasional dan cara mengukur outcome.',
     'Memahami pentingnya waktu pengukuran.',
     'Mengenali kesalahan dan bias dalam pengukuran outcome.',
+    "Membedakan outcome kontinu, biner dan perubahan longitudinal dari dua studi tesis.",
   ],
 
   analogy:
-    'Bayangkan kamu menanam beberapa tanaman dan memberikan jumlah air yang berbeda. Ada tanaman yang mendapatkan sedikit air, cukup air, dan terlalu banyak air. Setelah empat minggu, kamu mengukur tinggi setiap tanaman. Jumlah air merupakan variabel independen, sedangkan tinggi tanaman merupakan variabel dependen karena tinggi tanaman adalah hasil yang ingin kamu pelajari. Namun, tinggi tanaman juga dapat dipengaruhi oleh sinar matahari, jenis tanah, dan pupuk. Artinya, variabel dependen tidak selalu dipengaruhi oleh satu faktor saja.',
+    "Jika ingin mengetahui hasil menanam, tentukan apakah yang diukur tinggi, berat buah, atau jumlah buah. Tiap ukuran menjawab pertanyaan berbeda. Outcome penelitian juga harus ditetapkan jelas.",
 
   map: [
     'Tentukan pertanyaan penelitian',
@@ -231,6 +235,18 @@ const lesson: StudyLesson = {
         'Pertimbangkan masalah multiple testing.',
       ],
     },
+    {
+      title: "Studi kasus tesis S2 dan pengembangan S3",
+      paragraphs: [
+        "Pada Studi 1 tesis Ivo Yuliana (2026), FFQ menyediakan estimasi kelompok pangan (g/hari) dan energi (kcal/hari). JALSPAQ digunakan untuk aktivitas fisik (MET·jam/hari) dan item PSQI untuk durasi tidur (jam/hari). Studi 2 melaporkan kategori perilaku seperti melewatkan sarapan, makan malam larut dan konsumsi makanan instan. Angka proporsi perilaku bukan jumlah gram atau diagnosis gizi.",
+        "Usulan S3: tetapkan outcome primer sebagai kejadian baru kebiasaan melewatkan sarapan selama 12 bulan pada peserta bebas outcome di awal. Sebagai contoh definisi operasional ilustratif, melewatkan sarapan ≥3 hari dalam satu minggu pada penilaian follow-up; apakah ambang ini tepat dan frekuensi penilaian harus dikonfirmasi memakai literatur serta instrumen yang valid. Dengan penilaian hanya pada bulan ke-12, yang diukur adalah status baru saat itu, bukan seluruh kejadian selama 12 bulan.",
+        "Data dictionary: skip_breakfast_baseline dan skip_breakfast_followup = kategori yang didefinisikan; tanggal penilaian untuk urutan waktu; nilai hilang terpisah dari 0. Jika penilaian berkali-kali, tentukan aturan kejadian pertama. Outcome sekunder seperti perubahan asupan energi harus memiliki metode penilaian sendiri.",
+        "Rujukan: tesis, Assessment of dietary habits dan lifestyle factors, Tabel 1–4; FAO (2018), bab 2–4; WHO (2006), bab 2 dan 4.",
+      ],
+      points: [
+        "Latihan S3: tuliskan outcome primer, instrumen, satuan, ambang, periode, waktu penilaian dan arti kode missing untuk calon studi.",
+      ],
+    },
   ],
 
   example:
@@ -249,6 +265,7 @@ const lesson: StudyLesson = {
     'Kesalahan pengukuran dapat menyebabkan hasil penelitian menyimpang.',
     'Jenis outcome membantu menentukan metode analisis statistik.',
     'Hubungan antara variabel independen dan dependen tidak otomatis menunjukkan sebab-akibat.',
+    "Outcome berbeda membutuhkan instrumen dan model yang sesuai; jumlah outcome utama perlu dibatasi dan ditetapkan sebelumnya.",
   ],
 
   quiz: {

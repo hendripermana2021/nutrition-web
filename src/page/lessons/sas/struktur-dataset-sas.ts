@@ -17,10 +17,11 @@ const lesson: StudyLesson = {
     'Mengenali nilai hilang atau missing value.',
     'Memahami library WORK dalam SAS.',
     'Memeriksa struktur dataset menggunakan PROC CONTENTS.',
+    "Menyusun kamus data caregiver dan menentukan unit analisis sebelum memakai PROC CONTENTS.",
   ],
 
   analogy:
-    'Bayangkan sebuah buku daftar siswa. Setiap baris berisi informasi seorang siswa, sedangkan setiap kolom berisi jenis informasi seperti nama, usia, dan tinggi badan. Buku tersebut adalah dataset, baris adalah observasi, kolom adalah variabel, dan petunjuk mengenai cara membaca setiap kolom adalah metadata.',
+    "Bayangkan buku absensi lansia: satu baris untuk satu peserta pada satu waktu, satu kolom untuk satu jenis informasi. Judul kolom dan satuannya adalah petunjuk, bukan isi datanya. Dua baris bernomor peserta sama perlu diperiksa: mungkin duplikat, mungkin kunjungan berbeda.",
 
   map: [
     'SAS Library',
@@ -216,6 +217,18 @@ const lesson: StudyLesson = {
         'Pastikan unit observasi sesuai dengan rancangan penelitian.',
       ],
     },
+    {
+      "title": "Penerapan tesis S2: struktur data dan kamus variabel",
+      "paragraphs": [
+        "Tesis Ivo Yuliana menganalisis 514 perempuan berusia ≥60 tahun pada Studi 1 (Toon Health Study, data 2015–2018). Paparan berupa caregiving dalam jam/minggu, aktivitas fisik dari JALSPAQ dalam MET·jam/hari, dan informasi diet dari FFQ. Studi 2 berupa survei web terpisah. Tidak tersedia data individu atau nama kolom SAS asli.",
+        "Latihan memakai satu tabel sintetis berisi ID, usia, lama caregiving, aktivitas fisik, dan indikator melewatkan sarapan. Ini gabungan konsep untuk pembelajaran, bukan gabungan peserta kedua studi. WHO Basic Epidemiology bab 3–4 menghubungkan desain studi, unit observasi, pengukuran dan kualitas data; FAO Dietary Assessment bab 3–4 menekankan metode, periode dan interpretasi pengukuran asupan."
+      ],
+      "points": [
+        "ID bukan ukuran kuantitatif walau bertipe numerik; ID dengan nol awal dapat disimpan sebagai karakter.",
+        "Gunakan care_hours_week (jam/minggu), activity_mets_h_day (MET·jam/hari), age (tahun), skip_breakfast (0 tidak; 1 ya). Label menjelaskan makna, FORMAT mengubah tampilan saja.",
+        "PROC CONTENTS memeriksa struktur, bukan membuktikan nilai valid atau ID unik. Untuk studi longitudinal, gunakan kunci ID + kunjungan; jangan menghapus pengukuran berulang hanya karena ID sama."
+      ]
+    },
   ],
 
   example:
@@ -233,6 +246,7 @@ const lesson: StudyLesson = {
     'LABEL memberikan deskripsi tambahan mengenai variabel.',
     'Missing value berbeda dari angka nol.',
     'Periksa dataset menggunakan PROC CONTENTS, PRINT, MEANS, dan FREQ sebelum analisis.',
+    "Kamus data, unit analisis, satuan, tipe dan kode missing harus didefinisikan sebelum analisis.",
   ],
 
   quiz: {
@@ -760,6 +774,56 @@ run;`,
             'Statistik protein dikelompokkan berdasarkan peserta, bukan berdasarkan kunjungan.',
         },
       ],
+    },
+    {
+      "id": "phd-caregiver-dataset-structure",
+      "title": "Lab tesis: membaca struktur data caregiver",
+      "description": "Kenali metadata raw sebelum cleaning; data simulasi 20 baris, bukan data tesis.",
+      "initialCode": "/* Data sintetis; bukan data individu tesis. */\ndata care_raw;\n  input id age care_hours_week activity_mets_h_day skip_breakfast;\n  datalines;\n1 62 0 33 0\n2 65 0 35 0\n3 68 0 34 1\n4 71 0 36 0\n5 74 0 37 1\n6 63 2 35 0\n7 66 3 32 1\n8 69 4 36 0\n9 72 5 34 1\n10 75 6 37 0\n11 64 7 35 1\n12 67 10 38 1\n13 70 14 36 0\n14 73 21 40 1\n15 76 28 39 0\n16 67 . 35 0\n17 69 -2 36 1\n18 72 10 . 0\n19 74 0 37 2\n3 68 0 34 1\n;\nrun;\ndata care_labeled;\n  set care_raw;\n  label id='ID peserta'\n        age='Usia (tahun)'\n        care_hours_week='Caregiving (jam/minggu)'\n        activity_mets_h_day='Aktivitas (MET.jam/hari)'\n        skip_breakfast='Melewatkan sarapan (0/1)';\n  format care_hours_week activity_mets_h_day 6.1;\nrun;\nproc contents data=care_labeled varnum;\nrun;\nproc print data=care_labeled;\nrun;",
+      "codeExplanations": [
+        {
+          "code": "INPUT id age care_hours_week activity_mets_h_day skip_breakfast;",
+          "explanation": "Menetapkan lima kolom numerik pada data latihan."
+        },
+        {
+          "code": "LABEL",
+          "explanation": "Menjelaskan makna dan satuan tiap kolom."
+        },
+        {
+          "code": "FORMAT ... 6.1;",
+          "explanation": "Tampilan satu angka desimal, tanpa mengubah nilai yang tersimpan."
+        },
+        {
+          "code": "PROC CONTENTS ... VARNUM;",
+          "explanation": "Menampilkan metadata sesuai urutan variabel."
+        },
+        {
+          "code": "PROC PRINT",
+          "explanation": "Melihat nilai data, termasuk kode salah dan duplikat."
+        }
+      ],
+      "interpretation": [
+        "20 observasi dan 5 variabel numerik; 19 ID unik. ID 3 muncul dua kali dengan nilai identik.",
+        "Nilai kosong awal care_hours_week pada ID 16 dan aktivitas pada ID 18. Kode negatif ID 17 dan skip=2 ID 19 perlu audit.",
+        "Metadata tidak mendeteksi secara otomatis apakah 20 baris benar-benar 20 orang."
+      ],
+      "exercises": [
+        {
+          "title": "Audit ID",
+          "instruction": "Cari ID 3 pada PROC PRINT.",
+          "expectedResult": "Dua baris identik; setelah verifikasi duplikat, pertahankan satu."
+        },
+        {
+          "title": "Ubah FORMAT",
+          "instruction": "Ganti format angka menjadi 8.2.",
+          "expectedResult": "Tampilan dua desimal, nilai asli dan jumlah baris tetap."
+        },
+        {
+          "title": "Definisikan unit",
+          "instruction": "Jelaskan kunci untuk studi dengan kunjungan tahunan.",
+          "expectedResult": "ID + visit, bukan hanya ID."
+        }
+      ]
     },
   ],
 }

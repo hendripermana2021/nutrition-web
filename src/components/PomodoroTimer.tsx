@@ -130,7 +130,7 @@ function formatTime(seconds: number) {
   return `${minutes}:${remainder}`
 }
 
-export function PomodoroTimer() {
+export function PomodoroTimer({ focusMode = false }: { focusMode?: boolean }) {
   const [settings, setSettings] = useState<TimerSettings>(loadSettings)
   const [mode, setMode] = useState<TimerMode>('focus')
   const [remainingSeconds, setRemainingSeconds] = useState(settings.focus * 60)
@@ -308,7 +308,7 @@ export function PomodoroTimer() {
   }
 
   return (
-    <div className="fixed right-3 top-20 z-50 sm:right-6" aria-label="Pomodoro timer">
+    <div className={`fixed z-50 ${focusMode ? 'bottom-3 right-3 sm:bottom-6 sm:right-6' : 'right-3 top-20 sm:right-6'}`} aria-label="Pomodoro timer">
       {!isOpen ? (
         <button
           aria-label={`Buka timer Pomodoro, ${formatTime(remainingSeconds)} tersisa`}
@@ -324,7 +324,7 @@ export function PomodoroTimer() {
       ) : (
         <section
           aria-label="Timer Pomodoro"
-          className={`w-[calc(100vw-1.5rem)] max-w-[22rem] overflow-hidden rounded-2xl border shadow-2xl ${theme.shell}`}
+          className={`w-[calc(100vw-1.5rem)] max-w-[22rem] overflow-x-hidden rounded-2xl border shadow-2xl ${focusMode ? 'max-h-[calc(100dvh-1.5rem)] overflow-y-auto' : ''} ${theme.shell}`}
         >
           <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3">
             <div className="flex min-w-0 items-center gap-2">
