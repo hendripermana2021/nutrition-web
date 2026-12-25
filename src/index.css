@@ -91,6 +91,26 @@ body {
   display: none !important;
 }
 
+.search-result-highlight {
+  border-radius: 0.5rem;
+  animation: search-result-highlight 2.2s ease-out;
+}
+
+@keyframes search-result-highlight {
+  0%, 75% {
+    background-color: rgb(167 243 208 / 72%);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-result-highlight {
+    animation-duration: 0.01ms;
+  }
+}
+
 button {
   @apply cursor-pointer;
 }

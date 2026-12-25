@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -37,6 +37,7 @@ import IntroductionToHumanNutrition from './page/IntroductionToHumanNutrition'
 import IntroductionToMacronutrients from './page/MacronutrientsPage'
 import NutritionTopicLesson from './page/NutritionTopicLesson'
 import { TopicOverviewLayout } from './page/TopicOverviewLayout'
+import type { LearningSearchResult, SearchModule, SearchSegment } from './page/lessonSearchIndex'
 
 const EpidemiologyTopicLesson = lazy(() => import('./page/EpidemiologyTopicLesson'))
 const ResearchMethodologyTopicLesson = lazy(() => import('./page/ResearchMethodologyTopicLesson'))
@@ -281,6 +282,79 @@ const moduleToneClasses: Record<string, string> = {
   gold: 'bg-yellow-100 text-yellow-800',
 }
 
+function collectVisibleSearchSegments(
+  root: HTMLElement,
+  moduleId: string,
+  topic: string,
+): SearchSegment[] {
+  const articleTitle = root.querySelector<HTMLElement>('article h2')
+  const displayTitle = articleTitle?.textContent?.replace(/\s+/g, ' ').trim() || topic
+  const segments: SearchSegment[] = []
+  const seen = new Set<string>()
+
+  root.querySelectorAll<HTMLElement>('h2, h3, h4, p, li, td, th, figcaption, blockquote').forEach((element) => {
+    if (element.closest('[hidden], [aria-hidden="true"]')) return
+    const text = element.textContent?.replace(/\s+/g, ' ').trim()
+    if (!text || text.length < 2 || text.length > 6000) return
+
+    const section = element.closest('section')
+    const sectionHeading = element.matches('h2, h3, h4')
+      ? text
+      : section?.querySelector<HTMLElement>('h2, h3, h4')?.textContent?.replace(/\s+/g, ' ').trim()
+    const key = `${sectionHeading ?? ''}::${text}`
+    if (seen.has(key)) return
+    seen.add(key)
+
+    segments.push({
+      moduleId,
+      topic,
+      displayTitle,
+      sectionTitle: sectionHeading,
+      text,
+      kind: element === articleTitle ? 'title' : 'content',
+    })
+  })
+
+  return segments
+}
+
+function mergeSearchSegments(existing: SearchSegment[], additions: SearchSegment[]) {
+  const merged = new Map(
+    existing.map((segment) => [
+      `${segment.moduleId}::${segment.topic}::${segment.sectionTitle ?? ''}::${segment.text}`,
+      segment,
+    ]),
+  )
+
+  additions.forEach((segment) => {
+    merged.set(
+      `${segment.moduleId}::${segment.topic}::${segment.sectionTitle ?? ''}::${segment.text}`,
+      segment,
+    )
+  })
+  return [...merged.values()]
+}
+
+function findSearchJumpTarget(root: HTMLElement, targetText: string, query: string) {
+  const normalize = (text: string) => text.replace(/\s+/g, ' ').trim().toLocaleLowerCase('id-ID')
+  const targets = [targetText, query]
+    .map(normalize)
+    .filter((text, index, list) => text.length > 1 && list.indexOf(text) === index)
+  const candidates = [...root.querySelectorAll<HTMLElement>(
+    'h2, h3, h4, p, li, td, th, figcaption, blockquote, section, article',
+  )]
+
+  for (const target of targets) {
+    const matching = candidates
+      .map((element) => ({ element, text: normalize(element.textContent ?? '') }))
+      .filter(({ text }) => text.includes(target))
+      .sort((left, right) => left.text.length - right.text.length)
+    if (matching[0]) return matching[0].element
+  }
+
+  return null
+}
+
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [modulesOpen, setModulesOpen] = useState(true)
@@ -289,13 +363,32 @@ function App() {
   const [selectedTopic, setSelectedTopic] = useState(modules[0].topics[0])
   const [activeTab, setActiveTab] = useState<'overview' | 'outline' | 'resources'>('overview')
   const [search, setSearch] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [visibleSearchSegments, setVisibleSearchSegments] = useState<SearchSegment[]>([])
+  const [searchEngine, setSearchEngine] = useState<
+    ((query: string, searchModules: SearchModule[], segments: SearchSegment[]) => LearningSearchResult[]) | null
+  >(null)
+  const [searchIndexLoading, setSearchIndexLoading] = useState(false)
+  const [searchIndexError, setSearchIndexError] = useState('')
+  const [activeSearchResult, setActiveSearchResult] = useState(0)
   const [isFocusMode, setIsFocusMode] = useState(false)
+  const [pendingSearchJump, setPendingSearchJump] = useState<
+    (LearningSearchResult & { requestId: number; query: string }) | null
+  >(null)
+  const searchContainerRef = useRef<HTMLDivElement>(null)
+  const searchIndexPromiseRef = useRef<Promise<void> | null>(null)
+  const searchJumpSequence = useRef(0)
 
   const activeModule = selectedModuleId === journalLibraryModule.id
     ? journalLibraryModule
     : modules.find((module) => module.id === selectedModuleId) ?? modules[0]
   const ActiveModuleIcon = activeModule.icon
   const normalizedSearch = search.trim().toLocaleLowerCase()
+  const sidebarSearch = searchOpen ? '' : normalizedSearch
+  const searchResults = useMemo(
+    () => searchEngine?.(normalizedSearch, modules, visibleSearchSegments) ?? [],
+    [normalizedSearch, searchEngine, visibleSearchSegments],
+  )
 
   useEffect(() => {
     if (!isFocusMode) return
@@ -308,23 +401,48 @@ function App() {
     return () => window.removeEventListener('keydown', exitFocusMode)
   }, [isFocusMode])
 
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const root = document.getElementById('lesson-content')
+      if (!root) return
+      setVisibleSearchSegments((current) =>
+        mergeSearchSegments(
+          current,
+          collectVisibleSearchSegments(root, modules[0].id, modules[0].topics[0]),
+        ),
+      )
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => {
+    if (!searchOpen) return
+
+    function closeSearch(event: PointerEvent) {
+      if (!searchContainerRef.current?.contains(event.target as Node)) setSearchOpen(false)
+    }
+
+    window.addEventListener('pointerdown', closeSearch)
+    return () => window.removeEventListener('pointerdown', closeSearch)
+  }, [searchOpen])
+
   const visibleModules = useMemo(
     () =>
       modules
         .map((module) => {
           const matchesTitle = `${module.title} ${module.description}`
             .toLocaleLowerCase()
-            .includes(normalizedSearch)
-          const topics = normalizedSearch
+            .includes(sidebarSearch)
+          const topics = sidebarSearch
             ? matchesTitle
               ? module.topics
-              : module.topics.filter((topic) => topic.toLocaleLowerCase().includes(normalizedSearch))
+              : module.topics.filter((topic) => topic.toLocaleLowerCase().includes(sidebarSearch))
             : module.topics
 
           return { module, topics }
         })
-        .filter(({ module, topics }) => !normalizedSearch || topics.length > 0 || module.title.toLocaleLowerCase().includes(normalizedSearch)),
-    [normalizedSearch],
+        .filter(({ module, topics }) => !sidebarSearch || topics.length > 0 || module.title.toLocaleLowerCase().includes(sidebarSearch)),
+    [sidebarSearch],
   )
 
   function selectTopic(moduleId: string, topic: string) {
@@ -356,6 +474,109 @@ function App() {
     setSelectedTopic(modules[0].topics[0])
     setActiveTab('overview')
   }
+
+  function refreshVisibleSearchSegments() {
+    const root = document.getElementById('lesson-content')
+    const isCustomNutritionLesson = selectedModuleId === 'nutrition'
+      && (selectedTopic === 'Introduction to Human Nutrition' || selectedTopic === 'Macronutrients')
+    if (!root || !isCustomNutritionLesson || activeTab !== 'overview') return
+    setVisibleSearchSegments((current) =>
+      mergeSearchSegments(
+        current,
+        collectVisibleSearchSegments(root, selectedModuleId, selectedTopic),
+      ),
+    )
+  }
+
+  function loadSearchIndex() {
+    if (searchEngine || searchIndexPromiseRef.current) return
+
+    setSearchIndexError('')
+    setSearchIndexLoading(true)
+    searchIndexPromiseRef.current = import('./page/lessonSearchIndex')
+      .then(({ searchLearningContent }) => {
+        setSearchEngine(() => searchLearningContent)
+      })
+      .catch((error: unknown) => {
+        console.error('[App] Gagal memuat indeks pencarian materi:', error)
+        setSearchIndexError('Materi pencarian tidak dapat dimuat. Coba lagi sebentar.')
+      })
+      .finally(() => {
+        searchIndexPromiseRef.current = null
+        setSearchIndexLoading(false)
+      })
+  }
+
+  function handleSearchChange(value: string) {
+    setSearch(value)
+    setSearchOpen(true)
+    setActiveSearchResult(0)
+    refreshVisibleSearchSegments()
+    if (value.trim().length >= 2) loadSearchIndex()
+  }
+
+  function selectSearchResult(result: LearningSearchResult) {
+    searchJumpSequence.current += 1
+    setPendingSearchJump({
+      ...result,
+      requestId: searchJumpSequence.current,
+      query: normalizedSearch,
+    })
+    setSearch('')
+    setSearchOpen(false)
+    setActiveSearchResult(0)
+    setSelectedModuleId(result.moduleId)
+    setExpandedModuleId(result.moduleId)
+    setSelectedTopic(result.topic)
+    setActiveTab('overview')
+    setSidebarOpen(false)
+  }
+
+  useEffect(() => {
+    const searchJump = pendingSearchJump
+    if (!searchJump
+      || searchJump.moduleId !== selectedModuleId
+      || searchJump.topic !== selectedTopic
+      || activeTab !== 'overview') return
+
+    const lessonRoot = document.getElementById('lesson-content')
+    if (!lessonRoot) return
+    const lessonRootElement: HTMLElement = lessonRoot
+    const targetText: string = searchJump.targetText
+    const query: string = searchJump.query
+
+    let animationFrame = 0
+    let timeoutId = 0
+    const observer = new MutationObserver(attemptJump)
+
+    function attemptJump() {
+      const target = findSearchJumpTarget(lessonRootElement, targetText, query)
+      if (!target) return
+
+      observer.disconnect()
+      window.cancelAnimationFrame(animationFrame)
+      window.clearTimeout(timeoutId)
+      target.classList.add('search-result-highlight')
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      window.setTimeout(() => target.classList.remove('search-result-highlight'), 2200)
+      setPendingSearchJump(null)
+    }
+
+    observer.observe(lessonRootElement, { childList: true, characterData: true, subtree: true })
+    animationFrame = window.requestAnimationFrame(attemptJump)
+    timeoutId = window.setTimeout(() => {
+      observer.disconnect()
+      const heading = lessonRootElement.querySelector<HTMLElement>('article h2, h2')
+      heading?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setPendingSearchJump(null)
+    }, 5000)
+
+    return () => {
+      observer.disconnect()
+      window.cancelAnimationFrame(animationFrame)
+      window.clearTimeout(timeoutId)
+    }
+  }, [activeTab, pendingSearchJump, selectedModuleId, selectedTopic])
 
   function enterFocusMode() {
     setActiveTab('overview')
@@ -519,17 +740,80 @@ function App() {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2 md:gap-4">
-              <label className="relative block w-[min(48vw,20rem)]">
+              <div className="relative block w-[min(48vw,20rem)]" ref={searchContainerRef}>
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   aria-label="Cari modul atau topik"
+                  aria-activedescendant={searchResults[activeSearchResult] ? `search-result-${activeSearchResult}` : undefined}
+                  aria-autocomplete="list"
+                  aria-controls="learning-search-results"
+                  aria-expanded={searchOpen && search.trim().length > 0}
                   className="h-9 bg-background pl-9 pr-8 text-sm"
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Cari modul atau topik..."
+                  onChange={(event) => handleSearchChange(event.target.value)}
+                  onFocus={() => {
+                    setSearchOpen(true)
+                    refreshVisibleSearchSegments()
+                    if (search.trim().length >= 2) loadSearchIndex()
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'ArrowDown' && searchResults.length > 0) {
+                      event.preventDefault()
+                      setActiveSearchResult((current) => Math.min(current + 1, searchResults.length - 1))
+                    } else if (event.key === 'ArrowUp' && searchResults.length > 0) {
+                      event.preventDefault()
+                      setActiveSearchResult((current) => Math.max(current - 1, 0))
+                    } else if (event.key === 'Enter' && searchResults[activeSearchResult]) {
+                      event.preventDefault()
+                      selectSearchResult(searchResults[activeSearchResult])
+                    } else if (event.key === 'Escape') {
+                      setSearchOpen(false)
+                    }
+                  }}
+                  placeholder="Cari modul, topik, atau isi materi..."
+                  role="combobox"
                   value={search}
                 />
                 <kbd className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border bg-white px-1.5 py-0.5 text-[10px] text-muted-foreground sm:block">/</kbd>
-              </label>
+                {searchOpen && search.trim() && (
+                  <div
+                    className="absolute right-0 top-full z-50 mt-2 max-h-[min(70vh,32rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border bg-white p-1.5 shadow-xl"
+                    id="learning-search-results"
+                    role="listbox"
+                    aria-label="Hasil pencarian materi"
+                  >
+                    {search.trim().length < 2 ? (
+                      <p className="px-3 py-3 text-xs text-muted-foreground">Ketik minimal 2 karakter untuk mencari.</p>
+                    ) : searchIndexLoading ? (
+                      <p className="px-3 py-3 text-xs text-muted-foreground" role="status">Sedang menyiapkan indeks materi…</p>
+                    ) : searchIndexError ? (
+                      <p className="px-3 py-3 text-xs text-rose-700" role="alert">{searchIndexError}</p>
+                    ) : searchResults.length === 0 ? (
+                      <p className="px-3 py-3 text-xs text-muted-foreground">Tidak ada materi yang cocok. Coba kata kunci lain.</p>
+                    ) : (
+                      searchResults.map((result, index) => (
+                        <button
+                          aria-selected={index === activeSearchResult}
+                          className={`block w-full rounded-lg px-3 py-2.5 text-left transition-colors ${index === activeSearchResult ? 'bg-emerald-50' : 'hover:bg-muted/70'}`}
+                          id={`search-result-${index}`}
+                          key={result.key}
+                          onClick={() => selectSearchResult(result)}
+                          onMouseDown={(event) => event.preventDefault()}
+                          onMouseEnter={() => setActiveSearchResult(index)}
+                          role="option"
+                          type="button"
+                        >
+                          <span className="block truncate text-sm font-semibold text-emerald-950">{result.title}</span>
+                          <span className="mt-0.5 block truncate text-[11px] font-medium text-emerald-800">
+                            {result.moduleTitle}
+                            {result.sectionTitle ? ` · ${result.sectionTitle}` : ` · ${result.kind === 'module' ? 'Modul' : 'Topik'}`}
+                          </span>
+                          <span className="mt-1 block line-clamp-2 text-xs leading-relaxed text-muted-foreground">{result.snippet}</span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
+              </div>
               <Button aria-label="Notifikasi" className="relative text-muted-foreground" size="icon" variant="ghost">
                 <Bell />
                 <span className="absolute right-2 top-2 size-2 rounded-full bg-amber-500 ring-2 ring-white" />
